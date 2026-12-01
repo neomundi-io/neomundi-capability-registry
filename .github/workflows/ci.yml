@@ -210,6 +210,141 @@ jobs:
           print('le catalogue n importe aucun moteur produit')
           "
 
+      # ======================================================================
+      # LA MATRICE DES TOPOLOGIES
+      # ======================================================================
+
+      # 🔴 LES SOURCES DE LA MATRICE SONT PRESENTES ET INTACTES. Si `sources/`
+      # etait vide, le chargeur n aurait aucune phase a resoudre et le
+      # chargement passerait en ne mesurant RIEN -- une absence qui ressemble a
+      # un succes. C est le meme controle que pour les temoins du registre.
+      - name: les sources de la matrice sont PRESENTES et intactes
+        run: python scripts/collecter_sources_integrations.py --verifier
+
+      # 🔴 LA PORTE DE LA MATRICE, EXERCEE EN CI. Le chargeur resout CHAQUE
+      # phase citee contre les octets du releve, et refuse une qualification E2
+      # qui ne s adosse a aucune phase soumise.
+      #
+      # ⚠ Les assertions portent sur des PROPRIETES, pas sur un total fige : le
+      # nombre de topologies augmentera, et figer 34 ferait rougir la CI a
+      # chaque topologie ajoutee -- c est-a-dire a chaque progres.
+      - name: la matrice resout TOUTES ses phases, et n extrapole aucun E2
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_capacites.registre import charger as charger_registre
+          from neomundi_capacites.topologies import charger
+          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          declarees = frozenset(
+              c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
+          )
+          m = charger(Path('topologies/neomundi/2026-12-01'), declarees)
+          d = m.decomptes()
+          for cle, valeur in d.items():
+              print(f'{cle:22} {valeur}')
+          for t in m.topologies:
+              if t.niveau_de_preuve == 'e2' and t.etat == 'demontre':
+                  assert t.demontree_en_reel, t.identifiant
+              if t.etat in ('non_teste', 'theorique'):
+                  assert not t.phases and t.niveau_de_preuve == 'e0', t.identifiant
+              if t.etat == 'non_supporte' and t.niveau_de_preuve == 'e2':
+                  assert t.refus_demontre, t.identifiant
+          assert d['par_etat']['demontre'] + d['par_etat']['non_supporte'] \
+              + d['par_etat']['non_teste'] + d['par_etat']['theorique'] == d['topologies']
+          assert d['phases_resolues'] >= 40, d['phases_resolues']
+          "
+
+      # 🔴 LE CONTROLE DE DERIVE. Chaque integration collectee doit porter au
+      # moins une topologie, et sa version d hote doit etre CELLE du manifeste.
+      # Sans lui, une integration ajoutee au depot source disparaitrait du
+      # raisonnement, et la matrice vieillirait en silence.
+      - name: toute integration collectee est couverte, sans derive de manifeste
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          from neomundi_capacites.registre import charger as charger_registre
+          from neomundi_capacites.topologies import charger
+          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          declarees = frozenset(
+              c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
+          )
+          m = charger(Path('topologies/neomundi/2026-12-01'), declarees)
+          fiche = json.loads(Path('sources/PROVENANCE.json').read_text(encoding='utf-8'))
+          collectees = {
+              json.loads(Path('sources', a['fichier']).read_text(encoding='utf-8'))['slug']
+              for a in fiche['manifestes']
+          }
+          couvertes = {i.slug for i in m.integrations}
+          assert collectees == couvertes, collectees ^ couvertes
+          print('integrations collectees et couvertes :', len(couvertes))
+          for i in m.integrations:
+              siennes = m.par_integration(i.slug)
+              reelles = sum(1 for t in siennes if t.demontree_en_reel)
+              print(f'  {i.slug:16} {i.hote_verifie:10} {i.niveau_declare}  '
+                    f'{len(siennes)} topologie(s), {reelles} demontree(s) en reel')
+              assert siennes, i.slug
+              if i.niveau_declare == 'e2':
+                  assert reelles >= 1, i.slug
+          "
+
+      # 🔴 `EVPACK-040`. Aucune topologie ne declare une verification autonome.
+      # Le jour ou l emission du contrat RGC reprend et qu une topologie
+      # l etablit, cette etape doit etre MISE A JOUR avec la preuve -- pas
+      # supprimee. Une observation relue AVEC une cle n est pas verifiable par
+      # un tiers SANS cle.
+      - name: aucune topologie ne pretend a une verification autonome
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_capacites.registre import charger as charger_registre
+          from neomundi_capacites.topologies import charger
+          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          declarees = frozenset(
+              c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
+          )
+          m = charger(Path('topologies/neomundi/2026-12-01'), declarees)
+          pretendues = [
+              t.identifiant for t in m.topologies
+              if t.preuves['verification_autonome'] == 'demontre'
+          ]
+          assert not pretendues, pretendues
+          mesurees = [
+              t.identifiant for t in m.topologies
+              if t.preuves['verification_autonome'] == 'non_demontre'
+          ]
+          print('verification autonome MESUREE absente sur :', mesurees)
+          print('verification autonome jamais declaree demontree -- EVPACK-040')
+          "
+
+      # 🔴 La matrice et le registre ne se melangent pas, et la matrice ne porte
+      # aucun rattachement reglementaire. Deux autorites distinctes : la matrice
+      # DEPEND du registre, jamais l inverse.
+      - name: la matrice reste transversale et ne redit pas le registre
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          from neomundi_capacites.registre import MARQUEURS_REGLEMENTAIRES
+          from neomundi_capacites.topologies import CHAMPS_DU_REGISTRE
+          chemin = Path('topologies/neomundi/2026-12-01/topologies.json')
+          brut = chemin.read_text(encoding='utf-8')
+          for marqueur in MARQUEURS_REGLEMENTAIRES:
+              assert marqueur not in brut, f'la matrice cite {marqueur}'
+          print('aucun marqueur reglementaire :', ', '.join(MARQUEURS_REGLEMENTAIRES))
+          charge = json.loads(brut)
+          intrus = [
+              (t['id'], sorted(set(CHAMPS_DU_REGISTRE) & set(t)))
+              for t in charge['topologies']
+              if set(CHAMPS_DU_REGISTRE) & set(t)
+          ]
+          assert not intrus, intrus
+          source = Path('src/neomundi_capacites/topologies.py').read_text(encoding='utf-8')
+          for interdit in ('import yaml', 'neomundi_coverage', 'neomundi_dossiers'):
+              assert interdit not in source, interdit
+          print('deux autorites distinctes, aucune dependance d execution')
+          "
+
       - name: ruff
         run: python -m ruff check .
 

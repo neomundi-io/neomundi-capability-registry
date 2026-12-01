@@ -1,0 +1,312 @@
+{
+ "document": "provenance-des-sources-de-la-matrice-des-topologies",
+ "schema_version": 1,
+ "copie_le": "2026-12-01",
+ "pourquoi": "La matrice des topologies ne REDIT pas les faits des integrations : elle les CITE. Chaque topologie qualifiee E2 resout contre une copie a l octet du releve de qualification, et la porte refuse le chargement sinon. 🔴 Sans ces copies, la matrice serait de la prose.",
+ "source": {
+  "depot": "neomundi-io/neomundi-integrations",
+  "visibilite": "prive",
+  "ref": "main",
+  "commit": "34388da892c402c405f16e85491d9580fdad3ac1"
+ },
+ "ou_la_porte_est_tenue": "ICI, et une seule fois : le chargeur des topologies resout chaque phase citee contre les `records` de la copie a l octet. 🔴 Contrairement au registre des capacites, la porte NE PEUT PAS etre tenue a la source : `neomundi-integrations` ne connait pas la matrice.",
+ "limites": [
+  "🔴 Ceci est une COPIE, pas un lien vif. Le depot source est PRIVE et l organisation ne porte aucun secret inter-depots : la CI de ce depot ne peut PAS le joindre. La derive est donc possible, et elle est NOMMEE ici.",
+  "🔴 Ce que ces copies n etablissent PAS : que le commit cite soit encore la tete du depot source. La reconciliation est une operation HUMAINE, outillee par ce script.",
+  "⚠ Une `transcription_json` est une LECTURE du manifeste, pas ses octets. L empreinte du YAML d origine est consignee pour que sa derive se voie, mais la porte de la matrice ne resout jamais contre une transcription."
+ ],
+ "manifestes": [
+  {
+   "fichier": "manifestes/adk.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/adk/INTEGRATION.yaml",
+   "sha256_source_yaml": "cbb4ed8b3fd5869df69250a04dbf9fa420fda5d2da35806aa5ca3ac0e8ca422e",
+   "octets_source_yaml": 6499,
+   "sha256": "18ac159a4ea2ef8b63bbf2a162dc4e763c315f67b782d789bb2b61e0c0d8ce7a",
+   "octets": 4567,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/agent-framework.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/agent-framework/INTEGRATION.yaml",
+   "sha256_source_yaml": "6b91e379c084f60192e34f297d65e7fc74524884a66fa6b32b7f8ff6e174eb82",
+   "octets_source_yaml": 6109,
+   "sha256": "e34fafcf1502e5efbdaf35157c6624ec082155cfa10aafc2017ee4899802a9ff",
+   "octets": 5327,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/crewai.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/crewai/INTEGRATION.yaml",
+   "sha256_source_yaml": "c51adb63e2af3bdcad9dcbc92ae7d91330ccc71bb092c8b58dd530c26af0e9ea",
+   "octets_source_yaml": 6338,
+   "sha256": "0864f79c4ee3f1e34a5859828b0e4e1c969405cf9f12610f9710f5626e97eb8b",
+   "octets": 5555,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/langchain.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/langchain/INTEGRATION.yaml",
+   "sha256_source_yaml": "8ce93c883464ca81b2ec3ae4dfb2eb23bc7827c1735104bcbaec56594ef94e1c",
+   "octets_source_yaml": 4746,
+   "sha256": "fef9b2fed195d69d47a68914735ff022911bcd15fac08b287b865d20eb4fecca",
+   "octets": 3053,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/langfuse.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/langfuse/INTEGRATION.yaml",
+   "sha256_source_yaml": "c539d5cc602fca641ae5621a098e0535c8b34b08e0168f823f66499fe3885045",
+   "octets_source_yaml": 4691,
+   "sha256": "66ce7500ccebd842fede481f50d1aa66dfc234619e7444f93cf51de3cd813d4e",
+   "octets": 3906,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/litellm.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/litellm/INTEGRATION.yaml",
+   "sha256_source_yaml": "f0397beaf096dcd06aa07b3ece5ca2f0f8b71a1ff94d2ff010f600f955e99fe9",
+   "octets_source_yaml": 4363,
+   "sha256": "3670048ec4b02103faf01e70eaffd0f385ccc21e91fa018ffa7e2b063d39cfe2",
+   "octets": 3319,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/mlflow.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/mlflow/INTEGRATION.yaml",
+   "sha256_source_yaml": "b47b5b4c0c731e2d7ecc8539f181a1bd61133d403b905647fee76644b21b8e78",
+   "octets_source_yaml": 6110,
+   "sha256": "0c8b872ad6a5efb111cdff5a9a98e8eb1bbdcbca3ff303af71db5cf911522e70",
+   "octets": 4990,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/n8n.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/n8n/INTEGRATION.yaml",
+   "sha256_source_yaml": "05f94b1adf47078cf24cdbb1ef1107fd63301f0de74d65e2bb671ac5850dae39",
+   "octets_source_yaml": 8896,
+   "sha256": "3331ec35817b4cc9a853eb671605aa9392d3a97312a926b3975e2bbf69ec15f4",
+   "octets": 7400,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/openai-agents.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/openai-agents/INTEGRATION.yaml",
+   "sha256_source_yaml": "d20697728af76c8b307270c0095c3e372fba7a33061ae6e4e5df3cbe482efad5",
+   "octets_source_yaml": 5687,
+   "sha256": "6512c080cbcdeca71275c46feedac55b3f00d4baa34ecf9bdde97a3ec676367c",
+   "octets": 4581,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  },
+  {
+   "fichier": "manifestes/otel.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "integrations/otel/INTEGRATION.yaml",
+   "sha256_source_yaml": "bb22a24c71513de4b96aa97a60ac377e9f4b7cc68424622e818c88549aeebfbe",
+   "octets_source_yaml": 6932,
+   "sha256": "35b2f97192e6a4af9e7176d07f5a613d697645758c203872ab0021735b5a6e4c",
+   "octets": 5113,
+   "etablit": "une LECTURE du manifeste a la date de collecte",
+   "n_etablit_pas": "aucune execution. Une transcription ne temoigne de rien."
+  }
+ ],
+ "preuves": [
+  {
+   "fichier": "preuves/adk.dry_run_20261130T113040Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/adk/evidence/dry_run_20261130T113040Z.json",
+   "sha256": "ba15080a8014eb3787ac181e594a7f5d6cc8c2b19e0b8fc81b0db07fa7600ed2",
+   "octets": 3439,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/adk.e2_qualification_20261130T113205Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/adk/evidence/e2_qualification_20261130T113205Z.json",
+   "sha256": "9eec9b95b59deb53b19c6d028cda400e9615401a95e07474d96264bf8729547f",
+   "octets": 4016,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/agent-framework.dry_run_20261127T135436Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/agent-framework/evidence/dry_run_20261127T135436Z.json",
+   "sha256": "c597b3751dd2741087555c475b52b546cb23cf526295ed3ef4b5d1c793e91e53",
+   "octets": 1823,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/agent-framework.e2_qualification_20261127T140707Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/agent-framework/evidence/e2_qualification_20261127T140707Z.json",
+   "sha256": "ecd18d04aad26ea62ff1733abb40347149953e7a0da7d29371e72c8d78e8b51d",
+   "octets": 2849,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/agent-framework.e2_qualification_20261127T140858Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/agent-framework/evidence/e2_qualification_20261127T140858Z.json",
+   "sha256": "aa63a41b6ee26262f2631c2f1dc03650ebf02e21c4b9d559dba1ec03a722dba1",
+   "octets": 3069,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/langchain.real_execution_20261125T234924Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/langchain/evidence/real_execution_20261125T234924Z.json",
+   "sha256": "82e78a5dcb18a5a1c2ce18ddc9b3a7d0ea95861313b34643ddc969d6c59f81f1",
+   "octets": 5141,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/langfuse.dry_run_20261126T220352Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/langfuse/evidence/dry_run_20261126T220352Z.json",
+   "sha256": "aa8b3ae1cf12f10203bd1790ee133c548acff1b2aec7990040715f5db790cb8a",
+   "octets": 2301,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/langfuse.e2_qualification_20261126T220436Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/langfuse/evidence/e2_qualification_20261126T220436Z.json",
+   "sha256": "c9b796f92f9e70aafc19bb90c870948044fd57f14f80394a4524199a72953eaf",
+   "octets": 3765,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/langfuse.langfuse_readback_20261126.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/langfuse/evidence/langfuse_readback_20261126.json",
+   "sha256": "1422abe205a2522536604be0f25ac3db038c35d0b8dc3b84f47f10cd6d567b67",
+   "octets": 1625,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/litellm.e2_qualification_20261126T094917Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/litellm/evidence/e2_qualification_20261126T094917Z.json",
+   "sha256": "ebc80d963f3ee0d9deb51eb5fcdf7192bf6c0764f77329b584cd5aca5b996eb5",
+   "octets": 4114,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/mlflow.dry_run_20261126T163959Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/mlflow/evidence/dry_run_20261126T163959Z.json",
+   "sha256": "cc3a2fda2be0ef2432a894819086bf90b9ca690d514c842c14a87869b994fd2c",
+   "octets": 4707,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/mlflow.dry_run_20261126T165426Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/mlflow/evidence/dry_run_20261126T165426Z.json",
+   "sha256": "03f6bc1aa41f5b00100111c20946bfdceed6cf316f0a92aba2d8a71b1ecb40c5",
+   "octets": 4708,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/mlflow.e2_qualification_20261126T165539Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/mlflow/evidence/e2_qualification_20261126T165539Z.json",
+   "sha256": "9f748725bfcf340af42f283ea0f18135495ce0448a57b7b8af87067822516eea",
+   "octets": 5286,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/n8n.dry_run_20261201T183527Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/n8n/evidence/dry_run_20261201T183527Z.json",
+   "sha256": "e276e06d02896f1eb694e46933724d7c38fc27058de1010d1e397c6676e6f85f",
+   "octets": 5875,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/n8n.e2_qualification_20261201T183549Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/n8n/evidence/e2_qualification_20261201T183549Z.json",
+   "sha256": "821deeca7dde0410e3ebf0a5142fed4202742255c2025a73fcc277ca9079358f",
+   "octets": 8417,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/n8n.probe_n8n_2.50.5.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/n8n/evidence/probe_n8n_2.50.5.json",
+   "sha256": "cf8645bc7eaadbf49cd908c9644ef35251259930f1ed720c84cd6aa58cc356c6",
+   "octets": 3729,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/openai-agents.dry_run_20261126T140056Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/openai-agents/evidence/dry_run_20261126T140056Z.json",
+   "sha256": "1cfe10ffb36d4b78dcbcc0c0f1644d04eb6f7e2814ef493953d7e260a6cf5bb9",
+   "octets": 4944,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/openai-agents.e2_qualification_20261126T140137Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/openai-agents/evidence/e2_qualification_20261126T140137Z.json",
+   "sha256": "1fa48e9299bba611ac722c873e00db0e8747a9f522b77ede85872729c261b1f5",
+   "octets": 5492,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/otel.dry_run_20261126T210646Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/otel/evidence/dry_run_20261126T210646Z.json",
+   "sha256": "135fab6d6ec693ca6e7a0ebfa0d4e26541cadffcb928f3a38d9ee266d419daf4",
+   "octets": 4548,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/otel.e2_qualification_20261126T210719Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "integrations/otel/evidence/e2_qualification_20261126T210719Z.json",
+   "sha256": "464046004f57593f7954dba65e28609b84208dce9bb7aebf6b746af31dc09c61",
+   "octets": 5021,
+   "etablit": "les octets sont ceux du commit cite",
+   "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  }
+ ]
+}

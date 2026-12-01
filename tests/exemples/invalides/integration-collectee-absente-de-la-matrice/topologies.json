@@ -1,0 +1,172 @@
+{
+ "document": "matrice-des-topologies-et-capacites-neomundi",
+ "schema_version": 1,
+ "matrice_version": "2026-12-01",
+ "ce_que_cet_exemple_est": "🔴 Une integration COLLECTEE et absente du bloc `integrations` : la lacune disparaitrait du raisonnement, et la matrice paraitrait complete.",
+ "integrations": [],
+ "topologies": [
+  {
+   "id": "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR",
+   "libelle": "Noeud NeoMundi en aval d un HTTP Request dont le fournisseur publie son bloc usage",
+   "integration": "n8n",
+   "execution": {
+    "architecture": "noeud communautaire npm, zero dependance d execution",
+    "ou_tourne_le_code": "dans le processus n8n, en aval du noeud qui a appele le modele",
+    "point_d_accroche": "l item d entree du noeud NeoMundi",
+    "runtime": "node"
+   },
+   "versions": {
+    "version_de_mesure_servie": "3.5.0",
+    "environnement_de_l_epreuve": "Node 24.22.1 sur Windows, ollama llama3.2:3b"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "fournisseur",
+     "provenance": "publiee_par_le_fournisseur",
+     "disponibilite": "selon_la_route",
+     "unite": "jetons"
+    }
+   ],
+   "mesure": {
+    "mesure": [
+     "cinq signaux avec provenance explicite"
+    ],
+    "non_mesure": [
+     "la duree reelle de l appel fournisseur"
+    ],
+    "refus_nommes": [
+     "not_submitted_unverified_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "demontre",
+    "niveau_de_preuve": "e2",
+    "perimetre": "la forme d item que n8n ecrit quand le fournisseur publie son bloc usage, n8n 2.50.5, QUATRE observations",
+    "ne_signifie_pas": "ni un echantillon, ni une verifiabilite par un tiers"
+   },
+   "preuves": {
+    "generation": "demontre",
+    "persistance": "demontre",
+    "relecture": "demontre",
+    "integrite": "non_teste",
+    "authenticite": "non_teste",
+    "verification_autonome": "non_demontre",
+    "note": "4/4 relues comme persistees ; 4/4 SANS CONTRAT RGC (EVPACK-040)."
+   },
+   "limites": [
+    "🔴 La latence est un bracket de workflow, pas la duree du fournisseur."
+   ],
+   "extensions": [
+    {
+     "quoi": "qualifier le chemin d identifiant n8n",
+     "ce_qui_manque": "une saisie humaine de l identifiant dans l interface n8n",
+     "qualifiable_comment": "une campagne E2 apres saisie par un humain"
+    }
+   ],
+   "references": {
+    "role": "exerce",
+    "capacites": [
+     "CAP-PROV-VERSION-DE-MESURE"
+    ],
+    "temoin": {
+     "fichier": "preuves/n8n.e2_qualification_20261201T183549Z.json",
+     "phases": [
+      "provider usage 1",
+      "provider usage 2"
+     ]
+    },
+    "lacune_d_index": {
+     "composant": "integrations",
+     "fichier_attendu": "integrations/n8n/test/decide.test.ts",
+     "raison": "Les sources de cet exemple ne portent aucun index de tests."
+    },
+    "documents": [
+     "neomundi-integrations:integrations/n8n/LIMITATIONS.md"
+    ]
+   }
+  },
+  {
+   "id": "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD",
+   "libelle": "AI Agent n8n avec son sous-noeud Chat Model -- refus eprouve sur un appel reel",
+   "integration": "n8n",
+   "execution": {
+    "architecture": "noeud AI Agent n8n, sous-noeud Chat Model attache",
+    "ou_tourne_le_code": "dans le processus n8n, en aval de la sortie de l Agent",
+    "point_d_accroche": "la sortie {output, intermediateSteps} de l Agent",
+    "runtime": "node"
+   },
+   "versions": {
+    "version_de_mesure_servie": "aucune -- rien n est soumis",
+    "environnement_de_l_epreuve": "phase du releve E2 du 2026-12-01"
+   },
+   "donnees": [
+    {
+     "champ": "token_count",
+     "origine": "aucune",
+     "provenance": "absente",
+     "disponibilite": "jamais",
+     "unite": "sans objet",
+     "note": "le tokenUsage du sous-noeud n est jamais transmis a la sortie de l Agent"
+    }
+   ],
+   "mesure": {
+    "mesure": [],
+    "non_mesure": [
+     "l appel de modele primaire d un AI Agent"
+    ],
+    "refus_nommes": [
+     "not_submitted_no_token_count"
+    ]
+   },
+   "etat_de_qualification": {
+    "etat": "non_supporte",
+    "niveau_de_preuve": "e2",
+    "perimetre": "la sortie d un AI Agent n8n sur 2.50.5 ; refus eprouve le 2026-12-01",
+    "ne_signifie_pas": "ce n est pas un defaut du connecteur"
+   },
+   "preuves": {
+    "generation": "sans_objet",
+    "persistance": "sans_objet",
+    "relecture": "sans_objet",
+    "integrite": "sans_objet",
+    "authenticite": "sans_objet",
+    "verification_autonome": "sans_objet",
+    "note": "Rien n est soumis : le refus lui-meme est la preuve."
+   },
+   "limites": [
+    "🔴 C est la plus grande limite de couverture de cette integration."
+   ],
+   "extensions": [
+    {
+     "quoi": "mesurer l appel de modele d un AI Agent",
+     "ce_qui_manque": "que n8n transmette le tokenUsage du sous-noeud",
+     "qualifiable_comment": "non qualifiable a notre main ; demande close en not planned"
+    }
+   ],
+   "references": {
+    "role": "protege",
+    "capacites": [
+     "CAP-MES-ABSENCE-PAR-SIGNAL"
+    ],
+    "temoin": {
+     "fichier": "preuves/n8n.e2_qualification_20261201T183549Z.json",
+     "phases": [
+      "AI Agent output (n8n#26302)"
+     ]
+    },
+    "lacune_d_index": {
+     "composant": "integrations",
+     "fichier_attendu": "integrations/n8n/test/decide.test.ts",
+     "raison": "Les sources de cet exemple ne portent aucun index de tests."
+    },
+    "documents": [
+     "neomundi-integrations:integrations/n8n/LIMITATIONS.md"
+    ]
+   }
+  }
+ ],
+ "limites": [
+  "⚠ Exemple de contrat. Il ne decrit pas l etat reel de la bibliotheque -- pour cela, `topologies/neomundi/<date>/topologies.json`."
+ ]
+}

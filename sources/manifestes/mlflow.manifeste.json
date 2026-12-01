@@ -1,0 +1,99 @@
+{
+ "billing": {
+  "metered": true,
+  "note": "Every submitted observation is a billed measurement; there is no trace-only route. One observation per measured model call; aggregate spans are never billed. Start with submit=False, which needs no key and opens no socket."
+ },
+ "compatibility": {
+  "measurement_version_verified": "3.5.0 (served live, 4 observations re-read)",
+  "neomundi_sdk": {
+   "min": "2.1.0",
+   "verified": "2.1.0"
+  },
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "python": [
+   "3.11",
+   "3.12",
+   "3.13"
+  ],
+  "target": {
+   "max": "<3.19",
+   "min": "3.18.0",
+   "name": "mlflow-tracing",
+   "verified": "3.18.0"
+  },
+  "writers_verified": [
+   "openai (mlflow.openai.autolog) -- openai 3.60.0 -- measured",
+   "openai-agent (Agents SDK tracer) -- openai-agents 0.26.0 -- refused, 0/0/0 on a silent provider",
+   "langchain (mlflow.langchain.autolog) -- langchain-core 1.8.5 -- refused, copies any usage_metadata",
+   "no writer (LiteLLM's MlflowLogger) -- litellm 1.111.0 -- refused, estimate 14/7/21 on a silent provider (probe only)"
+  ]
+ },
+ "delivered": "2026-11-26",
+ "entrypoint": {
+  "kind": "span_processor_hook",
+  "snippet": "mlflow.openai.autolog()\nprocessor = NeoMundiMlflowProcessor(api_key=..., base_url=\"https://api.neomundi.io\").install()\nclient.chat.completions.create(model=..., messages=...)\nprocessor.flush()\n",
+  "symbol": "mlflow_neomundi.NeoMundiMlflowProcessor"
+ },
+ "evidence": {
+  "cost_chf": 0.12,
+  "level": "e2",
+  "observations_verified_persisted": 4,
+  "offline_tests": 75,
+  "proof": "evidence/e2_qualification_20261126T165539Z.json",
+  "real_observations": 4,
+  "reason": "Four real model calls traced by the real mlflow.openai.autolog into a throwaway local store, against Ollama's OpenAI-compatible endpoint: two Chat Completions inside an application span, one Responses API call, and one stream with stream_options.include_usage. All four served measurement_version 3.5.0 and were re-read as persisted. Two further phases were refused on real spans and billed nothing: a stream WITHOUT include_usage (the provider published no usage, and a count is never estimated in its place) and a hand-written LLM span carrying a count the way LiteLLM's MLflow logger writes its estimate (unverified provenance). The aggregate application span is refused as an aggregate, so nothing is double-counted."
+ },
+ "last_verified": "2026-11-26",
+ "links": {
+  "changelog": "CHANGELOG.md",
+  "examples": "examples/",
+  "limitations": "LIMITATIONS.md",
+  "mission_report": "MISSION_REPORT.md",
+  "notebook": "notebooks/quickstart.ipynb",
+  "readme": "README.md",
+  "readme_fr": "README_FR.md",
+  "value": "VALUE.md"
+ },
+ "maturity": "beta",
+ "name": "MLflow",
+ "package": {
+  "import_name": "mlflow_neomundi",
+  "name": "mlflow-neomundi",
+  "published_on": "pypi",
+  "pypi_url": "https://pypi.org/project/mlflow-neomundi/",
+  "version": "0.1.0"
+ },
+ "refusals": [
+  "A count written by anything but MLflow's openai autolog -- the Agents SDK tracer's zero fill, LiteLLM's estimate, LangChain's usage_metadata, a hand-written span -- is never submitted.",
+  "No provider usage, a partial one or a zero total; never estimated, never rebuilt.",
+  "Agent, chain, workflow and task spans are sums of calls already measured; tools, retrievers and embeddings are not model calls.",
+  "The measurement API is unreachable, so the failure is reported and your call is untouched."
+ ],
+ "slug": "mlflow",
+ "technology": {
+  "homepage": "https://mlflow.org/docs/latest/genai/tracing/",
+  "name": "MLflow Tracing",
+  "what_it_is": "The tracing layer of MLflow, built on OpenTelemetry: autolog instrumentations for model clients and agent frameworks record each call as a span in a trace, stored next to the experiments and runs MLflow users already compare."
+ },
+ "value": {
+  "complements_not_replaces": [
+   "MLflow Tracing and its autolog integrations",
+   "the MLflow UI, experiments and evaluation",
+   "otel-neomundi",
+   "openai-agents-neomundi",
+   "langchain-neomundi"
+  ],
+  "host_keeps": "MLflow keeps its autolog instrumentation, the traces, the tracking store, the UI, experiments and run comparison. The integration appends one function to MLflow's own span processors and replaces nothing.",
+  "neomundi_adds": "Signed, independently verifiable behavioural measurement of each model call MLflow traced, with the provider's own token count and the latency MLflow recorded -- and the NeoMundi request_id and measurement version written back on the MLflow trace, next to the run you compare.",
+  "typical_use": [
+   "Measure the model calls of an application MLflow already traces, without a second instrumentation.",
+   "Open an MLflow trace and find the NeoMundi observation that measured it, by its request_id tag.",
+   "Compare two runs only when their measurement_version matches, as you already do for model versions.",
+   "Find out, for free, which of your traced calls could be measured, with submit=False."
+  ]
+ }
+}

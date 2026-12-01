@@ -1,0 +1,97 @@
+{
+ "billing": {
+  "metered": true,
+  "note": "Every submitted observation is a billed measurement; there is no trace-only route. An agent run is billed once per model call, so a tool-using run costs several observations. Start with submit=False, which needs no key and opens no socket."
+ },
+ "compatibility": {
+  "measurement_version_verified": "3.5.0 (served live, 4 observations re-read)",
+  "neomundi_sdk": {
+   "min": "2.1.0",
+   "verified": "2.1.0"
+  },
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "python": [
+   "3.11",
+   "3.12",
+   "3.13"
+  ],
+  "routes_verified": [
+   "OpenAIResponsesModel (measured) -- openai 3.60.0",
+   "OpenAIChatCompletionsModel (refused) -- openai 3.60.0",
+   "LitellmModel (refused) -- litellm 1.111.0, estimate observed on a silent provider",
+   "AnyLLMModel (refused while loaded) -- any-llm-sdk 1.55.0, source read, not run"
+  ],
+  "target": {
+   "max": "<0.27",
+   "min": "0.26.0",
+   "name": "openai-agents",
+   "verified": "0.26.0"
+  }
+ },
+ "delivered": "2026-11-26",
+ "entrypoint": {
+  "kind": "tracing_processor",
+  "snippet": "processor = NeoMundiTraceProcessor(api_key=..., base_url=\"https://api.neomundi.io\").install()\nresult = await Runner.run(agent, \"What is the weather in Paris?\")\nprocessor.flush()\n",
+  "symbol": "openai_agents_neomundi.NeoMundiTraceProcessor"
+ },
+ "evidence": {
+  "cost_chf": 0.12,
+  "level": "e2",
+  "observations_verified_persisted": 4,
+  "offline_tests": 45,
+  "proof": "evidence/e2_qualification_20261126T140137Z.json",
+  "real_observations": 4,
+  "reason": "Four model calls of a real Agent run through the real Runner on OpenAIResponsesModel, against Ollama's OpenAI-compatible /v1/responses endpoint, whose usage block publishes integer token counts. Two plain runs plus a tool run that produced two model calls -- the tool-call blind spot, closed on a real run. Two further phases were refused on real spans and billed nothing: a Chat Completions generation span (unverified token count) and a run with trace_include_sensitive_data=False (no provider response on the span). Served measurement_version 3.5.0 on all four."
+ },
+ "last_verified": "2026-11-26",
+ "links": {
+  "changelog": "CHANGELOG.md",
+  "examples": "examples/",
+  "limitations": "LIMITATIONS.md",
+  "mission_report": "MISSION_REPORT.md",
+  "notebook": "notebooks/quickstart.ipynb",
+  "readme": "README.md",
+  "readme_fr": "README_FR.md",
+  "value": "VALUE.md"
+ },
+ "maturity": "beta",
+ "name": "OpenAI Agents SDK",
+ "package": {
+  "import_name": "openai_agents_neomundi",
+  "name": "openai-agents-neomundi",
+  "published_on": "pypi",
+  "pypi_url": "https://pypi.org/project/openai-agents-neomundi/",
+  "version": "0.1.1"
+ },
+ "refusals": [
+  "A Chat Completions or LiteLLM generation span is never submitted; its usage is zero-filled, or a local estimate, and cannot be traced to the provider.",
+  "Turn and task spans are sums of calls already measured; tool executions and agent steps are not model calls.",
+  "No provider usage, a partial one, a run without sensitive data, or AnyLLMModel loaded -- the count's origin cannot be established.",
+  "The measurement API is unreachable, so the failure is reported and your agent run is untouched."
+ ],
+ "slug": "openai-agents",
+ "technology": {
+  "homepage": "https://openai.github.io/openai-agents-python/",
+  "name": "OpenAI Agents SDK",
+  "what_it_is": "OpenAI's framework for agentic applications: agents with tools, handoffs, guardrails and sessions, run in a loop by a Runner, with built-in tracing and pluggable trace processors."
+ },
+ "value": {
+  "complements_not_replaces": [
+   "the Agents SDK's tracing and the OpenAI traces dashboard",
+   "litellm-neomundi",
+   "langchain-neomundi",
+   "otel-neomundi"
+  ],
+  "host_keeps": "The Agents SDK keeps the agent loop, tools, handoffs, guardrails and its tracing -- including its own exporter to the OpenAI dashboard and any processor you registered. The processor is appended and evicts nobody.",
+  "neomundi_adds": "Signed, independently verifiable behavioural measurement of every model call the agent loop makes -- the call that decides on a tool and the one that reads its result -- with the provider's own token count and the latency the SDK recorded, each outcome naming the agent and the tools it requested.",
+  "typical_use": [
+   "Measure each step of a tool-using agent, not only its final answer.",
+   "Detect a behavioural regression that appears only when the model decides on, or reads, a tool.",
+   "Find out, for free, which of your agents' calls could be measured, with submit=False."
+  ]
+ }
+}

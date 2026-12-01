@@ -1,0 +1,93 @@
+{
+ "billing": {
+  "metered": true,
+  "note": "Every submitted observation is a billed measurement. Nothing is billed for a span alone: only an interaction with a count declared from the provider's response is submitted. Start with submit=False, which needs no key and opens no socket."
+ },
+ "compatibility": {
+  "measurement_version_verified": "3.5.0 (served live, 4 observations re-read)",
+  "neomundi_sdk": {
+   "min": "2.1.0",
+   "verified": "2.2.0"
+  },
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "python": [
+   "3.11",
+   "3.12",
+   "3.13"
+  ],
+  "requires": [
+   "otel-neomundi>=0.2.0,<0.3 -- published 2026-11-28; the floor and the runtime requirement now agree"
+  ],
+  "target": {
+   "max": "<3.0",
+   "min": "2.15.1",
+   "name": "google-adk",
+   "verified": "2.15.1"
+  }
+ },
+ "delivered": "2026-11-28",
+ "entrypoint": {
+  "kind": "callbacks",
+  "snippet": "processor = NeoMundiSpanProcessor(submit=False, tracer_provider=provider)\nprovider.add_span_processor(processor)\nbefore, after, mailbox = callbacks(processor)\nagent = LlmAgent(..., before_model_callback=before, after_model_callback=after)\n# the Outcome arrives on processor.outcomes, after ADK ends its model span\n# join(spans, trace_id=o.trace_id, span_id) gives the tool result it consumed\n",
+  "symbol": "adk_neomundi.callbacks"
+ },
+ "evidence": {
+  "cost_chf": 0.12,
+  "level": "e2",
+  "observations_verified_persisted": 4,
+  "offline_tests": 23,
+  "proof": "evidence/e2_qualification_20261130T113205Z.json",
+  "real_observations": 4,
+  "reason": "Four real model calls of a real ADK agent, measured through ADK's own before/after model callbacks and submitted to https://api.neomundi.io: 4 observations, 4/4 re-read as persisted, measurement_version 3.5.0, 0.12 CHF on a ceiling of 1.20. Two plain turns, then one turn where the model asked for a function tool and read its result -- two model calls, two observations, and the tool span was never submitted as one. mailbox.refused was 0: no turn ran unmeasured. The twenty-three offline tests still hold; this adds the real execution they could not provide."
+ },
+ "last_verified": "2026-11-28",
+ "links": {
+  "changelog": "CHANGELOG.md",
+  "examples": "examples/",
+  "limitations": "LIMITATIONS.md",
+  "notebook": "notebooks/quickstart.ipynb",
+  "readme": "README.md",
+  "readme_fr": "README_FR.md",
+  "value": "VALUE.md"
+ },
+ "maturity": "beta",
+ "name": "Google ADK",
+ "package": {
+  "import_name": "adk_neomundi",
+  "name": "adk-neomundi",
+  "published_on": "pypi",
+  "pypi_url": "https://pypi.org/project/adk-neomundi/",
+  "version": "0.1.0"
+ },
+ "refusals": [
+  "A token count read from a span is never submitted; only the count the provider returned in its response.",
+  "A second model call while one is still pending is REFUSED, not overwritten -- a wrong measurement is worse than a missing one, and mailbox.refused counts them.",
+  "An exception raised by the application is refused immediately and never deferred.",
+  "A model span that never ends yields an explicit refusal at shutdown, never a fabricated measurement.",
+  "Several tool spans in one trace are ambiguous; which one the model consumed is not guessed."
+ ],
+ "slug": "adk",
+ "technology": {
+  "homepage": "https://google.github.io/adk-docs/",
+  "name": "Google Agent Development Kit (Python)",
+  "what_it_is": "Google's framework for building agents. It emits OpenTelemetry GenAI spans of its own for the model calls and the tool calls it runs, which an application exports to the tracing backend it already has."
+ },
+ "value": {
+  "complements_not_replaces": [
+   "Google ADK's own OpenTelemetry telemetry",
+   "otel-neomundi, which this integration DEPENDS ON and never duplicates",
+   "your tracing backend (Jaeger, Tempo, Cloud Trace, Datadog...)"
+  ],
+  "host_keeps": "Google ADK keeps the agent, the tools, the runner, its own telemetry and the tracing backend you already run. Nothing is replaced and no model call is rewritten, blocked or read.",
+  "neomundi_adds": "Signed, independently verifiable behavioural measurement of the model calls your agent already traces, with the NeoMundi request_id written into the same trace -- plus the tool result the model call consumed, joined from the trace rather than guessed.",
+  "typical_use": [
+   "Measure the model turns of an ADK agent without a second timer or a second instrumentation.",
+   "Read a tool's recorded result next to the model answer that consumed it, from telemetry alone.",
+   "Find out, for free, which of your agent's turns could be measured, with submit=False."
+  ]
+ }
+}

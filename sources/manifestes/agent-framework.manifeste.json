@@ -1,0 +1,101 @@
+{
+ "billing": {
+  "metered": true,
+  "note": "Every submitted observation is a billed measurement; there is no trace-only route. A refusal opens no socket and costs nothing, which examples/02_refusals.py demonstrates by printing the billed count: zero. There is no sampling in 0.1.0."
+ },
+ "compatibility": {
+  "connectors_not_verified": [
+   "OpenAIChatClient (Responses API)",
+   "Azure, Anthropic, Bedrock, Gemini, Mistral, Ollama",
+   "Copilot Studio, Foundry -- see LIMITATIONS section 7"
+  ],
+  "connectors_verified": [
+   "agent-framework-openai 1.18.2, OpenAIChatCompletionClient (Chat Completions), against Infomaniak's OpenAI-compatible route"
+  ],
+  "measurement_version_verified": "3.5.0 (E2, 2026-11-27)",
+  "neomundi_sdk": {
+   "min": "2.2.0",
+   "verified": "2.2.0"
+  },
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "python": [
+   "3.11",
+   "3.12",
+   "3.13"
+  ],
+  "target": {
+   "max": "<2.0",
+   "min": "1.26.0",
+   "name": "agent-framework-core",
+   "verified": "1.26.0"
+  }
+ },
+ "delivered": "2026-11-27",
+ "entrypoint": {
+  "kind": "middleware",
+  "snippet": "measure = NeoMundiChatMiddleware(api_key=..., base_url=\"https://api.neomundi.io\")\nchat = OpenAIChatCompletionClient(model=\"gpt-4o-mini\", middleware=[measure])\nreply = await chat.get_response(\"What is the capital of France?\")\nprint(measure.last_outcome.request_id)  # your correlation key\n",
+  "symbol": "agent_framework_neomundi.NeoMundiChatMiddleware"
+ },
+ "evidence": {
+  "cost_chf": 0.06,
+  "level": "e2",
+  "observations_verified_persisted": 2,
+  "offline_tests": 21,
+  "proof": "evidence/e2_qualification_20261127T140858Z.json",
+  "real_observations": 2,
+  "reason": "Two real interactions through a real Agent Framework OpenAIChatCompletionClient against Infomaniak's OpenAI-compatible route, with NeoMundiChatMiddleware attached. The provider published a usage block, the framework carried it, both served measurement_version 3.5.0 and both were re-read from the API as persisted. Two further phases ran on real calls and billed nothing: a streaming invocation, refused by name, and submit=False on a real response. Twenty-one offline tests drive the framework's REAL middleware pipeline over httpx.MockTransport. Two of them are a regression: the FIRST real run returned HTTP 422 because source_type and mode were forwarded as explicit null, which the offline double had accepted. Nothing was billed by that failure -- the refusal path held."
+ },
+ "last_verified": "2026-11-27",
+ "links": {
+  "changelog": "CHANGELOG.md",
+  "examples": "examples/",
+  "limitations": "LIMITATIONS.md",
+  "notebook": "notebooks/quickstart.ipynb",
+  "readme": "README.md",
+  "readme_fr": "README_FR.md",
+  "value": "VALUE.md"
+ },
+ "maturity": "beta",
+ "name": "Microsoft Agent Framework",
+ "package": {
+  "import_name": "agent_framework_neomundi",
+  "name": "agent-framework-neomundi",
+  "published_on": "pypi",
+  "version": "0.1.0"
+ },
+ "refusals": [
+  "A token count is never invented. A provider that publishes none leaves usage_details absent, and the call is refused by name rather than measured.",
+  "A zero, or anything that is not a positive integer, is not a token count.",
+  {
+   "A streaming invocation is refused by name": "usage exists only once the stream is consumed, and this middleware resumes before that."
+  },
+  "No exception of ours reaches the host application -- measured, because the framework does NOT isolate a failing middleware.",
+  {
+   "The host's own failure is recorded and re-raised untouched": "swallowing it would hide a failure from the application."
+  }
+ ],
+ "slug": "agent-framework",
+ "technology": {
+  "homepage": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+  "name": "Microsoft Agent Framework",
+  "what_it_is": "Microsoft's agent runtime, which unifies and succeeds Semantic Kernel and AutoGen -- both now in maintenance. It exposes a ChatMiddleware layer that brackets every model call, and emits OpenTelemetry natively."
+ },
+ "value": {
+  "complements_not_replaces": [
+   "Agent Framework's native OpenTelemetry emission",
+   "otel-neomundi, which can read the same spans but must have the count declared by hand",
+   "your tracing backend"
+  ],
+  "host_keeps": "Agent Framework keeps the agent runtime, the connectors, the OpenTelemetry emission, the typed usage_details and the model metadata it already carries. The middleware is added to the client and replaces nothing. And it keeps a property worth naming: when a provider publishes no token count, the framework leaves usage_details absent rather than filling it.",
+  "neomundi_adds": "Signed, independently verifiable behavioural measurement of each model call the framework makes -- five signals with explicit provenance and an explicit measured / not-measured state -- attached at the framework's own middleware layer, with the latency measured around the call rather than read off a span. It never invents a token count: a provider that publishes none produces a named refusal and no bill.",
+  "typical_use": [
+   "Measure every model call of an Agent Framework application without writing a measurement call per site.",
+   "Find out, for free and with submit=False, which of your calls could be measured at all.",
+   "Account for model behaviour to an auditor who does not take your word for it."
+  ]
+ }
+}

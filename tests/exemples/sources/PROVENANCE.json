@@ -1,0 +1,47 @@
+{
+ "document": "provenance-des-sources-de-la-matrice-des-topologies",
+ "schema_version": 1,
+ "copie_le": "2026-12-01",
+ "pourquoi": "Sources MINIMALES des exemples de contrat. 🔴 Ce ne sont pas des preuves : ce sont les memes octets que `sources/`, reduits a UNE integration pour que chaque contre-exemple tienne en vingt lignes et nomme UN seul defaut.",
+ "source": {
+  "depot": "neomundi-io/neomundi-integrations",
+  "visibilite": "prive",
+  "ref": "main",
+  "commit": "34388da892c402c405f16e85491d9580fdad3ac1"
+ },
+ "ou_la_porte_est_tenue": "dans le chargeur, comme pour `sources/`.",
+ "limites": [
+  "⚠ Une seule integration : ces sources ne servent QU aux exemples."
+ ],
+ "manifestes": [
+  {
+   "fichier": "manifestes/n8n.manifeste.json",
+   "sorte": "transcription_json",
+   "chemin_source": "(copie de sources/manifestes/n8n.manifeste.json)",
+   "sha256": "3331ec35817b4cc9a853eb671605aa9392d3a97312a926b3975e2bbf69ec15f4",
+   "octets": 7400,
+   "etablit": "les octets sont ceux de sources/",
+   "n_etablit_pas": "rien de plus : ce sont des sources d exemple"
+  }
+ ],
+ "preuves": [
+  {
+   "fichier": "preuves/n8n.e2_qualification_20261201T183549Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "(copie de sources/preuves/n8n.e2_qualification_20261201T183549Z.json)",
+   "sha256": "821deeca7dde0410e3ebf0a5142fed4202742255c2025a73fcc277ca9079358f",
+   "octets": 8417,
+   "etablit": "les octets sont ceux de sources/",
+   "n_etablit_pas": "rien de plus : ce sont des sources d exemple"
+  },
+  {
+   "fichier": "preuves/n8n.dry_run_20261201T183527Z.json",
+   "sorte": "copie_a_l_octet",
+   "chemin_source": "(copie de sources/preuves/n8n.dry_run_20261201T183527Z.json)",
+   "sha256": "e276e06d02896f1eb694e46933724d7c38fc27058de1010d1e397c6676e6f85f",
+   "octets": 5875,
+   "etablit": "les octets sont ceux de sources/",
+   "n_etablit_pas": "🔴 RIEN : c est un essai a blanc, present ICI pour que le contre-exemple `temoin-sur-un-dry-run` ait quelque chose a citer"
+  }
+ ]
+}
