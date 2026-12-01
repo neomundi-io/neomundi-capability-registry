@@ -73,6 +73,20 @@ RACINE_SOURCES: Path = Path(__file__).resolve().parents[2] / "sources"
 #: Racine de l index des temoins de test, partagee avec le registre.
 RACINE_TEMOINS: Path = Path(__file__).resolve().parents[2] / "temoins"
 
+#: 🔴 LA VERSION DE MATRICE EN SERVICE, declaree UNE fois.
+#:
+#: ⚠ Elle etait recopiee dans quatre etapes de CI. Une migration obligeait a
+#: retrouver quatre endroits, et en oublier un aurait charge l ANCIENNE matrice
+#: en silence -- une matrice qui parait simplement plus modeste.
+VERSION_EN_SERVICE: str = "2026-12-01"
+
+
+def racine_en_service() -> Path:
+    """Le repertoire de la version de matrice en service."""
+    return (
+        Path(__file__).resolve().parents[2] / "topologies" / "neomundi" / VERSION_EN_SERVICE
+    )
+
 #: Etat d une topologie, domaine FERME.
 #:
 #: ⚠ `non_supporte` et `non_teste` ne sont PAS synonymes, et c est la
