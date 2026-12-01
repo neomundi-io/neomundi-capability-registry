@@ -112,6 +112,104 @@ jobs:
           print('aucune dependance d execution, aucun import de moteur produit')
           "
 
+      # 🔴 Le catalogue des actifs se REGENERE a l identique. Ses liens vers
+      # le registre sont DERIVES, jamais ecrits a la main : un lien ecrit a la
+      # main serait une seconde source de verite, et les deux divergeraient.
+      - name: le catalogue des actifs se regenere a l identique
+        run: python scripts/construire_catalogue.py --verifier
+
+      # 🔴 LE controle du lien. Un catalogue dont les liens ne sont pas
+      # verifies pourrit en silence : une capacite renommee laisse un actif
+      # pointant vers rien, et personne ne le sait.
+      - name: tout CAP cite par un actif existe, et aucune absence n est portee
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_capacites.registre import charger as charger_registre
+          from neomundi_capacites.catalogue import charger, capacites_sans_actif
+          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          declarees = frozenset(
+              c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
+          )
+          cat = charger(Path('catalogue/neomundi/2026-12-01'), declarees)
+          d = cat.decomptes()
+          print('actifs            :', d['actifs'])
+          print('capacites portees :', d['capacites_portees'])
+          print('absences          :', d['absences_declarees'])
+          portees = {c for a in cat.actifs for c in a.capacites}
+          comptabilisees = frozenset(c.identifiant for c in r.comptabilisees)
+          sans_temoin = {c.identifiant for c in r.sans_temoin}
+          assert portees <= declarees
+          assert not (portees & sans_temoin), (
+              'une capacite declaree SANS TEMOIN est portee par un actif : un '
+              'actif qui porte une absence la rend presentable'
+          )
+          orphelines = capacites_sans_actif(cat, comptabilisees)
+          assert orphelines == (), (
+              f'capacites comptabilisees que nul actif ne porte : {orphelines}. '
+              'Soit une capacite fantome, soit un actif manquant au catalogue.'
+          )
+          assert len(sans_temoin) == 4, (
+              'le nombre d absences declarees a change. Une absence qui '
+              'disparait sans temoin ajoute est COMBLEE, pas resolue.'
+          )
+          "
+
+      # 🔴 Proprietaire, droits et couts sont des faits JURIDIQUES. Le jour ou
+      # le porteur du projet les declarera, cette etape rougira -- et c est
+      # voulu : les renseigner est une decision, pas un effet de bord.
+      - name: aucun droit ni cout n est DEVINE par le catalogue
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_capacites.registre import charger as charger_registre
+          from neomundi_capacites.catalogue import charger, CHAMPS_NON_TECHNIQUES
+          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          declarees = frozenset(
+              c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
+          )
+          cat = charger(Path('catalogue/neomundi/2026-12-01'), declarees)
+          absences = cat.decomptes()['absences_declarees']
+          print(absences)
+          assert set(absences) == set(CHAMPS_NON_TECHNIQUES)
+          assert all(n == len(cat.actifs) for n in absences.values()), (
+              'un champ non technique est renseigne. Si le porteur du projet l a '
+              'declare, cette etape doit etre MISE A JOUR avec la source -- pas '
+              'supprimee. Les deviner serait pire qu un catalogue absent : on '
+              's en servirait pour decider d une cession ou d une licence.'
+          )
+          "
+
+      # 🔴 Deux artefacts, deux autorites. Un champ de l un chez l autre est le
+      # debut de la fusion des deux -- et la fusion ferait du catalogue un
+      # second registre, donc un registre parallele.
+      - name: le catalogue et le registre ne se melangent pas
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          brut = json.loads(
+              Path('catalogue/neomundi/2026-12-01/catalogue.json')
+              .read_text(encoding='utf-8')
+          )
+          champs_du_registre = {
+              'sait_faire', 'temoins', 'qualification', 'donnees_exploitees',
+              'preuves_produites', 'automatisation',
+          }
+          intrus = [
+              (a['id'], sorted(champs_du_registre & set(a)))
+              for a in brut['actifs']
+              if champs_du_registre & set(a)
+          ]
+          assert not intrus, intrus
+          sens = brut['le_lien_au_registre']['sens']
+          assert 'DEPEND du registre' in sens and 'jamais l inverse' in sens
+          print('deux autorites distinctes, dependance a sens unique')
+          source = Path('src/neomundi_capacites/catalogue.py').read_text(encoding='utf-8')
+          assert 'neomundi_coverage' not in source
+          print('le catalogue n importe aucun moteur produit')
+          "
+
       - name: ruff
         run: python -m ruff check .
 
