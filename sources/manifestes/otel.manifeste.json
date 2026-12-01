@@ -1,0 +1,95 @@
+{
+ "billing": {
+  "metered": true,
+  "note": "Every submitted observation is a billed measurement; there is no trace-only route. Nothing is billed for a span alone: only an interaction with a declared count is submitted. Start with submit=False, which needs no key and opens no socket."
+ },
+ "compatibility": {
+  "instrumentations_verified": [
+   "opentelemetry-instrumentation-openai-v2 2.4b0 with opentelemetry-util-genai 1.1b0",
+   "opentelemetry-instrumentation-openai (OpenLLMetry) 0.63.1 and 0.30.0 -- probes only"
+  ],
+  "measurement_version_verified": "3.5.0 (E2, 2026-11-26)",
+  "neomundi_sdk": {
+   "min": "2.1.0",
+   "verified": "2.1.0"
+  },
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "python": [
+   "3.11",
+   "3.12",
+   "3.13"
+  ],
+  "target": {
+   "max": "<2.0",
+   "min": "1.45.2",
+   "name": "opentelemetry-sdk",
+   "verified": "1.45.2"
+  }
+ },
+ "delivered": "2026-11-26",
+ "entrypoint": {
+  "kind": "span_processor",
+  "snippet": "processor = NeoMundiSpanProcessor(api_key=..., base_url=\"https://api.neomundi.io\")\ntracer_provider.add_span_processor(processor)\nwith processor.interaction() as interaction:\n    reply = client.chat.completions.create(model=..., messages=...)\n    interaction.declare(token_count=reply.usage.total_tokens if reply.usage else None)\n",
+  "symbol": "otel_neomundi.NeoMundiSpanProcessor"
+ },
+ "evidence": {
+  "cost_chf": 0.12,
+  "level": "e2",
+  "observations_verified_persisted": 4,
+  "offline_tests": 101,
+  "proof": "evidence/e2_qualification_20261126T210719Z.json",
+  "real_observations": 4,
+  "reason": "0.2.0 adds two opt-in generic capabilities -- a deferred close for hosts that end their model span after the application's callback, and a read-only model-to-tool join -- with 44 further offline tests and 9 concurrency tests up to 24 threads. 🔴 Neither changes what is submitted: the count stays caller-declared and the refusal set is unchanged. The E2 evidence below is unchanged and still describes 0.1.0's real run. Four real interactions through the openai client instrumented by opentelemetry-instrumentation-openai-v2, against Ollama's OpenAI-compatible endpoint, with NeoMundiSpanProcessor on the tracer provider. The application declares the count from reply.usage.total_tokens; all four served measurement_version 3.5.0 and were re-read as persisted. Two further phases were refused on real spans and billed nothing: a span carrying the provider's usage where the application declared nothing, and a streamed call without include_usage. OpenTelemetry has no attribute distinguishing a published count from an estimate, so a count the application does not declare is refused rather than read off the span."
+ },
+ "last_verified": "2026-11-26",
+ "links": {
+  "changelog": "CHANGELOG.md",
+  "examples": "examples/",
+  "limitations": "LIMITATIONS.md",
+  "mission_report": "MISSION_REPORT.md",
+  "notebook": "notebooks/quickstart.ipynb",
+  "readme": "README.md",
+  "readme_fr": "README_FR.md",
+  "value": "VALUE.md"
+ },
+ "maturity": "beta",
+ "name": "OpenTelemetry",
+ "package": {
+  "import_name": "otel_neomundi",
+  "name": "otel-neomundi",
+  "published_on": "pypi",
+  "pypi_url": "https://pypi.org/project/otel-neomundi/",
+  "version": "0.2.0"
+ },
+ "refusals": [
+  "A token count read from a span is never submitted; only the count the caller declares from its provider's response.",
+  "No GenAI span, or more than one, inside an interaction -- which call is meant is not guessed.",
+  "A failed model call, or an exception in the application's block, is not measured.",
+  "The measurement API is unreachable, so the failure is reported and your call is untouched."
+ ],
+ "slug": "otel",
+ "technology": {
+  "homepage": "https://opentelemetry.io/",
+  "name": "OpenTelemetry (GenAI semantic conventions)",
+  "what_it_is": "The vendor-neutral tracing standard. Instrumentations for model clients (contrib openai-v2, OpenLLMetry and others) emit GenAI spans that the application exports to the backend it already runs."
+ },
+ "value": {
+  "complements_not_replaces": [
+   "OpenTelemetry GenAI instrumentations (contrib openai-v2, OpenLLMetry)",
+   "your tracing backend (Jaeger, Tempo, Honeycomb, Datadog...)",
+   "litellm-neomundi",
+   "langchain-neomundi"
+  ],
+  "host_keeps": "OpenTelemetry keeps the instrumentation, the pipeline, the exporters, the sampling and the tracing backend you already run. The processor is added next to your exporters and replaces nothing.",
+  "neomundi_adds": "Signed, independently verifiable behavioural measurement of a model call you already trace, using the latency the trace observed -- and the NeoMundi request_id written into the same trace. It never turns a span's token count into a measurement: a span cannot prove where that count came from.",
+  "typical_use": [
+   "Measure the model calls of an application that is already traced, without a second timer or a second instrumentation.",
+   "Jump from a trace in your backend to its NeoMundi observation, and back, with neomundi.request_id.",
+   "Find out, for free, which of your traced calls could be measured, with submit=False."
+  ]
+ }
+}

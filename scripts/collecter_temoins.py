@@ -82,10 +82,24 @@ TEMOINS = RACINE / "temoins"
 #: | `evidence-public` | `def cas_*` | 30 fichiers `test_*.py` et **zero** `def test_` |
 #: | `evidence-gateway` | `def controle_*` | 13 fichiers, **3** cas vus au premier jet |
 #: | verificateur Rust | `#[test] fn` | hors des deux familles precedentes |
+#:
+#: 🔴 **Et un CINQUIEME angle mort, mesure le 2026-12-01 : `async def`.** Le
+#: motif Python ne reconnaissait que `def test_*`. Mesure sur
+#: `neomundi-integrations` : l index portait **7** cas pour `agent-framework`
+#: alors que le fichier en contient **21**, dont **14** en `async def test_`.
+#:
+#: ⚠ Le collecteur ne rendait pas une erreur : il rendait **moins de temoins**,
+#: en silence -- le defaut le plus dangereux d un collecteur, parce qu un index
+#: qui manque de cas **parait simplement plus modeste**.
+#:
+#: 🔴 Les index deja collectes NE SONT PAS recollectes par cette correction :
+#: une recollecte exige les dix depots en local, et en lancer une sans les
+#: avoir tous **viderait** les index des depots absents. La correction prend
+#: effet a la prochaine collecte complete.
 MOTIFS_DE_TEST: tuple[tuple[str, str], ...] = (
     (
         r".*(?:^|/)(?:test_[A-Za-z0-9_]+|planchers)\.py$",
-        r"^\s*def ((?:test|cas|controle)_[A-Za-z0-9_]+)\(",
+        r"^\s*(?:async )?def ((?:test|cas|controle)_[A-Za-z0-9_]+)\(",
     ),
     # ⚠ `node_modules` est EXCLU explicitement : le depot du Control Tower
     # en suit 19 881 fichiers (c est `EVPACK-011`, ouvert), et les indexer

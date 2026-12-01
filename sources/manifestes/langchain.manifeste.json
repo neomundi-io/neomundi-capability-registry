@@ -1,0 +1,90 @@
+{
+ "billing": {
+  "metered": true,
+  "note": "Every submitted observation is a billed measurement; there is no trace-only route. sample_rate defaults to 1.0, so read the cost section before pointing this at a busy application."
+ },
+ "compatibility": {
+  "measurement_version_verified": "3.5.0",
+  "neomundi_sdk": {
+   "min": "2.2.0",
+   "verified": "2.2.0"
+  },
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "python": [
+   "3.11",
+   "3.12",
+   "3.13"
+  ],
+  "target": {
+   "max": "<2.0",
+   "min": "1.0",
+   "name": "langchain-core",
+   "verified": "1.8.5"
+  }
+ },
+ "delivered": "2026-11-26",
+ "entrypoint": {
+  "kind": "callback_handler",
+  "snippet": "handler = NeoMundiCallbackHandler(api_key=..., base_url=\"https://api.neomundi.io\")\nanswer = chain.invoke(question, config={\"callbacks\": [handler]})\nprint(handler.last_outcome.request_id)  # your correlation key\n",
+  "symbol": "langchain_neomundi.NeoMundiCallbackHandler"
+ },
+ "evidence": {
+  "cost_chf": 0.18,
+  "level": "e2",
+  "observations_verified_persisted": 6,
+  "offline_tests": 59,
+  "proof": "evidence/real_execution_20261125T234924Z.json",
+  "real_observations": 6
+ },
+ "last_verified": "2026-11-26",
+ "links": {
+  "changelog": "CHANGELOG.md",
+  "evidence": "evidence/",
+  "examples": "examples/",
+  "limitations": "LIMITATIONS.md",
+  "mission_report": "MISSION_REPORT.md",
+  "notebook": "notebooks/quickstart.ipynb",
+  "readme": "README.md",
+  "readme_fr": "README_FR.md",
+  "value": "VALUE.md"
+ },
+ "maturity": "beta",
+ "name": "LangChain",
+ "package": {
+  "import_name": "langchain_neomundi",
+  "name": "langchain-neomundi",
+  "published_on": "pypi",
+  "pypi_url": "https://pypi.org/project/langchain-neomundi/",
+  "version": "0.2.1"
+ },
+ "refusals": [
+  "The provider reports no token count, so nothing is submitted and nothing is estimated.",
+  "Your own LLM call failed, so there is no complete interaction to measure.",
+  "The measurement API is unreachable, so the failure is reported and your chain is untouched.",
+  "Sampling excluded the run, so no socket opens and nothing is billed."
+ ],
+ "slug": "langchain",
+ "technology": {
+  "homepage": "https://www.langchain.com/",
+  "name": "LangChain",
+  "what_it_is": "The most widely used framework for composing LLM applications: chains, retrievers, agents and tools."
+ },
+ "value": {
+  "complements_not_replaces": [
+   "LangSmith",
+   "Langfuse",
+   "OpenTelemetry"
+  ],
+  "host_keeps": "LangChain keeps orchestration, prompting, retrieval and whatever tracing stack you already run.",
+  "neomundi_adds": "Signed, independently verifiable behavioural measurement of each LLM interaction -- five signals with explicit provenance and an explicit measured / not-measured state -- without writing a measurement call per call site.",
+  "typical_use": [
+   "Detect a behavioural regression that latency, cost and error rate do not show.",
+   "Answer an audit with signed records instead of log lines you assert yourself.",
+   "Produce runtime inputs to an EU AI Act dossier, which cannot be retrofitted."
+  ]
+ }
+}

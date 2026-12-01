@@ -7,3 +7,11 @@
 # 🔴 Les temoins sont des octets porteurs d empreinte. Git ne doit JAMAIS y
 # toucher.
 temoins/** -text -diff
+
+# 🔴 Les SOURCES de la matrice des topologies sont des octets porteurs
+# d empreinte, exactement comme les temoins : la porte de la matrice resout
+# chaque phase citee contre leur sha256. Une conversion de fin de ligne
+# changerait l empreinte, et le controle deviendrait faux SANS que rien ne
+# rougisse.
+sources/** -text -diff
+tests/exemples/sources/** -text -diff

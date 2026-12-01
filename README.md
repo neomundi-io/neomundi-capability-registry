@@ -9,8 +9,17 @@ composant, avec pour chaque capacité un ou plusieurs **témoins résolvables**.
 > due diligence, AI Quality Assurance — **consomment** ce registre ; ils ne le
 > définissent pas.
 
-**État au 2026-12-01 : 41 capacités déclarées · 37 comptabilisées · 90 témoins
-résolus · 13 domaines · 4 absences inscrites pour se voir.**
+**État au 2026-12-01.**
+
+| artefact | état |
+|---|---|
+| **registre** des capacités — `registre/` | 41 déclarées · 37 comptabilisées · 90 témoins résolus · 13 domaines · 4 absences inscrites pour se voir |
+| **catalogue** des actifs — `catalogue/` | 17 actifs · 37 capacités portées · 51 absences déclarées |
+| **matrice** des topologies — `topologies/` | 10 intégrations · 34 topologies · 44 phases résolues · 12 démontrées en réel · 11 refus démontrés |
+
+🔴 **Trois artefacts, trois autorités, une seule dépendance** : catalogue et
+matrice **dépendent** du registre, jamais l'inverse, et un test l'interdit dans
+les deux sens.
 
 ---
 
@@ -125,14 +134,89 @@ signerait un accord jamais constaté.
 témoins, en silence.** C'est le défaut le plus dangereux d'un collecteur, parce
 qu'un registre qui manque de témoins paraît simplement plus modeste.
 
-## 7. Aucune dépendance d'exécution
+### 🔴 Et un **cinquième** angle mort, mesuré le 2026-12-01 : `async def`
+
+Le motif Python ne reconnaissait que `def test_*`. Mesuré sur
+`neomundi-integrations` : l'index porte **7** cas pour `agent-framework` alors
+que le fichier en contient **21** — les **14** autres sont en
+`async def test_`.
+
+🟢 **Le motif est corrigé** et `tests/test_collecteur.py` le fige, dans les deux
+sens : il accepte `async def`, et il n'accepte pas n'importe quoi.
+
+🔴 **Les index déjà collectés ne sont PAS recollectés par cette correction** :
+une recollecte exige les dix dépôts en local, et en lancer une sans les avoir
+tous **viderait** les index des dépôts absents. L'effet est à la prochaine
+collecte complète, et la matrice des topologies **nomme** cette lacune.
+
+⚠ **Autre péremption nommée** : l'index est antérieur à la fusion de la PR #72
+de `neomundi-integrations`, donc les **41** cas TypeScript de `n8n` n'y sont
+pas. Ce n'est pas une convention manquante — le motif `.test.ts` existe — c'est
+une date.
+
+## 7. La matrice des topologies — `topologies/`
+
+Le registre répond *« que sait faire NeoMundi ? »*. Il porte **une** capacité de
+domaine `integrations`, et elle est **générique**.
+
+🔴 **Elle ne dit rien de l'hôte.** Elle ne dit pas quelle topologie a été mesurée
+contre la production, laquelle est refusée par conception, et laquelle n'a jamais
+tourné. C'est le trou que la matrice remplit — un **axe différent**, pas une
+redite.
+
+| | registre | matrice |
+|---|---|---|
+| axe | composant → capacité | **intégration → topologie** |
+| question | que sait faire NeoMundi | **où cela a-t-il été démontré** |
+| témoin | nom de test, contrat servi, cas figé | **phase d'un relevé d'exécution réel** |
+
+### 🔴 La porte : une qualification E2 ne s'extrapole pas
+
+> Une topologie déclarée `e2` doit citer une **phase soumise** d'un relevé de
+> qualification copié à l'octet. Sinon le chargement est refusé.
+
+Et la réciproque compte autant : une topologie `non_teste` ne peut citer **aucun**
+relevé. **18 contre-exemples** sous `tests/exemples/invalides/` l'exercent, et
+chacun exige que le refus **nomme** le défaut.
+
+⚠ **`non_supporte` et `non_teste` ne sont pas synonymes** : le premier est une
+décision justifiée — et au niveau `e2`, un refus **éprouvé sur un appel réel** —
+le second un blanc. Les confondre présente une ignorance comme un choix.
+
+### La contre-épreuve vivante
+
+`n8n` est **`e2` à son manifeste**, et sa topologie IA la plus répandue —
+l'AI Agent avec son sous-nœud Chat Model — **n'est pas mesurable du tout**
+(n8n#26302, close en *not planned*). Lire le manifeste et conclure « n8n est
+mesuré » est exactement l'extrapolation que la porte refuse.
+
+### Collecter les sources de la matrice
+
+```sh
+python scripts/collecter_sources_integrations.py --depot /chemin/vers/neomundi-integrations
+python scripts/collecter_sources_integrations.py --verifier
+```
+
+⚠ **Deux sortes de copie, et elles n'établissent pas la même chose** : les
+relevés d'exécution sont copiés **à l'octet**, les `INTEGRATION.yaml` sont
+**transcrits** en JSON. La porte ne résout **que** contre les copies à l'octet —
+une transcription est une lecture, elle ne témoigne de rien.
+
+### Le raccord réglementaire
+
+`contrats/neomundi.topologies-raccord-1.contrat.json` — **dix refus
+obligatoires**, lus du contrat par `tests/test_contrat_de_raccord.py`. 🔴 Il n'a
+**aucun implémenteur** à ce jour, et c'est la seule épreuve qui compte pour un
+contrat partagé.
+
+## 8. Aucune dépendance d'exécution
 
 Pas une seule. **C'est ce qui fait du registre un actif et non une annexe.** La
 première version vivait dans le paquet du moteur de couverture réglementaire :
 un futur produit ISO aurait dû installer le moteur EU AI Act pour savoir ce que
 NeoMundi sait faire. **La dépendance allait à l'envers.** Un test le verrouille.
 
-## 8. Développement
+## 9. Développement
 
 ```sh
 python -m pytest -q
@@ -140,7 +224,7 @@ python -m ruff check .
 python -m mypy src
 ```
 
-## 9. Limites
+## 10. Limites
 
 - 🔴 Ce registre est **notre jugement** sur ce que nos témoins établissent. Il
   n'est relu par personne d'autre que son auteur ;
@@ -152,3 +236,19 @@ python -m mypy src
 - ⚠ le **Control Tower** est couvert par **six** fichiers de test hors
   `node_modules`, contre **19 881** fichiers de dépendances suivis
   (`EVPACK-011`). Son niveau de qualification doit se lire avec ce chiffre.
+
+### Limites propres à la matrice des topologies
+
+- 🔴 une phase résolue établit que le relevé **copié** porte cette phase avec ce
+  statut. Elle n'établit pas que la campagne soit reproductible : c'est **E3**,
+  et **aucune** intégration ne l'a ;
+- 🔴 `demontre` n'est **jamais** `vérifiable par un tiers`. La facette
+  `verification_autonome` vaut `non_demontre` ou `non_teste` partout — jamais
+  `demontre` : `EVPACK-040` gèle l'émission du contrat RGC. Deux intégrations
+  l'ont **mesuré** (n8n et adk, 4/4 HTTP 404) ; les huit autres ne l'ont pas
+  regardé ;
+- ⚠ **aucune** des dix intégrations n'a plus d'**un** fournisseur éprouvé en
+  réel, et neuf sur dix l'ont éprouvé contre un **Ollama local**. Aucun
+  fournisseur payé n'est couvert par une exécution réelle ;
+- ⚠ les manifestes sont des **copies** : une dérive du dépôt source est
+  possible, et la réconciliation est une opération **humaine** outillée.

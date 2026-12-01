@@ -1,0 +1,90 @@
+{
+ "billing": {
+  "metered": true,
+  "note": "Every submitted observation is a billed measurement; there is no trace-only route. sample_rate defaults to 1.0 and a gateway sees every call -- start with submit=False, which needs no key and opens no socket."
+ },
+ "compatibility": {
+  "measurement_version_verified": "3.5.0 (served live, 4 observations re-read)",
+  "neomundi_sdk": {
+   "min": "2.1.0",
+   "verified": "2.1.0"
+  },
+  "platforms": [
+   "linux",
+   "macos",
+   "windows"
+  ],
+  "python": [
+   "3.11",
+   "3.12",
+   "3.13"
+  ],
+  "target": {
+   "max": "<2.0",
+   "min": "1.111.0",
+   "name": "litellm",
+   "verified": "1.111.0"
+  }
+ },
+ "delivered": "2026-11-26",
+ "entrypoint": {
+  "kind": "custom_logger",
+  "snippet": "logger = NeoMundiLogger(api_key=..., base_url=\"https://api.neomundi.io\")\nlitellm.callbacks = [logger]\nanswer = litellm.completion(model=\"ollama_chat/llama3.2\", messages=messages)\n",
+  "symbol": "litellm_neomundi.NeoMundiLogger"
+ },
+ "evidence": {
+  "cost_chf": 0.12,
+  "level": "e2",
+  "observations_verified_persisted": 4,
+  "offline_tests": 47,
+  "proof": "evidence/e2_qualification_20261126T094917Z.json",
+  "real_observations": 4,
+  "route": "openai-compatible endpoint (the provider publishes its usage block)"
+ },
+ "last_verified": "2026-11-26",
+ "links": {
+  "changelog": "CHANGELOG.md",
+  "examples": "examples/",
+  "limitations": "LIMITATIONS.md",
+  "mission_report": "MISSION_REPORT.md",
+  "notebook": "notebooks/quickstart.ipynb",
+  "readme": "README.md",
+  "readme_fr": "README_FR.md",
+  "value": "VALUE.md"
+ },
+ "maturity": "beta",
+ "name": "LiteLLM",
+ "package": {
+  "import_name": "litellm_neomundi",
+  "name": "litellm-neomundi",
+  "published_on": "pypi",
+  "pypi_url": "https://pypi.org/project/litellm-neomundi/",
+  "version": "0.1.1"
+ },
+ "refusals": [
+  "The provider published no token count; LiteLLM's zero or estimate is refused, never forwarded.",
+  "An async stream hides the provider's payload from the logger, so it is refused rather than trusted.",
+  "A cache hit, a failed call or a non-chat call is not a model interaction to measure.",
+  "The measurement API is unreachable, so the failure is reported and your call is untouched."
+ ],
+ "slug": "litellm",
+ "technology": {
+  "homepage": "https://www.litellm.ai/",
+  "name": "LiteLLM",
+  "what_it_is": "An LLM gateway: one OpenAI-style API to 100+ providers, as a Python library or as a proxy server, with routing, retries, budgets and logging callbacks."
+ },
+ "value": {
+  "complements_not_replaces": [
+   "LiteLLM logging callbacks",
+   "Langfuse",
+   "langchain-neomundi"
+  ],
+  "host_keeps": "LiteLLM keeps routing, retries, fallbacks, budgets, virtual keys, its cost table and whatever logging callbacks you already run.",
+  "neomundi_adds": "Signed, independently verifiable behavioural measurement of every chat completion the gateway routes, to any provider, from one attachment point -- with the latency LiteLLM observed, and only token counts the provider itself published.",
+  "typical_use": [
+   "Measure every provider behind a LiteLLM Proxy without instrumenting each application.",
+   "Detect a behavioural regression after a routing or model change that latency and cost do not show.",
+   "Find out, for free, which of your providers publish usage at all, with submit=False."
+  ]
+ }
+}
