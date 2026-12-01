@@ -219,13 +219,28 @@ def test_REFUS_COUVERTURE_DOCUMENTAIRE_COMME_CONFORMITE_et_DENOMINATEUR(
     assert matrice.decomptes()["topologies"] >= 30
 
 
-def test_le_contrat_declare_qu_il_n_a_AUCUN_implementeur(
+def test_le_contrat_declare_ou_il_en_est_de_son_EPREUVE(
     contrat: dict[str, Any],
 ) -> None:
-    """🔴 Et c est la seule epreuve qui compte pour un contrat partage.
+    """🟢 MIS A JOUR le 2026-12-01 avec la preuve, et non supprime.
 
-    Le jour ou un moteur le copie et passe ce corpus, CETTE assertion doit etre
-    mise a jour avec la preuve -- pas supprimee.
+    La version precedente de ce cas exigeait la mention « AUCUN implementeur ».
+    Elle etait juste a sa date, et elle est devenue FAUSSE : `evidence-coverage`
+    a copie ce contrat et eprouve ses dix refus. ⚠ Un etat perime dans un
+    contrat est pire qu une absence : on s en sert.
+
+    🔴 Et ce que le cas exige maintenant est la borne SUIVANTE : un contrat
+    eprouve par un seul moteur n a pas encore montre qu il se tient hors de
+    celui qui l a ecrit.
     """
+    etat = contrat["ou_en_est_ce_contrat"]
+    assert etat["implementeurs"], "aucun implementeur declare"
+    assert len(etat["implementeurs"]) == 1, (
+        "un second implementeur est apparu : mettre a jour "
+        "`ce_qui_manque_encore`, qui dit encore qu il manque"
+    )
+    assert "SECOND implementeur" in etat["ce_qui_manque_encore"]
     limites = " ".join(contrat["limites"])
-    assert "AUCUN implementeur" in limites
+    assert "PREMIER IMPLEMENTEUR" in limites
+    # 🔴 Et la lecon qui compte le plus : la contre-preuve a servi.
+    assert "contre-preuve de ce contrat a ECHOUE" in limites
