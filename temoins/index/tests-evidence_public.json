@@ -1,0 +1,299 @@
+{
+  "document": "index-des-tests",
+  "schema_version": 1,
+  "composant": "evidence_public",
+  "raison_de_l_absence": null,
+  "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
+  "nombre_de_fichiers": 4,
+  "nombre_de_cas": 72,
+  "cas": [
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_membre_surnumeraire"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_somme_pour_membre_absent"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_chemin_absolu"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_traversee_antislash"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_doublon_de_nom"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_lien_symbolique"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_schema_inconnu"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_schema_absent"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_observation_dupliquee"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_mesure_sans_observation_id"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_jsonl_vide_decomptes_mentent"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_sommes_vides"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_zip_imbrique"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_manifeste_non_json"
+    },
+    {
+      "fichier": "tests/test_adversarial.py",
+      "nom": "cas_horodatage_futur"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "l_attestation_reelle_du_depot_est_verifiee"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "le_profil_de_canonicalisation_est_redive_a_l_octet"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "l_archive_reelle_du_depot_est_acceptee"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "aucune_chaine_n_annonce_une_identite_verifiee"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "la_verite_du_contenu_n_est_jamais_pass"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "aucune_ligne_declare_ne_porte_pass"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "alg_none_est_refuse_et_jamais_honore"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "alg_hs256_est_refuse"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "un_magasin_portant_une_cle_privee_est_refuse"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "une_cle_de_test_n_accorde_rien_sans_autorisation_explicite"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "sans_magasin_la_signature_est_non_testee_et_jamais_fausse"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "l_empreinte_du_magasin_est_confrontee_quand_elle_est_fournie"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "la_concordance_confronte_trois_empreintes"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "une_autre_archive_fait_echouer_la_concordance"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "un_membre_altere_est_refuse"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "les_trois_lignes_hors_de_portee_de_l_archive_sont_declarees"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "base64_avec_bourrage_est_refuse"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "base64_standard_est_refuse"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "aucune_entree_hostile_ne_sort_du_contrat_de_code"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "une_option_inconnue_est_une_erreur_d_execution"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "rien_a_verifier_est_une_erreur_d_execution"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "un_fichier_absent_est_une_erreur_d_execution_et_non_un_verdict"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "les_preuves_soumises_ne_sont_pas_modifiees"
+    },
+    {
+      "fichier": "verifier-rs-crypto/tests/integration.rs",
+      "nom": "le_rapport_json_porte_ses_dependances_et_ses_limites"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "paquet_valide_est_accepte"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "empreinte_fausse_est_rejetee"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "taille_fausse_est_rejetee"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "artefact_absent_rend_incomplet_et_non_refus"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "artefact_vide_est_accepte"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "version_inconnue_est_rejetee"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "manifeste_absent_est_rejete"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "chemins_dangereux_sont_rejetes"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "clef_en_double_est_rejetee_et_le_dit"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "bom_est_tolere"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "le_paquet_soumis_n_est_pas_modifie"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "option_inconnue_est_refusee_non_ignoree"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "erreur_d_execution_distingue_du_verdict"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "la_version_est_publiee"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "signature_declaree_rend_non_teste_et_jamais_valide"
+    },
+    {
+      "fichier": "verifier-rs/tests/integration.rs",
+      "nom": "aucune_ligne_declare_ne_porte_pass"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "temoin_le_forgeur_produit_une_archive_acceptee"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "crc32_faux_est_refuse"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "crc32_suit_les_vecteurs_publies"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "nom_local_divergent_est_refuse"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "nb_total_sous_declare_ne_cache_plus_un_fichier"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "nb_total_sur_declare_est_refuse"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "taille_du_repertoire_central_sous_declaree_est_refusee"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "octets_entre_le_repertoire_central_et_l_eocd_sont_refuses"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "marqueur_zip64_est_refuse_par_son_nom"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "fichier_de_paquet_trop_gros_est_refuse_sans_etre_lu"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "fichier_trop_gros_dans_un_dossier_est_refuse_sans_etre_lu"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "largeur_du_document_json_est_bornee"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "un_manifeste_large_mais_sous_la_borne_reste_lisible"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "clef_en_double_est_refusee_sur_toute_sa_portee"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "la_grammaire_elargie_de_python_est_refusee"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "demi_paire_de_substitution_est_refusee_avec_un_rapport"
+    },
+    {
+      "fichier": "verifier-rs/tests/regressions_consolidation.rs",
+      "nom": "aucune_entree_adversariale_ne_sort_du_contrat_de_code"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# 🔴 EVPACK-015 : `core.autocrlf=true` du poste a deja altere dix fixtures
+# gelees et reecrit un registre entier. Un artefact porteur d empreinte ne
+# survit pas a une conversion de fin de ligne -- son sha256 change, et le
+# controle devient faux SANS que rien ne rougisse.
+* text=auto eol=lf
+
+# 🔴 Les temoins sont des octets porteurs d empreinte. Git ne doit JAMAIS y
+# toucher.
+temoins/** -text -diff

@@ -1,0 +1,119 @@
+# Portes de qualite du registre canonique des capacites.
+#
+# 🔴 Aucun de ces travaux n est pose en controle REQUIS de fusion, par
+# coherence avec les depots voisins : ce depot ne pose pas de nouvelle regle
+# bloquante, il rend l etat visible.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: installer
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          # Versions EPINGLEES : un linter qui flotte rend la CI non
+          # reproductible, et le desaccord ne se voit qu une fois rouge.
+          python -m pip install "mypy==2.4.1" "ruff==0.17.6" pytest
+
+      # 🔴 `pytest` AVANT les linters : le controle qui dit le plus doit parler
+      # le premier. C est `EVPACK-025`, paye dans un depot voisin.
+      - name: pytest
+        run: python -m pytest tests -q
+
+      # 🔴 LA PORTE DU REGISTRE, EXERCEE EN CI. Le chargeur resout CHAQUE
+      # temoin ; un temoin qui ne resout pas fait lever -- et c est arrive
+      # QUATRE fois sur les temoins de l auteur lui-meme.
+      #
+      # ⚠ Les assertions portent sur des PROPRIETES, pas sur un total fige :
+      # le nombre de capacites augmentera, et figer 37 ferait rougir la CI a
+      # chaque capacite ajoutee -- c est-a-dire a chaque progres.
+      - name: le registre resout TOUS ses temoins
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_capacites.registre import charger, DOMAINES
+          r = charger(Path('registre/neomundi/2026-12-01'))
+          d = r.decomptes()
+          for cle, valeur in d.items():
+              print(f'{cle:22} {valeur}')
+          print('sans temoin :', [c.identifiant for c in r.sans_temoin])
+          assert all(c.temoins for c in r.comptabilisees)
+          assert all(not c.temoins for c in r.sans_temoin)
+          assert d['declarees'] == d['comptabilisees'] + d['sans_temoin']
+          assert all(c.qualification == 'non_qualifie' for c in r.sans_temoin)
+          vides = [x for x in DOMAINES if not r.par_domaine(x)]
+          assert not vides, f'domaines sans capacite comptabilisee : {vides}'
+          "
+
+      # 🔴 Le controle qui garde le controle precedent : si `temoins/` etait
+      # vide, le resolveur n aurait rien a resoudre et le chargement passerait
+      # en ne mesurant RIEN -- une absence qui ressemble a un succes.
+      - name: les temoins sont PRESENTS et intacts
+        run: |
+          python -c "
+          import hashlib, json
+          from pathlib import Path
+          fiche = json.loads(Path('temoins/PROVENANCE.json').read_text(encoding='utf-8'))
+          n = 0
+          for source in fiche['sources']:
+              for artefact in source['artefacts']:
+                  octets = (Path('temoins') / artefact['fichier']).read_bytes()
+                  assert hashlib.sha256(octets).hexdigest() == artefact['sha256'], artefact['fichier']
+                  assert len(octets) == artefact['octets'], artefact['fichier']
+                  n += 1
+          print('temoins verifies :', n)
+          assert n >= 12, f'seulement {n} temoin(s) collecte(s)'
+          "
+          python -c "
+          import hashlib
+          from pathlib import Path
+          e = hashlib.sha256(Path('temoins/contrats/govern-rest-1.0.servi.json').read_bytes()).hexdigest()
+          print('govern-rest servi :', e)
+          assert e.startswith('8e27a9110298a9b9'), e
+          "
+
+      # 🔴 LA TRANSVERSALITE, exercee. Un identifiant d exigence dans ce
+      # registre aurait tranche la couverture avant de l avoir instruite, et
+      # l aurait rendu inutilisable pour un produit parlant d un autre
+      # referentiel.
+      - name: aucun rattachement reglementaire, aucune dependance d execution
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_capacites.registre import MARQUEURS_REGLEMENTAIRES
+          brut = Path('registre/neomundi/2026-12-01/capacites.json').read_text(encoding='utf-8')
+          for m in MARQUEURS_REGLEMENTAIRES:
+              assert m not in brut, f'le registre cite {m}'
+          print('aucun marqueur reglementaire :', ', '.join(MARQUEURS_REGLEMENTAIRES))
+          pyproject = Path('pyproject.toml').read_text(encoding='utf-8')
+          assert 'dependencies = []' in pyproject
+          source = Path('src/neomundi_capacites/registre.py').read_text(encoding='utf-8')
+          for i in ('import yaml', 'neomundi_coverage', 'neomundi_dossiers'):
+              assert i not in source, f'le registre importe {i}'
+          print('aucune dependance d execution, aucun import de moteur produit')
+          "
+
+      - name: ruff
+        run: python -m ruff check .
+
+      - name: mypy
+        run: python -m mypy src

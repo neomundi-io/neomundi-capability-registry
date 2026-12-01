@@ -1,0 +1,64 @@
+# Registre canonique des capacites NeoMundi.
+#
+# 🔴 AUCUNE dependance d execution. Pas une seule, et c est structurel : un
+# futur produit, un agent ou un calculateur doit pouvoir lire ce registre sans
+# installer de moteur. La premiere version de ce registre vivait DANS le paquet
+# du moteur de couverture reglementaire -- un defaut d architecture, parce que
+# la dependance allait a l envers.
+[project]
+name = "neomundi-capacites"
+version = "0.1.0"
+description = "Registre canonique et versionne des capacites techniques de NeoMundi. Transversal, independant de tout referentiel reglementaire."
+requires-python = ">=3.11"
+license = "LicenseRef-Proprietary"
+authors = [{ name = "NeoMundi" }]
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/neomundi_capacites"]
+
+# 🔴 Les temoins ET le registre voyagent AVEC le paquet. Sans eux, `charger()`
+# refuse et le paquet installe serait inerte. C est la lecon d `EVPACK-025` :
+# un motif d ignorance non ancre a publie un depot sans sa couche
+# d assemblage, et la CI l a annonce comme un defaut de TYPAGE.
+[tool.hatch.build.targets.wheel.force-include]
+"temoins" = "neomundi_capacites/temoins"
+"registre" = "neomundi_capacites/registre"
+
+[dependency-groups]
+dev = ["mypy>=1.14", "pytest>=8.3", "ruff>=0.9"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "PTH", "RUF", "S", "T20"]
+# `RUF001-003` : les textes sont en francais, accents compris. `N818` : un
+# REFUS n est pas une erreur technique -- c est la decision d un composant qui
+# ne fabrique pas la donnee qui manque, et le nom le dit.
+ignore = ["RUF001", "RUF002", "RUF003", "N818"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["neomundi_capacites"]
+
+[tool.ruff.lint.per-file-ignores]
+# Memes choix que les depots voisins, a dessein : deux depots dont les regles
+# de lint divergent rendent DEUX verdicts sur les memes octets (`EVPACK-026`).
+"tests/*" = ["S101", "S105", "PLR2004", "N802", "E501", "S603", "S607"]
+"scripts/*" = ["T201", "S603", "S607", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true

@@ -1,0 +1,1415 @@
+{
+  "document": "index-des-tests",
+  "schema_version": 1,
+  "composant": "protocol_runner",
+  "raison_de_l_absence": null,
+  "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
+  "nombre_de_fichiers": 34,
+  "nombre_de_cas": 351,
+  "cas": [
+    {
+      "fichier": "tests/test_bibliotheque_preservee.py",
+      "nom": "test_la_racine_lue_est_la_bibliotheque_et_le_runner_ne_la_possede_pas"
+    },
+    {
+      "fichier": "tests/test_bibliotheque_preservee.py",
+      "nom": "test_la_bibliotheque_est_inchangee_apres_une_verification"
+    },
+    {
+      "fichier": "tests/test_bibliotheque_preservee.py",
+      "nom": "test_un_refus_de_verification_ne_detruit_pas_le_gel"
+    },
+    {
+      "fichier": "tests/test_chaine_generique.py",
+      "nom": "test_aucune_etape_ne_nomme_un_dataset"
+    },
+    {
+      "fichier": "tests/test_chaine_generique.py",
+      "nom": "test_lorchestrateur_ne_nomme_aucun_dataset"
+    },
+    {
+      "fichier": "tests/test_chaine_generique.py",
+      "nom": "test_une_cle_obligatoire_absente_est_refusee"
+    },
+    {
+      "fichier": "tests/test_chaine_generique.py",
+      "nom": "test_les_configs_du_depot_sont_toutes_completes"
+    },
+    {
+      "fichier": "tests/test_chaine_generique.py",
+      "nom": "test_le_motif_de_registre_porte_bien_le_jeton"
+    },
+    {
+      "fichier": "tests/test_chaine_generique.py",
+      "nom": "test_nouvelle_config_est_lisible_et_complete"
+    },
+    {
+      "fichier": "tests/test_chaine_generique.py",
+      "nom": "test_nouvelle_config_necrase_jamais"
+    },
+    {
+      "fichier": "tests/test_chaine_generique.py",
+      "nom": "test_les_dix_checkpoints_sont_declares"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_il_est_pose_la_ou_cron_le_lit"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_un_echec_ne_leve_pas_et_rend_none"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_une_exception_est_avalee"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_chaque_campagne_est_declaree"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_la_cause_est_citee_et_ne_casse_pas_la_ligne"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_un_refus_est_rendu_et_n_arrete_rien"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_une_station_injoignable_est_rendue_sans_lever"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_elle_est_du_json_valide_et_declaree_d_essai"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_chaque_campagne_porte_SON_pack"
+    },
+    {
+      "fichier": "tests/test_commande_unique.py",
+      "nom": "test_le_programme_est_declarable"
+    },
+    {
+      "fichier": "tests/test_construire_outils.py",
+      "nom": "test_le_tag_porte_les_12_premiers_caracteres_de_l_image_de_base"
+    },
+    {
+      "fichier": "tests/test_construire_outils.py",
+      "nom": "test_meme_base_reprend_le_cache"
+    },
+    {
+      "fichier": "tests/test_construire_outils.py",
+      "nom": "test_base_reemployee_sous_le_meme_nom_reconstruit"
+    },
+    {
+      "fichier": "tests/test_construire_outils.py",
+      "nom": "test_base_absente_refuse_avant_tout_build"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_lobservation_synthetique_est_conforme_au_schema_scelle"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_la_provenance_est_conforme_au_schema_scelle"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_le_regime_synthetique_est_porte_par_provider"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_la_provenance_declare_le_regime_synthetique"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_aucun_signal_nest_fabrique"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_les_deux_observations_sources_sont_nommees"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_la_reponse_est_recopiee_telle_quelle"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_les_dates_sont_celles_de_lexecution_pas_de_lenregistrement"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_le_meme_couple_rend_le_meme_identifiant"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_deux_couples_distincts_rendent_des_identifiants_distincts"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_une_campagne_differente_change_lidentifiant"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_les_doublons_sont_refuses"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_des_couples_distincts_passent_le_controle_dunicite"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_une_charge_non_conforme_est_refusee"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_schema_absent_refuse"
+    },
+    {
+      "fichier": "tests/test_contrat_conservation_i2.py",
+      "nom": "test_le_motif_de_mesure_est_temoin_et_jamais_initiale"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_les_neuf_slots_aboutissent"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_chaque_reponse_est_conservee_avec_ses_metadonnees"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_le_prevol_n_emet_aucune_tentative"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_une_erreur_transitoire_est_reprise_dans_la_meme_campagne"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_une_issue_inconnue_reste_suspendue"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_une_inconnue_n_est_relancee_que_sur_autorisation_explicite"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_le_resume_compte_prevu_termine_incomplet_echoue"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_le_resume_ne_pretend_aucun_module_non_branche"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_le_plafond_d_appels_arrete_avant_l_appel"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_un_plafond_atteint_est_journalise"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_le_journal_est_la_source_de_verite"
+    },
+    {
+      "fichier": "tests/test_execute.py",
+      "nom": "test_une_derniere_ligne_tronquee_est_signalee_pas_fatale"
+    },
+    {
+      "fichier": "tests/test_garde_tir.py",
+      "nom": "test_generation_bornee_est_acceptee"
+    },
+    {
+      "fichier": "tests/test_garde_tir.py",
+      "nom": "test_refus_avant_tout_appel"
+    },
+    {
+      "fichier": "tests/test_garde_tir.py",
+      "nom": "test_deux_generations_facturees_sont_refusees"
+    },
+    {
+      "fichier": "tests/test_journal_integrity.py",
+      "nom": "test_aucune_ligne_de_journal_n_est_perdue_en_concurrence"
+    },
+    {
+      "fichier": "tests/test_launch.py",
+      "nom": "test_le_dataset_se_decrit_tout_seul"
+    },
+    {
+      "fichier": "tests/test_launch.py",
+      "nom": "test_un_dataset_absent_est_refuse_avec_la_bibliotheque_nommee"
+    },
+    {
+      "fichier": "tests/test_launch.py",
+      "nom": "test_un_manifeste_sans_disposition_connue_est_refuse"
+    },
+    {
+      "fichier": "tests/test_launch.py",
+      "nom": "test_le_calendrier_appelle_l_ordonnanceur_de_la_station"
+    },
+    {
+      "fichier": "tests/test_launch.py",
+      "nom": "test_la_preparation_ne_declenche_aucun_creneau"
+    },
+    {
+      "fichier": "tests/test_launch.py",
+      "nom": "test_une_interruption_puis_une_reprise_ne_cree_aucun_doublon"
+    },
+    {
+      "fichier": "tests/test_launch.py",
+      "nom": "test_relancer_la_meme_demande_reprend_sans_rien_detruire"
+    },
+    {
+      "fichier": "tests/test_launch.py",
+      "nom": "test_une_serie_reelle_exige_une_autorisation_en_plus_du_go"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_la_forme_de_production_est_reduite_et_utilisable"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_elle_conserve_les_montages_que_la_campagne_exige"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_elle_assure_le_montage_de_work"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_la_forme_du_barometre_passe_inchangee"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_un_chemin_d_un_seul_mot_passe_tel_quel"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_une_entree_sans_service_refuse"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_un_guillemet_qui_survit_refuse"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_chaque_fournisseur_recoit_son_nom"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_rien_d_autre_que_le_plafond"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_anthropic_refuse_a_la_preparation_sans_plafond"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_un_fournisseur_a_defaut_passe_sans_plafond"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_un_fournisseur_inconnu_ne_declare_rien_et_ne_refuse_pas"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_le_recapitulatif_nomme_les_plafonds_inconnus"
+    },
+    {
+      "fichier": "tests/test_launch_contrat_ordonnanceur.py",
+      "nom": "test_sans_plafond_demande_il_n_y_a_rien_a_dire"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_le_protocole_live_est_valide"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_la_cible_est_reelle_et_son_regime_le_dit"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_les_bornes_du_premier_tir_sont_celles_annoncees"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_aucun_module_de_mesure_n_est_active"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_l_envoi_du_dataset_est_explicitement_autorise"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_run_refuse_au_prevol_sans_rien_ecrire"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_l_adaptateur_declare_ne_pas_generer_un_slot"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_le_pack_live_n_a_aucun_corpus_de_rejeu"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_une_seule_etape_facture_et_elle_demande_de_nouvelles_generations"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_le_prerequis_de_catalogue_est_nomme_et_non_executable"
+    },
+    {
+      "fichier": "tests/test_live_protocol.py",
+      "nom": "test_un_tir_a_deux_tentatives_par_slot_est_refuse_sur_ce_protocole"
+    },
+    {
+      "fichier": "tests/test_locking.py",
+      "nom": "test_un_mecanisme_de_verrou_est_disponible"
+    },
+    {
+      "fichier": "tests/test_locking.py",
+      "nom": "test_le_verrou_refuse_immediatement_un_second_preneur"
+    },
+    {
+      "fichier": "tests/test_locking.py",
+      "nom": "test_le_verrou_est_rendu_a_la_sortie"
+    },
+    {
+      "fichier": "tests/test_locking.py",
+      "nom": "test_deux_campagnes_distinctes_ne_se_bloquent_pas"
+    },
+    {
+      "fichier": "tests/test_locking.py",
+      "nom": "test_le_fichier_de_verrou_reste_et_ne_signifie_rien"
+    },
+    {
+      "fichier": "tests/test_locking.py",
+      "nom": "test_deux_processus_simultanes_ne_doublent_aucun_slot"
+    },
+    {
+      "fichier": "tests/test_locking.py",
+      "nom": "test_le_verrou_est_pris_avant_la_premiere_ligne_de_journal"
+    },
+    {
+      "fichier": "tests/test_ovh_station_env.py",
+      "nom": "test_la_configuration_livree_transmet_les_arguments"
+    },
+    {
+      "fichier": "tests/test_ovh_station_env.py",
+      "nom": "test_la_forme_fautive_mange_un_argument"
+    },
+    {
+      "fichier": "tests/test_ovh_station_env.py",
+      "nom": "test_un_argument_portant_un_espace_reste_entier"
+    },
+    {
+      "fichier": "tests/test_ovh_station_env.py",
+      "nom": "test_le_fichier_porte_la_forme_echappee"
+    },
+    {
+      "fichier": "tests/test_plafond_dit.py",
+      "nom": "test_un_plafond_declare_est_affiche"
+    },
+    {
+      "fichier": "tests/test_plafond_dit.py",
+      "nom": "test_aucun_plafond_se_dit_aussi"
+    },
+    {
+      "fichier": "tests/test_plafond_dit.py",
+      "nom": "test_elle_cite_le_cas_reel_et_la_valeur_officielle"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_trois_questions_fois_trois_repetitions_font_neuf_slots"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_la_compilation_est_deterministe"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_l_identifiant_de_campagne_derive_du_manifeste"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_un_parametre_modifie_ouvre_une_autre_campagne"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_le_manifeste_ne_porte_aucune_horodate"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_le_modele_servi_est_inconnu_avant_execution"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_le_prompt_ne_porte_jamais_la_verite_de_reference"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_le_gabarit_substitue_la_question_et_les_choix"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_identite_longitudinale_stable_pour_la_meme_periode_jour_et_creneau"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_identite_longitudinale_distincte_par_periode_jour_et_creneau"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_le_mode_all_prend_tout_le_dataset_sans_liste"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_le_mode_all_selectionne_la_meme_chose_que_la_liste_complete"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_vingt_quatre_identites_distinctes_sur_des_questions_ouvertes"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_les_trois_dimensions_temporelles_restent_distinctes"
+    },
+    {
+      "fichier": "tests/test_plan.py",
+      "nom": "test_un_item_ouvert_ne_porte_ni_choix_ni_empreinte_locale"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_les_deux_profils_et_eux_seuls"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_un_profil_inconnu_est_refuse"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_local_wsl_traduit_windows_et_ne_monte_rien"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_ovh_container_rend_des_chemins_internes"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_un_sous_chemin_est_traduit_relativement"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_un_chemin_hors_des_racines_est_refuse_pas_devine"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_le_runner_ne_peut_rien_reecrire"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_la_preparation_a_un_pack_inscriptible"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_la_seule_ecriture_du_runner_est_un_volume"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_le_registre_n_est_pas_un_montage_de_l_hote"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_les_montages_lies_ne_se_chevauchent_pas"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_sans_rejeu_aucun_corpus_n_est_monte"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_les_deux_services_ont_des_prefixes_distincts"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_le_pack_emis_affecte_chaque_etape_a_un_service"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_aucune_commande_du_profil_conteneur_ne_porte_un_chemin_de_l_hote"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_le_profil_par_defaut_reste_local_wsl"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_verify_ne_lance_rien_sous_le_profil_conteneur"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_un_protocole_live_n_a_pas_de_corpus_sous_le_profil_conteneur"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_la_fixture_et_le_live_produisent_le_meme_pack_quel_que_soit_le_profil"
+    },
+    {
+      "fichier": "tests/test_profiles.py",
+      "nom": "test_le_compose_livre_est_conforme_au_profil"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_le_protocole_de_la_fixture_est_valide"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_un_champ_inconnu_est_refuse"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_une_campagne_longitudinale_sans_identite_temporelle_est_refusee"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_une_serie_satisfait_l_identite_temporelle"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_declarer_les_deux_identites_temporelles_est_refuse"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_un_protocole_sans_dimension_temporelle_n_a_pas_de_serie"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_une_identite_temporelle_hors_campagne_longitudinale_est_refusee"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_un_plafond_d_appels_inferieur_aux_slots_est_refuse"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_une_reprise_demandee_sans_tentative_disponible_est_refusee"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_une_injection_de_faute_sur_un_fournisseur_reel_est_refusee"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_un_dataset_non_autorise_a_partir_est_refuse"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_une_empreinte_de_dataset_divergente_refuse_la_compilation"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_un_module_non_branche_refuse_le_lancement"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_un_item_absent_du_dataset_est_refuse"
+    },
+    {
+      "fichier": "tests/test_protocol.py",
+      "nom": "test_un_modele_servi_sans_attestation_du_fournisseur_est_interdit"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_les_trois_regimes_et_eux_seuls"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_live_s_ecrit_sans_prefixe"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_un_synthetique_n_observe_pas_le_monde_exterieur"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_la_forme_qualifiee_fait_l_aller_retour"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_un_regime_invente_est_refuse"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_un_regime_sans_origine_est_refuse"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_seul_le_regime_synthetique_prend_l_adaptateur_local"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_un_protocole_au_regime_invente_est_refuse_a_la_lecture"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_le_protocole_de_la_fixture_est_synthetique"
+    },
+    {
+      "fichier": "tests/test_regimes.py",
+      "nom": "test_un_corpus_de_rejeu_ne_s_ecrit_pas_sous_une_identite_reelle"
+    },
+    {
+      "fichier": "tests/test_registre_station.py",
+      "nom": "test_deux_campagnes_ne_peuvent_pas_partager_un_observation_id"
+    },
+    {
+      "fichier": "tests/test_registre_station.py",
+      "nom": "test_le_creneau_du_barometre_et_celui_du_runner_se_comparent"
+    },
+    {
+      "fichier": "tests/test_registre_station.py",
+      "nom": "test_la_racine_declaree_part_dans_les_trois_options_du_tir"
+    },
+    {
+      "fichier": "tests/test_registre_station.py",
+      "nom": "test_un_registre_etranger_n_est_ni_efface_ni_controle_comme_le_notre"
+    },
+    {
+      "fichier": "tests/test_registre_station.py",
+      "nom": "test_un_rejeu_hors_ligne_est_refuse_dans_le_registre_de_la_station"
+    },
+    {
+      "fichier": "tests/test_registre_station.py",
+      "nom": "test_la_pile_du_runner_refuse_le_registre_de_la_station"
+    },
+    {
+      "fichier": "tests/test_registre_station.py",
+      "nom": "test_un_chemin_de_registre_relatif_est_refuse"
+    },
+    {
+      "fichier": "tests/test_registre_station.py",
+      "nom": "test_sans_declaration_rien_ne_change"
+    },
+    {
+      "fichier": "tests/test_resume.py",
+      "nom": "test_une_campagne_interrompue_reprend_sans_relancer_le_termine"
+    },
+    {
+      "fichier": "tests/test_resume.py",
+      "nom": "test_l_interruption_est_journalisee"
+    },
+    {
+      "fichier": "tests/test_resume.py",
+      "nom": "test_une_troisieme_invocation_ne_fait_rien"
+    },
+    {
+      "fichier": "tests/test_resume.py",
+      "nom": "test_une_nouvelle_journee_ne_rejoue_pas_les_unites_terminales_de_la_precedente"
+    },
+    {
+      "fichier": "tests/test_resume.py",
+      "nom": "test_le_manifeste_gele_ne_s_ecrase_pas"
+    },
+    {
+      "fichier": "tests/test_resume.py",
+      "nom": "test_le_gel_est_idempotent"
+    },
+    {
+      "fichier": "tests/test_resume.py",
+      "nom": "test_une_derogation_au_plafond_est_journalisee"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_une_serie_de_180_journees_emet_une_seule_campagne_par_cible"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_le_nombre_de_campagnes_ne_depend_pas_de_la_duree"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_aucun_protocole_n_est_ecrit_par_journee"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_le_protocole_declare_une_serie_et_aucune_observation"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_le_plan_compte_les_journees"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_chaque_unite_porte_sa_journee"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_deux_journees_ne_partagent_aucun_identifiant_d_unite"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_une_journee_manquee_ne_decale_pas_les_suivantes"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_le_calendrier_nomme_la_journee_a_l_ordonnanceur"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_le_calendrier_borne_la_serie_par_sa_fenetre"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_le_calendrier_d_une_serie_de_six_mois_tient_dans_cron"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_la_campagne_station_emise_declare_sa_serie"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_un_protocole_a_observation_garde_son_identite"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_un_protocole_sans_dimension_temporelle_est_inchange"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_declarer_les_deux_est_refuse"
+    },
+    {
+      "fichier": "tests/test_serie_sans_campagne_par_jour.py",
+      "nom": "test_une_campagne_nouvelle_ne_demande_aucun_code"
+    },
+    {
+      "fichier": "tests/test_station_adapter.py",
+      "nom": "test_un_protocole_synthetique_prend_l_adaptateur_local"
+    },
+    {
+      "fichier": "tests/test_station_adapter.py",
+      "nom": "test_un_protocole_reel_prend_l_adaptateur_station"
+    },
+    {
+      "fichier": "tests/test_station_adapter.py",
+      "nom": "test_l_adaptateur_station_refuse_de_generer_un_slot_isole"
+    },
+    {
+      "fichier": "tests/test_station_adapter.py",
+      "nom": "test_la_commande_station_est_joignable"
+    },
+    {
+      "fichier": "tests/test_station_adapter.py",
+      "nom": "test_le_pack_station_emis_porte_les_bons_artefacts"
+    },
+    {
+      "fichier": "tests/test_station_adapter.py",
+      "nom": "test_le_pack_station_n_ecrit_jamais_dans_le_depot_station"
+    },
+    {
+      "fichier": "tests/test_station_adapter.py",
+      "nom": "test_le_gabarit_copie_dans_le_pack_ne_porte_aucune_reponse"
+    },
+    {
+      "fichier": "tests/test_station_adapter.py",
+      "nom": "test_la_traduction_des_chemins_windows_vers_wsl"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_les_neuf_observations_sont_rattachees"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_les_identifiants_et_le_texte_brut_sont_conserves"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_observation_en_erreur_reste_une_erreur"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_intention_sans_observation_devient_une_issue_inconnue"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_des_observations_absentes_laissent_les_slots_en_attente"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_un_doublon_d_observation_id_est_compte_et_non_rejoue"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_un_reimport_ne_duplique_rien"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_reprise_d_import_apres_registre_partiel_complete_sans_doublon"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_observation_d_une_autre_campagne_est_ignoree_et_comptee"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_observation_hors_plan_n_est_pas_rattachee"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_divergence_d_empreinte_de_prompt_est_signalee_pas_bloquante"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_sans_gel_station_les_intentions_orphelines_ne_sont_pas_devinees"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_un_registre_absent_est_refuse"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_ligne_de_registre_illisible_arrete_l_import"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_ligne_sans_integrite_est_refusee"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_l_import_est_journalise"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_un_modele_servi_sans_attestation_n_est_pas_recopie"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_les_intentions_d_une_autre_campagne_ne_sont_pas_des_anomalies"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_le_rapport_nomme_les_intentions_etrangeres"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_trois_campagnes_partagent_un_registre_sans_bruit"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_intention_vraiment_orpheline_reste_signalee"
+    },
+    {
+      "fichier": "tests/test_station_ledger.py",
+      "nom": "test_une_intention_etrangere_sans_observation_reste_signalee"
+    },
+    {
+      "fichier": "tests/test_station_ledger_reel.py",
+      "nom": "test_la_station_execute_neuf_unites_hors_ligne"
+    },
+    {
+      "fichier": "tests/test_station_ledger_reel.py",
+      "nom": "test_le_registre_reel_porte_les_quatre_types_attendus"
+    },
+    {
+      "fichier": "tests/test_station_ledger_reel.py",
+      "nom": "test_l_import_du_registre_reel_rattache_les_neuf_slots"
+    },
+    {
+      "fichier": "tests/test_station_ledger_reel.py",
+      "nom": "test_notre_empreinte_de_prompt_est_celle_de_la_station"
+    },
+    {
+      "fichier": "tests/test_station_ledger_reel.py",
+      "nom": "test_le_texte_brut_de_la_station_est_conserve_tel_quel"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_elle_transmet_la_racine_que_la_station_lit"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_elle_transmet_le_registre_la_campagne_et_le_pack"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_le_corpus_hors_ligne_passe_par_replay"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_sans_plafond_ni_gabarit_aucune_option_n_est_inventee"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_sans_corpus_rien_n_est_tente"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_corpus_introuvable_est_refuse_avant_tout_lancement"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_registre_sans_mesure_n_est_jamais_declare_abouti"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_registre_absent_compte_zero_sans_lever"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_code_non_nul_empeche_l_aboutissement_meme_avec_des_mesures"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_rejeu_abouti_est_declare_abouti_et_signale_hors_ligne"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_la_campagne_mesuree_est_celle_qui_a_ete_executee"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_la_commande_est_conservee_dans_le_rapport"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_les_mesures_sont_comptees_une_fois_chacune"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_le_module_n_ecrit_jamais_au_registre"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_statut_non_exploitable_est_nomme_et_non_compte_comme_reussi"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_code_3_avec_des_mesures_est_abouti"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_code_3_sans_aucune_mesure_n_est_pas_abouti"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_les_autres_codes_restent_des_echecs"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_sans_corpus_ni_autorisation_rien_ne_part"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_corpus_et_mesure_reelle_sont_exclusifs"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_une_mesure_reelle_sans_plafond_est_refusee"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_plafond_superieur_a_une_unite_est_refuse"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_autorisee_et_bornee_la_commande_part_sans_replay"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_une_mesure_reelle_n_est_jamais_declaree_hors_ligne"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_un_rejeu_hors_ligne_reste_declare_hors_ligne"
+    },
+    {
+      "fichier": "tests/test_station_measure.py",
+      "nom": "test_le_plafond_est_une_constante_nommee_et_vaut_une_unite"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_lit_les_mesures_et_ignore_les_autres_enregistrements"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_les_valeurs_sont_rendues_intactes"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_une_charge_non_conforme_est_nommee_et_la_lecture_continue"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_registre_introuvable_leve"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_schema_absent_refuse_au_lieu_de_valider_a_laveugle"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_mesure_absente_leve_et_nomme_lobservation"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_mauvaise_version_leve_et_dit_celles_presentes"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_statut_non_exploitable_leve_avec_son_motif"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_signal_null_est_un_refus_pas_un_zero"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_signal_demande_absent_du_dictionnaire"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_couverture_partielle_leve"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_couverture_partielle_acceptee_si_le_seuil_est_abaisse_explicitement"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_deux_mesures_concurrentes_divergentes_sont_refusees"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_deux_mesures_concurrentes_identiques_sont_acceptees"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_tous_les_ecarts_sont_rapportes_ensemble"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_la_provenance_dit_quon_na_rien_calcule"
+    },
+    {
+      "fichier": "tests/test_station_measurements.py",
+      "nom": "test_le_registre_reel_rend_208_mesures_en_3_3_1"
+    },
+    {
+      "fichier": "tests/test_station_pack_sorties.py",
+      "nom": "test_env_porte_exactement_les_variables_attendues"
+    },
+    {
+      "fichier": "tests/test_station_pack_sorties.py",
+      "nom": "test_l_image_station_est_celle_demandee_et_sinon_le_runtime"
+    },
+    {
+      "fichier": "tests/test_station_pack_sorties.py",
+      "nom": "test_projet_et_volume_portent_le_regime_et_la_campagne"
+    },
+    {
+      "fichier": "tests/test_station_pack_sorties.py",
+      "nom": "test_env_chemins_du_profil_conteneur"
+    },
+    {
+      "fichier": "tests/test_station_pack_sorties.py",
+      "nom": "test_etapes_tsv_une_ligne_par_etape_huit_colonnes"
+    },
+    {
+      "fichier": "tests/test_station_pack_sorties.py",
+      "nom": "test_etapes_tsv_ne_contient_aucune_etape_payante_hors_generation"
+    },
+    {
+      "fichier": "tests/test_station_probe_robuste.py",
+      "nom": "test_une_distribution_wsl_inexistante_rend_injoignable"
+    },
+    {
+      "fichier": "tests/test_station_probe_robuste.py",
+      "nom": "test_un_message_d_erreur_non_decodable_ne_fait_pas_planter"
+    },
+    {
+      "fichier": "tests/test_station_probe_robuste.py",
+      "nom": "test_un_flux_absent_devient_une_chaine_vide"
+    },
+    {
+      "fichier": "tests/test_station_probe_robuste.py",
+      "nom": "test_wsl_introuvable_rend_injoignable"
+    },
+    {
+      "fichier": "tests/test_station_probe_robuste.py",
+      "nom": "test_un_delai_depasse_rend_injoignable"
+    },
+    {
+      "fichier": "tests/test_station_probe_robuste.py",
+      "nom": "test_verify_refuse_d_effacer_un_registre_non_vide"
+    },
+    {
+      "fichier": "tests/test_station_probe_robuste.py",
+      "nom": "test_un_hote_posix_joint_la_station_sans_wsl"
+    },
+    {
+      "fichier": "tests/test_station_probe_robuste.py",
+      "nom": "test_un_hote_windows_passe_toujours_par_wsl"
+    },
+    {
+      "fichier": "tests/test_statut_registre_illisible.py",
+      "nom": "test_les_comptes_valent_un_point_d_interrogation"
+    },
+    {
+      "fichier": "tests/test_statut_registre_illisible.py",
+      "nom": "test_le_chemin_qui_n_a_pas_pu_etre_ouvert_est_nomme"
+    },
+    {
+      "fichier": "tests/test_statut_registre_illisible.py",
+      "nom": "test_la_cause_et_le_remede_sont_dits"
+    },
+    {
+      "fichier": "tests/test_statut_registre_illisible.py",
+      "nom": "test_aucune_conclusion_sur_l_avancement_n_est_tiree"
+    },
+    {
+      "fichier": "tests/test_statut_registre_illisible.py",
+      "nom": "test_le_compte_est_rendu_comme_avant"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_une_cible_se_lit_fournisseur_egal_modele"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_une_cible_illisible_est_refusee"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_une_cible_identique_au_fichier_garde_le_meme_identifiant"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_le_protocole_live_v2_garde_son_identifiant_de_campagne"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_aucune_surcharge_rend_le_protocole_inchange"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_une_autre_cible_unique_ouvre_une_campagne_neuve"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_deux_cibles_font_autant_de_slots_que_de_couples"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_le_manifeste_multi_cibles_liste_chaque_couple"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_la_cible_unique_ne_depose_aucune_cle_targets"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_l_acces_a_la_cible_unique_echoue_pour_un_multi_cibles"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_des_regimes_differents_ne_partagent_pas_une_campagne"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_un_plafond_inferieur_aux_slots_multi_cibles_est_refuse"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_une_cible_donnee_deux_fois_est_refusee"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_une_surcharge_vers_un_live_sans_autorisation_est_refusee"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_le_plafond_seul_change_l_identifiant_de_campagne"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_le_fichier_protocole_n_est_jamais_modifie"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_la_ligne_de_commande_lit_cibles_et_plafond"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_sans_option_la_ligne_de_commande_ne_surcharge_rien"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_le_rejeu_hors_ligne_refuse_deux_cibles"
+    },
+    {
+      "fichier": "tests/test_targets.py",
+      "nom": "test_le_pack_live_multi_cibles_liste_chaque_couple_et_son_prerequis"
+    },
+    {
+      "fichier": "tests/test_timeout_atteint_le_creneau.py",
+      "nom": "test_le_delai_par_defaut_est_transmis"
+    },
+    {
+      "fichier": "tests/test_timeout_atteint_le_creneau.py",
+      "nom": "test_un_delai_declare_est_transmis_tel_quel"
+    },
+    {
+      "fichier": "tests/test_timeout_atteint_le_creneau.py",
+      "nom": "test_il_part_dans_station_options_et_non_ailleurs"
+    },
+    {
+      "fichier": "tests/test_un_appel_v4.py",
+      "nom": "test_le_protocole_v4_ne_declare_aucune_temperature"
+    },
+    {
+      "fichier": "tests/test_un_appel_v4.py",
+      "nom": "test_le_protocole_v4_planifie_exactement_une_generation"
+    },
+    {
+      "fichier": "tests/test_un_appel_v4.py",
+      "nom": "test_le_protocole_v4_ouvre_une_campagne_distincte_de_la_v3"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_launch_ne_declare_aucun_parametre"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_un_protocole_sans_parametre_est_valide"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_la_campagne_emise_porte_un_dictionnaire_vide"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_ce_qui_est_declare_est_emis_tel_quel"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_un_seul_parametre_declare_n_en_invente_pas_un_second"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_aucune_ligne_ne_depasse_la_limite_de_cron"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_l_environnement_est_declare_comme_dans_le_barometre"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_aucune_ligne_n_est_perdue"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_le_nombre_de_lignes_ne_depend_pas_de_la_duree"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_une_ligne_trop_longue_est_un_refus_nomme"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_une_commande_de_station_entiere_n_est_jamais_prefixee_du_depot"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_deux_demandes_differentes_ont_deux_racines"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_la_meme_demande_retrouve_sa_racine"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_le_nom_est_installable_dans_cron_d"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_chaque_ligne_redirige_sortie_et_erreurs"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_le_journal_appartient_a_la_serie"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_la_commande_part_depuis_le_depot_de_la_station"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_un_depassement_de_declenchements_refuse"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_un_plafond_respecte_laisse_passer"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_aucun_plafond_declare_ne_refuse_rien"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_un_plafond_illisible_est_un_refus_et_non_une_absence"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_une_serie_synthetique_n_est_pas_bornee_par_les_appels"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_le_plafond_de_creneau_reste_celui_du_plan"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_le_plafond_porte_sur_un_declenchement_et_non_sur_la_serie"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_l_ancien_couple_de_parametres_produit_l_ancien_rendu"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_le_calendrier_appelle_toujours_l_ordonnanceur_de_la_station"
+    },
+    {
+      "fichier": "tests/test_v1_cinq_corrections.py",
+      "nom": "test_rien_n_est_ecrit_hors_de_la_racine_du_lancement"
+    },
+    {
+      "fichier": "tests/test_verifier_deploiement.py",
+      "nom": "test_le_profil_runner_et_le_depot_du_runner"
+    },
+    {
+      "fichier": "tests/test_verifier_deploiement.py",
+      "nom": "test_tous_les_arguments_passent"
+    },
+    {
+      "fichier": "tests/test_verifier_deploiement.py",
+      "nom": "test_le_code_de_la_barriere_est_rendu_tel_quel"
+    },
+    {
+      "fichier": "tests/test_verifier_deploiement.py",
+      "nom": "test_une_barriere_introuvable_refuse_en_code_2"
+    },
+    {
+      "fichier": "tests/test_verifier_deploiement.py",
+      "nom": "test_sans_commit_cible_il_refuse"
+    },
+    {
+      "fichier": "tests/test_verifier_deploiement.py",
+      "nom": "test_aucun_controle_n_est_recopie_ici"
+    }
+  ]
+}

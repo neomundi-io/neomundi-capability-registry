@@ -1,0 +1,219 @@
+{
+  "document": "index-des-tests",
+  "schema_version": 1,
+  "composant": "control_tower",
+  "raison_de_l_absence": null,
+  "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
+  "nombre_de_fichiers": 6,
+  "nombre_de_cas": 52,
+  "cas": [
+    {
+      "fichier": "e2e/login.spec.ts",
+      "nom": "should render login form"
+    },
+    {
+      "fichier": "e2e/login.spec.ts",
+      "nom": "should navigate to register"
+    },
+    {
+      "fichier": "src/api/__tests__/adminCredit.test.ts",
+      "nom": "sends idempotency_key when one is supplied"
+    },
+    {
+      "fichier": "src/api/__tests__/adminCredit.test.ts",
+      "nom": "sends reactivate only when asked"
+    },
+    {
+      "fichier": "src/api/__tests__/adminCredit.test.ts",
+      "nom": "omits idempotency_key rather than sending an empty one"
+    },
+    {
+      "fichier": "src/api/__tests__/adminCredit.test.ts",
+      "nom": "keeps reason null when none is given"
+    },
+    {
+      "fichier": "src/features/auth/__tests__/LoginForm.test.tsx",
+      "nom": "renders login title"
+    },
+    {
+      "fichier": "src/features/auth/__tests__/LoginForm.test.tsx",
+      "nom": "renders an empty email input"
+    },
+    {
+      "fichier": "src/features/auth/__tests__/LoginForm.test.tsx",
+      "nom": "renders password field"
+    },
+    {
+      "fichier": "src/features/auth/__tests__/LoginForm.test.tsx",
+      "nom": "renders sign up link"
+    },
+    {
+      "fichier": "src/features/auth/__tests__/LoginForm.test.tsx",
+      "nom": "renders forgot password link"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "mirrors the engine: G_MAX is 0.60, not the pre-3.2.0 0.65"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "derives the display threshold instead of writing it down"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "keeps the chart label and the line on the same number"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "shows the normalised stability, not the raw G"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "does not show the raw G, which is what it used to show"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "cannot reach for g_score even when g_stability is missing"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "reaches 1.0 at the top of the scale, which 0.65 made impossible"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "uses the live value while the stream runs"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "keeps the SAME value once the stream settles"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "a settled value on the raw scale would be a visible regression"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "ignores a non-finite live value rather than rendering it"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "treats a live 0 as a real reading, not as absence"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "presents an ALLOW as ALLOW, whatever the score"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "keeps an ALLOW green inside the band that used to turn it red"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "hides the alert panel on an ALLOW even when reasons are attached"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "presents a FLAG as a FLAG although raw G clears its threshold"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "would have been shown as healthy by the score-derived badge"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "shows the reasons for a FLAG whose G looks healthy"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "treats DENY and BLOCK as refusals too"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "carries an unknown decision verbatim rather than guessing"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "is case-insensitive on the decision, but keeps the engine spelling"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "reports an absent g_stability as unavailable"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "never substitutes zero for an absent value"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "shows no badge when the engine gave no decision"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "shows no reasons without a decision, even if reasons exist"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "shows no reasons on a decision with no reasons"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "derives tone from the decision alone, never from the threshold"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "derives the reasons gate from the decision alone"
+    },
+    {
+      "fichier": "src/features/governance/stability.test.ts",
+      "nom": "takes no score argument in any decision-shaped function"
+    },
+    {
+      "fichier": "src/hooks/__tests__/usePaymentsEnabled.test.ts",
+      "nom": "offers the controls only when payments are on"
+    },
+    {
+      "fichier": "src/hooks/__tests__/usePaymentsEnabled.test.ts",
+      "nom": "asserts the phase only on an explicit off"
+    },
+    {
+      "fichier": "src/hooks/__tests__/usePaymentsEnabled.test.ts",
+      "nom": "shows neither CTA nor notice while the answer is in flight"
+    },
+    {
+      "fichier": "src/hooks/__tests__/usePaymentsEnabled.test.ts",
+      "nom": "neutralises on unknown without claiming the phase"
+    },
+    {
+      "fichier": "src/store/__tests__/store.test.ts",
+      "nom": "has initial balance of 428.50"
+    },
+    {
+      "fichier": "src/store/__tests__/store.test.ts",
+      "nom": "updates balance correctly"
+    },
+    {
+      "fichier": "src/store/__tests__/store.test.ts",
+      "nom": "toggles auto reload"
+    },
+    {
+      "fichier": "src/store/__tests__/store.test.ts",
+      "nom": "has default weights summing to 1.0"
+    },
+    {
+      "fichier": "src/store/__tests__/store.test.ts",
+      "nom": "updates individual weight"
+    },
+    {
+      "fichier": "src/store/__tests__/store.test.ts",
+      "nom": "resets to defaults"
+    },
+    {
+      "fichier": "src/store/__tests__/store.test.ts",
+      "nom": "has 4 initial keys"
+    },
+    {
+      "fichier": "src/store/__tests__/store.test.ts",
+      "nom": "adds a key"
+    }
+  ]
+}

@@ -1,0 +1,1463 @@
+{
+  "document": "index-des-tests",
+  "schema_version": 1,
+  "composant": "integrations",
+  "raison_de_l_absence": null,
+  "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
+  "nombre_de_fichiers": 38,
+  "nombre_de_cas": 363,
+  "cas": [
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_l_interaction_est_demandee_en_mode_DIFFERE"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_le_tour_complet_declare_puis_SORT_sans_decider"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_le_decompte_vient_de_la_REPONSE_du_fournisseur"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_sans_decompte_publie_on_declare_None_et_le_refus_suit"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_les_deux_rappels_rendent_None"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_deux_tours_SEQUENTIELS_sont_chacun_mesures"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_la_boite_REFUSE_un_second_depot_et_le_COMPTE"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_apres_modele_sans_interaction_en_attente_ne_fait_rien"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_la_boite_peut_etre_FOURNIE_pour_etre_inspectee"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_la_boite_est_sure_sous_CONCURRENCE"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_prendre_vide_la_boite"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_un_processeur_HOSTILE_ne_casse_pas_l_agent"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_une_interaction_HOSTILE_ne_casse_pas_l_agent"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_un_processeur_SANS_fermeture_differee_est_REFUSE_au_cablage"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_le_message_de_refus_NOMME_la_version_a_installer"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_un_processeur_de_0_2_0_passe"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_un_processeur_a_kwargs_est_ACCEPTE_et_c_est_dit"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_le_controle_leve_AU_CABLAGE_et_jamais_pendant_un_appel"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_ce_paquet_ne_CONSTRUIT_aucun_Outcome"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_la_surface_publique_est_MINUSCULE"
+    },
+    {
+      "fichier": "integrations/adk/tests/test_callbacks.py",
+      "nom": "test_le_paquet_declare_sa_dependance_a_otel_neomundi"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_usage_token_count_prefers_the_total"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_usage_token_count_sums_when_there_is_no_total"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_usage_token_count_refuses_absent_usage"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_usage_token_count_refuses_a_bool_posing_as_an_int"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_usage_token_count_refuses_a_partial_pair"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_an_unknown_status_cannot_be_constructed"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_every_declared_outcome_is_unique"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_un_tour_complet_declare_le_total_DU_FOURNISSEUR"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_la_fermeture_differee_N_EST_PAS_demandee"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_sans_total_publie_on_declare_None"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_un_usage_en_OBJET_est_lu_comme_un_dictionnaire"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_span_porte_l_operation_et_le_modele_DEMANDE"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_span_n_affirme_JAMAIS_le_modele_servi"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_span_porte_entree_et_sortie_mais_PAS_de_total"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_span_est_TERMINE_exactement_une_fois"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_l_operation_est_une_de_celles_que_otel_neomundi_MESURE"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_la_boite_REFUSE_un_second_depot_et_le_COMPTE"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_une_fin_sans_debut_ne_fait_rien"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_la_boite_est_sure_sous_CONCURRENCE"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_prendre_vide_la_boite"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_un_provider_ou_CREWAI_ECRIT_DEJA_est_refuse"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_notre_propre_traceur_ne_declenche_PAS_le_refus"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_un_processeur_sans_interaction_est_refuse_au_CABLAGE"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_un_processeur_HOSTILE_ne_casse_pas_l_agent"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_une_interaction_HOSTILE_ne_casse_pas_l_agent"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_aucun_Outcome_ni_processeur_n_est_reconstruit_ici"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_la_surface_publique_est_MINUSCULE"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_paquet_declare_sa_dependance_a_otel_neomundi"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_total_n_est_declare_que_si_la_charge_le_SOUTIENT"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_le_span_porte_entree_et_sortie_meme_quand_le_total_est_refuse"
+    },
+    {
+      "fichier": "integrations/crewai/tests/test_listeners.py",
+      "nom": "test_un_usage_a_attributs_de_CLASSE_est_lu"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_examples.py",
+      "nom": "test_refusals_example_runs_offline_and_shows_each_distinct_refusal"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_examples.py",
+      "nom": "test_example_is_syntactically_valid"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_examples.py",
+      "nom": "test_minimal_example_refuses_without_a_key"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_examples.py",
+      "nom": "test_minimal_example_explains_a_missing_optional_provider"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_submits_one_observation_and_returns_the_server_request_id"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_token_count_is_the_providers_own_total"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_prompt_and_response_reach_the_payload"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_latency_is_measured_not_declared"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_capture_can_be_switched_off_without_losing_the_measurement"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_metadata_is_forwarded"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_several_runs_are_measured_independently"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_measured.py",
+      "nom": "test_interleaved_runs_do_not_mix_up"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_chain_still_answers_when_measurement_fails"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_chain_answers_on_the_happy_path_too"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_a_defect_inside_the_handler_cannot_escape"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_on_outcome_callback_cannot_break_the_chain_either"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_handler_is_usable_with_streaming_chain"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_raise_errors_is_opt_in_and_really_raises"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_outcome_history_is_bounded"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_pending_traces_are_bounded_when_runs_never_close"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_never_raises.py",
+      "nom": "test_real_chain_whose_provider_reports_no_usage_submits_nothing"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_package_metadata.py",
+      "nom": "test_dunder_version_is_the_declared_version"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_package_metadata.py",
+      "nom": "test_le_pyproject_et_la_distribution_declarent_la_meme_version"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_package_metadata.py",
+      "nom": "test_le_garde_fou_ne_saute_PAS_dans_le_depot"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_package_metadata.py",
+      "nom": "test_contract_states_the_real_sdk_floor"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_package_metadata.py",
+      "nom": "test_manifest_states_the_real_sdk_floor"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_package_metadata.py",
+      "nom": "test_notebook_calls_only_handler_attributes_that_exist"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_package_metadata.py",
+      "nom": "test_committed_notebook_is_the_builders_output"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_retrieved_documents_reach_the_measured_payload"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_retriever_is_not_an_ancestor_of_the_model_run"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_rag_context_is_attached_to_a_sibling_llm_run"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_no_retrieval_means_no_rag_context_key"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_empty_retrieval_is_not_recorded_as_context"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_context_does_not_leak_between_separate_invocations"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_unverified_measurement_version_warns_but_does_not_block"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_verified_version_does_not_warn"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_production_version_350_is_verified_and_no_longer_warns"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_integration_contract_does_not_restate_the_measurement_version"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_api_key_never_appears_in_an_outcome_or_repr"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_prompt_never_appears_in_an_outcome"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_rag_and_contract.py",
+      "nom": "test_no_real_key_pattern_is_committed_in_this_repo"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_no_token_count_submits_nothing"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_no_token_count_still_measures_latency_locally"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_submit_false_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_sample_rate_zero_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_sampling_is_deterministic_in_the_run_id"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_sampling_rate_is_approximately_honoured"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_application_error_submits_nothing"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_error_message_is_not_kept"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_unknown_run_is_ignored_not_crashed"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_invalid_sample_rate_is_rejected_at_construction"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_client_and_credentials_are_mutually_exclusive"
+    },
+    {
+      "fichier": "integrations/langchain/tests/test_refusals.py",
+      "nom": "test_base_url_is_mandatory"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_composition.py",
+      "nom": "test_a_real_handler_outcome_lands_on_the_langfuse_trace"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_composition.py",
+      "nom": "test_the_handler_outcome_still_does_not_carry_the_result"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_examples.py",
+      "nom": "test_offline_bridge_example_prints_the_six_scores_sent"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_examples.py",
+      "nom": "test_refusals_example_shows_each_refusal_on_the_wire"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_never_raises.py",
+      "nom": "test_a_langfuse_api_failure_never_reaches_the_host"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_never_raises.py",
+      "nom": "test_a_client_that_raises_is_reported_not_propagated"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_never_raises.py",
+      "nom": "test_an_on_outcome_callback_that_raises_is_contained"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_never_raises.py",
+      "nom": "test_raise_errors_true_does_propagate_for_debugging"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_never_raises.py",
+      "nom": "test_a_missing_client_is_a_configuration_error_at_construction"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_dry_run_opens_no_socket_and_returns_the_scores"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_dry_run_needs_no_langfuse_client_at_all"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_the_bridge_never_contacts_neomundi"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_no_trace_means_nothing_is_written"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_the_active_langfuse_trace_is_used_when_none_is_passed"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_an_unknown_object_is_refused"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_a_handler_outcome_writes_only_the_summary_with_its_request_id"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_a_refused_handler_outcome_is_reported_as_not_submitted"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_no_latency_score_is_written"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_refusals.py",
+      "nom": "test_no_key_prompt_response_or_suspect_phrase_reaches_langfuse"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_each_measured_signal_becomes_one_numeric_score_with_the_server_value"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_every_score_carries_the_request_id_and_measurement_version"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_the_summary_score_is_categorical_and_reports_the_measurement_status"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_a_signal_not_declared_measured_gets_no_numeric_score"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_an_unmeasured_signal_keeps_the_server_reason"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_a_measured_signal_with_a_null_value_is_withheld_not_zeroed"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_a_local_only_trace_writes_the_summary_and_no_signal"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_an_older_server_without_provenance_lists_writes_no_signal"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_score_ids_are_deterministic_in_trace_request_and_name"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_observation_id_is_forwarded"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_the_input_result_is_not_mutated"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_nothing_attempted_writes_no_number_and_withholds_the_conventional_coverage"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_nothing_attempted_overrides_signals_the_server_still_lists_as_measured"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_zero_checks_attempted_is_enough_even_if_the_status_says_otherwise"
+    },
+    {
+      "fichier": "integrations/langfuse/tests/test_scores.py",
+      "nom": "test_a_complete_measurement_still_carries_its_coverage_number"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_examples.py",
+      "nom": "test_offline_gateway_example_submits_then_dry_runs"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_examples.py",
+      "nom": "test_refusals_example_shows_each_refusal_on_the_wire"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_examples.py",
+      "nom": "test_the_count_you_see_example_shows_a_count_no_provider_reported"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_reported_usage_is_submitted_with_the_providers_total"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_latency_is_the_host_call_not_the_measurement"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_ollama_reported_counts_are_submitted"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_sync_stream_with_a_usage_chunk_is_submitted"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_async_non_streamed_completion_is_submitted"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_anthropic_cached_prompt_is_a_sum_of_reported_numbers"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_one_call_is_submitted_once_whichever_hooks_fire"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_declared_cost_is_not_sent_by_default_and_sent_on_request"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_capture_flags_keep_text_out_of_the_payload"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_measurement_version_is_reported_with_its_verification_state"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_measured.py",
+      "nom": "test_logger_attaches_through_success_callback_too"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_never_raises.py",
+      "nom": "test_api_failure_is_reported_and_the_host_is_untouched"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_never_raises.py",
+      "nom": "test_a_defect_below_the_logger_is_an_internal_error_without_its_message"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_never_raises.py",
+      "nom": "test_malformed_hook_inputs_never_raise"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_never_raises.py",
+      "nom": "test_a_raising_on_outcome_callback_is_contained"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_never_raises.py",
+      "nom": "test_async_hook_does_not_block_the_event_loop"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_openai_compatible_provider_silent_is_refused_not_zero"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_ollama_silent_estimate_is_refused"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_sync_stream_without_a_usage_chunk_is_refused"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_async_stream_is_refused_because_nothing_can_be_verified"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_partial_report_is_not_completed_by_an_estimate"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_cache_hit_is_not_a_model_interaction"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_failed_call_submits_nothing_and_host_keeps_its_exception"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_submit_false_needs_no_key_and_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_submit_false_with_a_client_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_sample_rate_zero_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_sampling_is_deterministic_in_the_call_id"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_non_chat_call_is_not_measured"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_missing_or_negative_latency_is_refused_not_assumed"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_constructor_refuses_an_ambiguous_or_missing_target"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_refusals.py",
+      "nom": "test_reassigning_litellm_callbacks_does_not_detach_the_logger"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_examples.py",
+      "nom": "test_offline_example_measures_the_call_then_dry_runs"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_examples.py",
+      "nom": "test_refusals_example_shows_each_refusal_and_sends_nothing"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_appends_and_keeps_app_processors"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_app_can_still_configure"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_install_twice_is_one_hook"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_second_processor_retires_the_first"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_installed_survives_set_experiment"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_installed_is_false_after_reset_and_install_puts_it_back"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_installed_is_false_when_the_app_replaces_the_list"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_uninstall_keeps_the_others"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_processor_without_a_reference_keeps_measuring"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_install.py",
+      "nom": "test_repr_says_whether_it_is_installed"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_chat_call_is_measured_with_the_provider_total"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_latency_is_the_span_mlflow_recorded"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_responses_api_is_measured"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_stream_with_include_usage_is_measured"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_parent_application_span_is_an_aggregate"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_request_id_written_on_the_trace"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_tagging_can_be_turned_off"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_agents_run_not_double_counted"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_submitted_count_counts_billed_calls"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_metadata_reaches_the_api"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_measured_after_set_experiment"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_measured.py",
+      "nom": "test_nothing_is_written_in_the_working_directory"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_never_raises.py",
+      "nom": "test_api_failure_never_reaches_the_host"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_never_raises.py",
+      "nom": "test_slow_api_does_not_block_the_host"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_never_raises.py",
+      "nom": "test_a_defect_in_the_processor_is_reported_not_raised"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_never_raises.py",
+      "nom": "test_on_outcome_exceptions_are_swallowed"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_never_raises.py",
+      "nom": "test_full_queue_drops_rather_than_blocks"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_never_raises.py",
+      "nom": "test_after_shutdown_nothing_is_submitted"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_qualify.py",
+      "nom": "test_probe_loads_through_the_harness"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_qualify.py",
+      "nom": "test_dry_run_records_and_sends_nothing"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_qualify.py",
+      "nom": "test_real_run_bills_exactly_four_and_tags_the_traces"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_qualify.py",
+      "nom": "test_the_probe_leaves_no_hook_behind"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_no_usage_is_refused_not_zeroed"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_no_usage_on_responses_is_refused"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_partial_or_zero_usage_is_never_rebuilt"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_stream_without_include_usage_is_refused"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_agents_tracer_zero_fill_is_refused"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_langchain_estimate_is_refused"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_manual_span_with_a_count_is_refused"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_the_table_covers_every_real_span_type"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_every_span_type_has_a_named_status"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_failed_model_call_is_not_measured"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_sample_rate_zero_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_kill_switch"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_sampling_is_deterministic_in_the_span_id"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_bad_sample_rate_is_refused_at_construction"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_a_key_is_required_to_submit"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_submit_false_needs_no_key_and_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/mlflow/tests/test_refusals.py",
+      "nom": "test_nothing_secret_in_outcomes_tags_or_logs"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_examples.py",
+      "nom": "test_offline_agent_example_measures_each_model_call_then_dry_runs"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_examples.py",
+      "nom": "test_refusals_example_shows_each_refusal_and_sends_nothing"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_examples.py",
+      "nom": "test_the_count_you_see_example_refuses_a_zero_filled_usage"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_existing_processors_kept"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_tool_run_submits_one_per_model_call"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_provider_total_is_what_is_sent"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_latency_is_the_span_not_the_measurement"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_outcome_names_agent_and_tools"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_streamed_run_is_measured"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_nothing_secret_in_outcomes_or_logs"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_capture_off_sends_no_text"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_submit_false_needs_no_key_and_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_user_metadata_is_forwarded_with_the_span_id"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_constructor_contract"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_measured.py",
+      "nom": "test_installing_twice_does_not_bill_twice"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_never_raises.py",
+      "nom": "test_api_failure_never_reaches_the_run"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_never_raises.py",
+      "nom": "test_slow_api_does_not_block_the_agent"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_never_raises.py",
+      "nom": "test_full_queue_drops_rather_than_blocks"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_never_raises.py",
+      "nom": "test_a_failing_on_outcome_callback_is_contained"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_never_raises.py",
+      "nom": "test_a_malformed_span_is_an_internal_error_not_an_exception"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_never_raises.py",
+      "nom": "test_provider_failure_is_the_hosts_not_ours"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_never_raises.py",
+      "nom": "test_shutdown_is_safe_and_idempotent"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_qualify.py",
+      "nom": "test_probe_loads_through_the_harness"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_qualify.py",
+      "nom": "test_dry_run_records_and_sends_nothing"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_qualify.py",
+      "nom": "test_submitted_run_bills_four_and_carries_the_technical_metadata"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_generation_span_is_refused"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_aggregates_refused"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_unpublished_count_is_refused"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_run_without_sensitive_data_is_refused"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_env_without_sensitive_data_is_refused"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_any_llm_loaded_refuses_every_response_span"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_incomplete_response_is_refused"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_failed_model_call_is_refused"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_sample_rate_zero_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_kill_switch_at_runtime"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_sampling_is_deterministic_in_span_id"
+    },
+    {
+      "fichier": "integrations/openai-agents/tests/test_refusals.py",
+      "nom": "test_a_span_is_measured_once"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_concurrency.py",
+      "nom": "test_des_interactions_differees_CONCURRENTES_ne_se_melangent_pas"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_concurrency.py",
+      "nom": "test_aucune_interaction_n_est_decidee_DEUX_FOIS_sous_concurrence"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_concurrency.py",
+      "nom": "test_shutdown_PENDANT_la_concurrence_ne_double_aucun_Outcome"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_concurrency.py",
+      "nom": "test_un_fil_qui_LEVE_n_empeche_pas_les_autres_d_etre_mesures"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_concurrency.py",
+      "nom": "test_le_contexte_OTel_ne_fuit_pas_entre_fils"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_concurrency.py",
+      "nom": "test_des_interactions_differees_CONCURRENTES_en_asyncio"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_concurrency.py",
+      "nom": "test_UNE_interaction_partagee_entre_deux_appels_est_un_defaut_DE_L_APPELANT"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_concurrency.py",
+      "nom": "test_la_mesure_est_stable_quel_que_soit_le_nombre_de_fils"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_le_modele_et_l_outil_sont_JOINTS"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_chaque_porteur_DECLARE_fonctionne"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_la_trace_peut_etre_DEDUITE_du_span_de_modele"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_sans_ancre_le_refus_est_NO_ANCHOR"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_span_de_modele_INTROUVABLE_est_NO_ANCHOR"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_sans_span_d_outil_le_refus_le_dit"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_porteur_VIDE_n_est_pas_un_resultat"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_span_d_outil_SANS_porteur_declare_est_refuse"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_attribut_qui_RESSEMBLE_a_un_resultat_ne_compte_pas"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_DEUX_resultats_d_outil_sont_AMBIGUS_et_non_tranches"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_outil_d_une_AUTRE_trace_est_ignore"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_les_refus_forment_un_jeu_FERME"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_une_entree_vide_ne_leve_pas"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_span_HOSTILE_ne_leve_pas"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_span_sans_contexte_ne_leve_pas"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_trace_id_ENTIER_est_accepte"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_correlate.py",
+      "nom": "test_un_resultat_NON_TEXTUEL_est_lu_quand_meme"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_sans_l_option_le_defaut_se_reproduit"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_avec_l_option_l_interaction_est_MESUREE"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_le_decompte_reste_DECLARE_PAR_L_APPELANT"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_sans_declaration_le_refus_est_le_meme"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_une_exception_de_l_application_n_est_JAMAIS_differee"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_un_span_de_modele_qui_n_arrive_JAMAIS_finit_sur_un_statut"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_shutdown_est_idempotent_et_ne_produit_pas_deux_Outcomes"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_le_span_de_modele_puis_shutdown_ne_decide_QU_UNE_FOIS"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_un_span_d_OUTIL_ne_ferme_PAS_l_interaction"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_deux_interactions_differees_SEQUENTIELLES_sont_chacune_mesurees"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_rien_ne_fuit_dans_l_outcome_differe"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_le_defaut_est_inchange_sur_un_vrai_appel_instrumente"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_l_option_marche_aussi_sur_un_vrai_appel_instrumente"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_deferred_close.py",
+      "nom": "test_le_contexte_est_detache_meme_en_differe"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_examples.py",
+      "nom": "test_offline_interaction_example_submits_then_dry_runs"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_examples.py",
+      "nom": "test_refusals_example_shows_each_refusal_and_sends_nothing"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_measured_interaction_submits_the_declared_count"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_latency_is_the_span_not_the_measurement"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_declared_count_wins_over_span"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_request_id_is_written_into_the_trace"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_existing_pipeline_unchanged"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_span_content_never_reaches_the_wire"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_declared_text_is_sent_only_when_declared"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_streamed_call_is_measured_with_the_declared_count"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_nested_application_span_is_followed"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_measured.py",
+      "nom": "test_async_interaction"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_never_raises.py",
+      "nom": "test_api_failure_never_reaches_the_host"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_never_raises.py",
+      "nom": "test_unexpected_client_exception_is_contained"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_never_raises.py",
+      "nom": "test_on_outcome_callback_exception_is_swallowed"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_never_raises.py",
+      "nom": "test_garbage_spans_do_not_break_the_sdk"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_never_raises.py",
+      "nom": "test_declare_never_raises"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_never_raises.py",
+      "nom": "test_broken_tracer_provider_is_contained"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_qualify.py",
+      "nom": "test_probe_loads_through_the_harness"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_qualify.py",
+      "nom": "test_dry_run_records_and_sends_nothing"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_qualify.py",
+      "nom": "test_submitted_run_carries_the_technical_metadata"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_span_usage_alone_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_silent_provider_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_invalid_declared_count_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_no_genai_span_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_processor_on_another_provider_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_trace_dropped_by_the_application_sampler_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_two_calls_in_one_interaction_are_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_failed_model_call_caught_by_the_app_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_application_exception_is_re_raised_and_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_unsupported_operation_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_span_without_operation_name_is_refused"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_sample_rate_zero_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_sampling_is_deterministic_in_trace_id"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_submit_false_needs_no_key_and_opens_no_socket"
+    },
+    {
+      "fichier": "integrations/otel/tests/test_refusals.py",
+      "nom": "test_construction_refuses_a_missing_client"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_une_reponse_200_veut_dire_que_le_projet_existe"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_404_veut_dire_que_le_projet_est_absent"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_tout_autre_code_http_est_une_non_reponse"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_une_panne_reseau_est_une_non_reponse"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_json_illisible_est_une_non_reponse"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_l_url_interrogee_est_celle_du_projet_demande"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_branche_1_projet_existant_laisse_passer"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_branche_2_non_reponse_laisse_passer_en_le_disant"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_branche_3_absent_avec_aveu_laisse_passer"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_branche_4_absent_sans_aveu_refuse"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_le_refus_porte_les_cinq_valeurs_a_enregistrer"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_le_refus_explique_la_cause_et_le_moment"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_les_quatre_revendications_oidc_sont_celles_du_workflow"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_aveu_mal_orthographie_est_nomme_et_non_ignore"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_l_aveu_tolere_les_espaces_autour"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_aveu_vide_vaut_pas_d_aveu"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_aveu_ne_laisse_PAS_passer_une_non_reponse_pour_un_oui"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_le_prevol_passe_avant_la_verification_du_tag"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_le_prevol_est_appele_par_main_et_son_refus_est_rendu"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_aucun_test_de_cette_suite_n_ouvre_une_connexion"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_manifeste_qui_se_dit_publie_pour_un_404_est_refuse"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_manifeste_qui_se_dit_publie_et_qui_l_est_passe"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_manifeste_qui_ne_revendique_rien_n_est_pas_interroge"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_une_non_reponse_laisse_l_affirmation_debout_sans_refuser"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_un_manifeste_sans_bloc_package_ne_casse_pas"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_les_deux_controles_regardent_des_choses_opposees"
+    },
+    {
+      "fichier": "tools/test_check_release.py",
+      "nom": "test_le_controle_passe_APRES_le_prevol_et_main_propage_son_refus"
+    }
+  ]
+}

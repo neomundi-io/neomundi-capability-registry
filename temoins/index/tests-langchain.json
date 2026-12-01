@@ -1,0 +1,195 @@
+{
+  "document": "index-des-tests",
+  "schema_version": 1,
+  "composant": "langchain",
+  "raison_de_l_absence": null,
+  "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
+  "nombre_de_fichiers": 5,
+  "nombre_de_cas": 46,
+  "cas": [
+    {
+      "fichier": "tests/test_examples.py",
+      "nom": "test_refusals_example_runs_offline_and_shows_each_distinct_refusal"
+    },
+    {
+      "fichier": "tests/test_examples.py",
+      "nom": "test_example_is_syntactically_valid"
+    },
+    {
+      "fichier": "tests/test_examples.py",
+      "nom": "test_minimal_example_refuses_without_a_key"
+    },
+    {
+      "fichier": "tests/test_examples.py",
+      "nom": "test_minimal_example_explains_a_missing_optional_provider"
+    },
+    {
+      "fichier": "tests/test_measured.py",
+      "nom": "test_submits_one_observation_and_returns_the_server_request_id"
+    },
+    {
+      "fichier": "tests/test_measured.py",
+      "nom": "test_token_count_is_the_providers_own_total"
+    },
+    {
+      "fichier": "tests/test_measured.py",
+      "nom": "test_prompt_and_response_reach_the_payload"
+    },
+    {
+      "fichier": "tests/test_measured.py",
+      "nom": "test_latency_is_measured_not_declared"
+    },
+    {
+      "fichier": "tests/test_measured.py",
+      "nom": "test_capture_can_be_switched_off_without_losing_the_measurement"
+    },
+    {
+      "fichier": "tests/test_measured.py",
+      "nom": "test_metadata_is_forwarded"
+    },
+    {
+      "fichier": "tests/test_measured.py",
+      "nom": "test_several_runs_are_measured_independently"
+    },
+    {
+      "fichier": "tests/test_measured.py",
+      "nom": "test_interleaved_runs_do_not_mix_up"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_chain_still_answers_when_measurement_fails"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_chain_answers_on_the_happy_path_too"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_a_defect_inside_the_handler_cannot_escape"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_on_outcome_callback_cannot_break_the_chain_either"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_handler_is_usable_with_streaming_chain"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_raise_errors_is_opt_in_and_really_raises"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_outcome_history_is_bounded"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_pending_traces_are_bounded_when_runs_never_close"
+    },
+    {
+      "fichier": "tests/test_never_raises.py",
+      "nom": "test_real_chain_whose_provider_reports_no_usage_submits_nothing"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_retrieved_documents_reach_the_measured_payload"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_retriever_is_not_an_ancestor_of_the_model_run"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_rag_context_is_attached_to_a_sibling_llm_run"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_no_retrieval_means_no_rag_context_key"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_empty_retrieval_is_not_recorded_as_context"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_context_does_not_leak_between_separate_invocations"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_unverified_measurement_version_warns_but_does_not_block"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_verified_version_does_not_warn"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_production_version_350_is_currently_unverified_and_warns"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_integration_contract_does_not_restate_the_measurement_version"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_api_key_never_appears_in_an_outcome_or_repr"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_prompt_never_appears_in_an_outcome"
+    },
+    {
+      "fichier": "tests/test_rag_and_contract.py",
+      "nom": "test_no_real_key_pattern_is_committed_in_this_repo"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_no_token_count_submits_nothing"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_no_token_count_still_measures_latency_locally"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_submit_false_opens_no_socket"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_sample_rate_zero_opens_no_socket"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_sampling_is_deterministic_in_the_run_id"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_sampling_rate_is_approximately_honoured"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_application_error_submits_nothing"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_error_message_is_not_kept"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_unknown_run_is_ignored_not_crashed"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_invalid_sample_rate_is_rejected_at_construction"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_client_and_credentials_are_mutually_exclusive"
+    },
+    {
+      "fichier": "tests/test_refusals.py",
+      "nom": "test_base_url_is_mandatory"
+    }
+  ]
+}

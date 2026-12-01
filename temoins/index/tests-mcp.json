@@ -1,0 +1,1167 @@
+{
+  "document": "index-des-tests",
+  "schema_version": 1,
+  "composant": "mcp",
+  "raison_de_l_absence": null,
+  "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
+  "nombre_de_fichiers": 25,
+  "nombre_de_cas": 289,
+  "cas": [
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "observation forwards exactly supplied fields, performs one real HTTP-shaped POST, and preserves the entire raw response"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "large integers, precise decimals, negative zero and raw contract_version are never rounded on output"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "contract_version defaults to null; schema_version is not re-labelled"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "opaque API state ${state} and null are preserved without assessment"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "a historically inconsistent measurement is returned unchanged, without correction"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "strict input validation rejects invalid values and unknown fields without a remote call or input echo"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "input validation uses Unicode character lengths, nullable fields and document limits from the backend"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "strict JSON input parser preserves number spelling and refuses silent IEEE-754 rounding"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "named done SSE supports fragmented UTF-8, CRLF, comments, id and multiline JSON"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "[DONE] SSE is a transport terminal; no final measurement object is invented"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "first terminal wins when named done and [DONE] appear in the same packet"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "SSE supports an initial BOM and CR-only delimiters even without a remote close"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "SSE error retains received raw events and never becomes a successful measurement"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "SSE ${label} is explicit and not classified partial/complete"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "JSON HTTP errors preserve status without exposing upstream body or authentication"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "wrong content type, invalid JSON and invalid UTF-8 fail explicitly"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "request size, response size and SSE event count are bounded"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "an echoed credential is withheld as a whole result, never redacted into a changed measure"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "SSE credential echo discards all received events instead of editing any event"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "idle timeout aborts a stalled SSE reader and retains earlier events"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "global timeout aborts a pending fetch once without retrying"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "heartbeats reset inactivity but cannot extend the total SSE deadline"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "network exceptions are not echoed, and no fallback or retry is attempted"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "explicit cancellation aborts locally without fabricating a remote outcome"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "missing provider configuration and pre-cancellation never contact the API"
+    },
+    {
+      "fichier": "runtime/tests/adapter.test.mjs",
+      "nom": "configuration rejects insecure URLs, embedded credentials and invalid limits using artificial environment only"
+    },
+    {
+      "fichier": "runtime/tests/bind-address.test.mjs",
+      "nom": "loopback is the default, and no environment variable is needed for it"
+    },
+    {
+      "fichier": "runtime/tests/bind-address.test.mjs",
+      "nom": "0.0.0.0 is accepted and declared as leaving loopback"
+    },
+    {
+      "fichier": "runtime/tests/bind-address.test.mjs",
+      "nom": "any other address is refused outright, not normalised"
+    },
+    {
+      "fichier": "runtime/tests/bind-address.test.mjs",
+      "nom": "the configuration object stays frozen with the new fields"
+    },
+    {
+      "fichier": "runtime/tests/bind-address.test.mjs",
+      "nom": "a wider bind does not widen the Host allow-list"
+    },
+    {
+      "fichier": "runtime/tests/bind-address.test.mjs",
+      "nom": "an unauthenticated caller is refused whatever the bind address"
+    },
+    {
+      "fichier": "runtime/tests/captured-discovery.test.mjs",
+      "nom": "both repository layouts are offered as candidates, nearest first"
+    },
+    {
+      "fichier": "runtime/tests/captured-discovery.test.mjs",
+      "nom": "this checkout resolves to a directory that actually holds recordings"
+    },
+    {
+      "fichier": "runtime/tests/captured-discovery.test.mjs",
+      "nom": "a named environment directory is the only one considered"
+    },
+    {
+      "fichier": "runtime/tests/captured-discovery.test.mjs",
+      "nom": "a named directory that holds nothing is not replaced by a candidate"
+    },
+    {
+      "fichier": "runtime/tests/captured-discovery.test.mjs",
+      "nom": "an existing but empty candidate does not mask a populated one"
+    },
+    {
+      "fichier": "runtime/tests/captured-discovery.test.mjs",
+      "nom": "non-JSON entries are ignored, and ordering is stable"
+    },
+    {
+      "fichier": "runtime/tests/captured-discovery.test.mjs",
+      "nom": "an absent or unreadable path is an absence, never a thrown error"
+    },
+    {
+      "fichier": "runtime/tests/captured-discovery.test.mjs",
+      "nom": "with nothing found, every attempted path is reported for the skip reason"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "recorded responses are available and cover the three measurement families"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "not verified against any recorded response: ${family}"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "recorded REST response passes through unaltered: ${name}"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "recorded numeric spelling survives the round trip: ${name}"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "declared measurement version is reported beside the expected one: ${name}"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "a withheld aggregate is always declared by the instance: ${name}"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "every unmeasured signal carries a named cause: ${name}"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "reading aid matches what the instance actually published: ${name}"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "an instance declaring another version is reported divergent, not corrected"
+    },
+    {
+      "fichier": "runtime/tests/captured-rest.test.mjs",
+      "nom": "a recorded response reaches an agent through a real local MCP call"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the weather depicts how much was measured, and the decision cannot move it"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "an ALLOW decided with no check draws the emptiest sky, never a full one"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the weather rules are ordered worst-known first, so a complete status cannot bury a gap"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the only gauges are counts, because a bar asserts a direction a signal value does not carry"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the ALLOW pair produces two different cards"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "a null is never substituted, and never becomes a zero"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "an unmeasured signal keeps its cause and never joins the measured list"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "a list of measured signal names is not rendered as missing values"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "a divergent version is declared, and narrowed only when something was established"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "withheld aggregates and missing required signals are each flagged"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "an adapter error is an error, not a measurement"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "a missing or malformed envelope yields an empty state, never a blank measurement"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the disclaimer is present in every state, in both languages, and is never reworded"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the card vocabulary contains no verdict, severity or risk word, in either language"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "every key the model emits resolves in both languages"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "evaluator identifiers stay out of the primary view"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the disclosure is described as a reading device, never as a protection"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "no list is ever shortened"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the model does not mutate the envelope it was given"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the resource is self-contained, correctly typed, and deterministic"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the inlined view model is the tested one, altered only by export stripping"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the tool points at the card, under both spellings"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the card model declares its own schema"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "every recording fills the disclosure: the array shape is read, not skipped"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the array and the mapping shape produce the same card"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "each watched signal present in the response gets a value AND a scale"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "an unmeasured reading keeps its cause, and is never a zero"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the global indicator is kept apart from the four, and carries both opposite scales"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "the reading list is closed, and matches the signals the aid watches"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "no reading value is rescaled, rounded or reformatted"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "a published value with no measuring evaluator is never shown as a reading"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "a measured zero stays a measurement, and the caller never supplies one"
+    },
+    {
+      "fichier": "runtime/tests/card-view-model.test.mjs",
+      "nom": "a signal with no evaluator record is undeclared, not measured"
+    },
+    {
+      "fichier": "runtime/tests/generation-explicit.test.mjs",
+      "nom": "generation refuses implicit provider/model before any API call: ${JSON.stringify(generation)}"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "the aid is absent when there is no response to read"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "the response is not touched: no key, no value, no order changes"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "both readings of an inverted-scale homonym are reported, and neither is chosen"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "the five same-name fields are all covered, and only when present"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "delta_E points at the two values a reader can recompute from"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "a withheld aggregate is identified, with what declared it"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "a published aggregate is listed as published, not as withheld"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "a withheld aggregate that nothing declares is flagged as an anomaly"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "each unmeasured signal carries its verbatim cause, and ambiguity is named"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "a signal reported unmeasured without a usable cause yields a null cause, not an invented one"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "nulls are reported by path as a declared absence, and never substituted"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "a very large number of nulls is truncated and says so"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "decision_basis is explained, and an undocumented value is reported as such"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "the three known limitations travel with every response"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "BL-002 is marked observable only on the streaming path"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "BL-003 is marked observable exactly when delta_g survives a withheld aggregate"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "the aid states that a measurement is not a permission"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "the aid never carries a credential, even when the response did"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "a number in the response is never rewritten by building the aid"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "a signal-derived null is not reported as a withheld aggregate"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "a published signal-derived value is reported as published"
+    },
+    {
+      "fichier": "runtime/tests/guidance.test.mjs",
+      "nom": "the two null categories stay separate on a fully withheld response"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "the default accepts nothing beyond loopback, and needs no variable"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "named hosts are parsed, de-duplicated and declared"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "nothing outside the grammar is accepted"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "separator slack is tolerated, and it is the only normalisation"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "a named host reaches the protocol, and an unnamed one still does not"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "widening the bind still does not widen the Host allow-list"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "a named host accepts both schemes as Origin, and loopback stays plaintext"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "a named host is still unreachable without the credential"
+    },
+    {
+      "fichier": "runtime/tests/hosted-endpoint.test.mjs",
+      "nom": "the tool carries a human-readable title that states an action, not an outcome"
+    },
+    {
+      "fichier": "runtime/tests/integrity.test.mjs",
+      "nom": "SSE verifies Unicode assembly and all supplied integrity fields without modifying the payload"
+    },
+    {
+      "fichier": "runtime/tests/integrity.test.mjs",
+      "nom": "SSE rejects a mismatched ${key}, retaining the raw server evidence"
+    },
+    {
+      "fichier": "runtime/tests/integrity.test.mjs",
+      "nom": "server-declared interruption cannot be a transport success"
+    },
+    {
+      "fichier": "runtime/tests/integrity.test.mjs",
+      "nom": "missing integrity fields are not invented and an opaque historical done stays supported"
+    },
+    {
+      "fichier": "runtime/tests/integrity.test.mjs",
+      "nom": "a recap without recognized chunk text cannot claim complete assembly verification"
+    },
+    {
+      "fichier": "runtime/tests/integrity.test.mjs",
+      "nom": "invalid known chunk content is a protocol failure"
+    },
+    {
+      "fichier": "runtime/tests/live-fixture.test.mjs",
+      "nom": "real anonymized fixture preserves every event and server value with done and unknown provenance"
+    },
+    {
+      "fichier": "runtime/tests/live-fixture.test.mjs",
+      "nom": "explicit provenance is preserved; absent, null and blank provenance stay unknown without payload rewriting"
+    },
+    {
+      "fichier": "runtime/tests/live-fixture.test.mjs",
+      "nom": "partial SSE and HTTP errors cannot validate transport and never trigger a retry"
+    },
+    {
+      "fichier": "runtime/tests/live-fixture.test.mjs",
+      "nom": "intermediate chunk provenance is not mistaken for final token provenance; literal DONE remains supported"
+    },
+    {
+      "fichier": "runtime/tests/live-fixture.test.mjs",
+      "nom": "MCP fixture replay succeeds despite punctuation and incomplete contract metadata"
+    },
+    {
+      "fichier": "runtime/tests/loopback-config.test.mjs",
+      "nom": "plain HTTP is accepted on loopback hosts, and flagged as plaintext"
+    },
+    {
+      "fichier": "runtime/tests/loopback-config.test.mjs",
+      "nom": "plain HTTP is refused for every host that is not loopback"
+    },
+    {
+      "fichier": "runtime/tests/loopback-config.test.mjs",
+      "nom": "hostnames that merely look like loopback are refused"
+    },
+    {
+      "fichier": "runtime/tests/loopback-config.test.mjs",
+      "nom": "HTTPS remains accepted everywhere and is never flagged as plaintext"
+    },
+    {
+      "fichier": "runtime/tests/loopback-config.test.mjs",
+      "nom": "the default stays HTTPS on the public host"
+    },
+    {
+      "fichier": "runtime/tests/loopback-config.test.mjs",
+      "nom": "every other URL constraint still applies to loopback HTTP"
+    },
+    {
+      "fichier": "runtime/tests/loopback-config.test.mjs",
+      "nom": "the configuration object remains frozen and carries no credential in its string form"
+    },
+    {
+      "fichier": "runtime/tests/loopback-config.test.mjs",
+      "nom": "an invalid base URL is still a configuration error, with no detail disclosed"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "OAuth is off unless configured, and an existing deployment keeps exactly the behaviour it has"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a half-configured OAuth is refused rather than half-enabled"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the canonical resource is the MCP endpoint, and only it is ever minted into a token"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the two discovery documents say what a client needs, and are reachable without a credential"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "an unauthenticated MCP request points at the metadata instead of just refusing"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "dynamic registration issues a client id that carries its own registration, and survives a restart"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "registration refuses what it cannot honour, instead of registering it anyway"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a bad client or redirect URI is NOT redirected to"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a recoverable error goes back to the client with state and iss, as RFC 9207 requires"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the sign-in page states who is asking and what for, and loads nothing"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "form-action names the one destination this request will redirect to, and nothing else"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the destination is only ever the one registration already allowed"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "an error page carries no form, and keeps the strictest form-action"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a protocol endpoint is not gated on Origin, whether the caller sends one or not"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the page endpoint is tightened, not loosened: only its own origin, and not every configured host"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the MCP endpoint keeps the gate it always had, unchanged"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a flood of wrong secrets is refused without lying, and without evaluating the credential"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the origin gate still refuses what it should, including the null origin the bug produced"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a refused origin on an OAuth route explains itself instead of answering a page of JSON"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "an unknown participant, a wrong secret and a suspended access are indistinguishable"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a correct sign-in returns a code, with state and iss"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "PKCE is enforced: a code without its verifier is worth nothing"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "an authorization code is single use, bound to its client and to its redirect URI"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a refresh token rotates, and the one just spent stops working"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "an authorized participant reaches the tool, and the measurement comes back untouched"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the same measurement comes back identical whether the caller used OAuth or the static key"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "an expired, forged, wrong-audience or wrong-type token is refused"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "revocation is real: suspending a participant kills tokens already issued, and leaves everyone else alone"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "removing a scope from a participant stops their existing token immediately, with 403 and not 401"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "an explicit revocation refuses the token and still answers 200, as RFC 7009 requires"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the static key still works, carries no identity, and is not confused with a participant"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "per-participant ceilings are separate, and nothing is counted when no ceiling is set"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a refused call over quota produces NO measurement and makes no upstream call"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "a generated participant entry verifies, and holds nothing reversible"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "an unreadable or malformed registry refuses everyone rather than admitting anyone"
+    },
+    {
+      "fichier": "runtime/tests/oauth.test.mjs",
+      "nom": "the challenge header keeps its old shape when OAuth is off"
+    },
+    {
+      "fichier": "runtime/tests/optional-metrics.test.mjs",
+      "nom": "accepte ${nom}"
+    },
+    {
+      "fichier": "runtime/tests/optional-metrics.test.mjs",
+      "nom": "refuse encore ${nom}"
+    },
+    {
+      "fichier": "runtime/tests/optional-metrics.test.mjs",
+      "nom": "ni le bloc ni les deux metriques ne sont declares requis"
+    },
+    {
+      "fichier": "runtime/tests/optional-metrics.test.mjs",
+      "nom": "les deux metriques admettent explicitement null"
+    },
+    {
+      "fichier": "runtime/tests/optional-metrics.test.mjs",
+      "nom": "le bloc reste ferme aux champs inconnus"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "round trip: every presented value equals its source path, untouched"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "the ALLOW pair stays distinguishable — the whole point of this module"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "absence is absence: a missing path yields null, never a default"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "a published null stays null and is never substituted"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "not_attempted is never rendered as a performed measurement"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "no invention: every string carried comes from the response or the envelope"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "the module authors text in exactly three places, and they are frozen"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "no severity scale, no ranking, no composite score is introduced"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "an unmodelled root field appears by name, and is neither labelled nor dropped"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "a known root field is not reported as unmodelled"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "a divergent version is carried into the projection, with its scope"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "version provenance is absent only when the envelope has none"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "all eleven recordings project without throwing, and emit no field off-contract"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "the response is not mutated, deeply, by being projected"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "the projection reaches the envelope beside an untouched response"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "a failed call carries no projection rather than an empty-looking one"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "partial coverage keeps its limits visible"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "field_sources names a source for every field the projection emits"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "the evaluator subset is declared as a subset"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "lists are never shortened, however long"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "an observable backend limitation is carried as its identifier, nothing more"
+    },
+    {
+      "fichier": "runtime/tests/presentation.test.mjs",
+      "nom": "no projection at all when there is no response object"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "the pinned reference identifies one backend revision and cannot be mutated"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "with no response at all, the expectation is still reported and nothing is claimed"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "the declared version is read verbatim from the audit block, and compared there only"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "a top-level measurement_version is not mistaken for the audited one"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "a present but unusable version is reported as such, never converted"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "an empty-string version is not silently promoted to the expected one"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "a JSON response carries the reference, and the payload is left intact"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "the SSE done event declares no version, and that is not an error"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "a [DONE]-only stream has no final object, so no version is attributed to it"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "a failed call still reports what this code expected"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "invalid arguments report the expectation without contacting NeoMundi"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "a withheld result after credential disclosure declares no received version"
+    },
+    {
+      "fichier": "runtime/tests/reference.test.mjs",
+      "nom": "the tool description tells an agent to read the agreement before comparing figures"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "source-derived ${transport} schema validates partial/null response without mutating it"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "a version label and provenance alone cannot claim schema conformance"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "legacy payloads, RGC versions and missing provenance are not promoted"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "using a valid REST envelope on the SSE route is rejected"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "SSE contract rejects ${key} mismatch"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "chunk fallback has its own explicit unit and scope and remains valid"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "actual adapter validates REST and SSE schemas independently of integrity"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "an intermediate SSE version cannot fill missing final contract metadata"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "unknown assertion keywords and remote references fail closed"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "numeric constraints use exact JSON decimal values without IEEE rounding"
+    },
+    {
+      "fichier": "runtime/tests/response-contracts.test.mjs",
+      "nom": "bundled schemas remain exactly the audited backend artifact bytes"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "real local Streamable HTTP lifecycle advertises exactly one tool and preserves the mocked API response"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "authentication is required on initialization, GET, DELETE and all tool calls"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "Origin and Host validation rejects rebinding and browser cross-origin requests before API access"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "GET event stream is explicitly unsupported; Streamable HTTP JSON POST remains available"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "MCP content negotiation, malformed JSON, batches and unrepresentable numbers fail before the API"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "session and protocol identifiers are enforced and deleted sessions cannot be reused"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "unknown tools/methods and invalid tool arguments never contact NeoMundi"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "SSE done and [DONE] pass through an actual local MCP HTTP call"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "HTTP and interrupted SSE errors are MCP tool errors, not fabricated measurement statuses"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "notifications/cancelled aborts only its own session even if another client has the same request ID"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "local HTTP disconnect propagates cancellation to the pending upstream request"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "duplicate active IDs and concurrency limit do not duplicate measurements"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "session limits and body size limits are enforced locally"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "a chunked oversized request gets an explicit HTTP 413 without a NeoMundi call"
+    },
+    {
+      "fichier": "runtime/tests/server.test.mjs",
+      "nom": "protocol negotiation, initialized notification and DELETE version are handled explicitly"
+    },
+    {
+      "fichier": "runtime/tests/stdio.test.mjs",
+      "nom": "stdio preserves initialization order even when notification HTTP handling is delayed"
+    },
+    {
+      "fichier": "runtime/tests/stdio.test.mjs",
+      "nom": "stdio startup, initialize and tools/list emit only JSON-RPC and never contact the API"
+    },
+    {
+      "fichier": "runtime/tests/stdio.test.mjs",
+      "nom": "stdio REST preserves raw numeric precision and performs exactly one API request"
+    },
+    {
+      "fichier": "runtime/tests/stdio.test.mjs",
+      "nom": "stdio SSE relays done and upstream errors do not create extra calls"
+    },
+    {
+      "fichier": "runtime/tests/stdio.test.mjs",
+      "nom": "a request still gets its answer when stdin ends immediately after it"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "the statuses named in the brief are each classified distinctly"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "the transport taxonomy and the status classification stay separate"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "billing exposure is stated only where the reference revision establishes it"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "no measurement call is ever retried automatically, whatever the status"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "what a caller may do is distinguished from what this adapter does"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "the statuses that bear a known limitation say so in their guidance"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "the upstream error body is never exposed, and never leaks a credential"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "an unlisted status falls back to its family without pretending to be specific"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "classification never throws and never invents a status"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "a non-HTTP failure carries no status classification at all"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "an HTTP error is not turned into a measurement status"
+    },
+    {
+      "fichier": "runtime/tests/upstream-status.test.mjs",
+      "nom": "the whole classification reaches an agent through a real local MCP call"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "the equivalence table is frozen, and every entry is fully stated"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "the 3.3.1 entry states the REST and streaming outcomes separately"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "a scope is attached only to a divergence, never to any other verdict"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "an undescribed version diverges with no scope at all"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "the scope is withheld if the table no longer matches the pinned version"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "a response declaring 3.3.1 is divergent, and says what that divergence covers"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "every other verdict carries divergence_scope null, and the field is always present"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "a JSON call against a 3.3.1 instance publishes the scope, and stays schema-valid"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "the SSE done event declares no version, so no scope is attached there either"
+    },
+    {
+      "fichier": "runtime/tests/version-equivalence.test.mjs",
+      "nom": "the tool description tells an agent the scope exists and never overrides the verdict"
+    },
+    {
+      "fichier": "tests/audit.test.mjs",
+      "nom": "source schema copies retain their recorded SHA-256"
+    },
+    {
+      "fichier": "tests/audit.test.mjs",
+      "nom": "0.1.0 does not identify a unique contract"
+    },
+    {
+      "fichier": "tests/audit.test.mjs",
+      "nom": "nullability differs between the two 0.1.0 source schemas"
+    },
+    {
+      "fichier": "tests/audit.test.mjs",
+      "nom": "classification vocabularies remain different, without mapping"
+    },
+    {
+      "fichier": "tests/audit.test.mjs",
+      "nom": "backend evidence preserves all three per-signal states"
+    },
+    {
+      "fichier": "tests/audit.test.mjs",
+      "nom": "all source schemas retain the no-execution-permission invariant"
+    },
+    {
+      "fichier": "tests/audit.test.mjs",
+      "nom": "agent example is marked synthetic and not executable"
+    },
+    {
+      "fichier": "tests/cgu-versions.test.mjs",
+      "nom": "chaque empreinte du registre correspond encore à son fichier"
+    },
+    {
+      "fichier": "tests/cgu-versions.test.mjs",
+      "nom": "les fichiers épinglés existent et sont les CGU"
+    },
+    {
+      "fichier": "tests/cgu-versions.test.mjs",
+      "nom": "une version acceptable est complètement décrite, ou elle ne l\\"
+    },
+    {
+      "fichier": "tests/cgu-versions.test.mjs",
+      "nom": "aucune version n\\"
+    },
+    {
+      "fichier": "tests/cgu-versions.test.mjs",
+      "nom": "les versions sont uniques et les empreintes distinctes"
+    },
+    {
+      "fichier": "tests/image-build-inputs.test.mjs",
+      "nom": "every source directory of the repository reaches the image"
+    },
+    {
+      "fichier": "tests/image-build-inputs.test.mjs",
+      "nom": "the build still runs the suite, so an image that cannot pass its tests is never produced"
+    },
+    {
+      "fichier": "tests/manifest-schema.test.mjs",
+      "nom": "the vendored official schemas still match the bytes that were downloaded"
+    },
+    {
+      "fichier": "tests/manifest-schema.test.mjs",
+      "nom": "both manifests are valid against the official schema, not against a reading of the documentation"
+    },
+    {
+      "fichier": "tests/manifest-schema.test.mjs",
+      "nom": "the validator refuses rather than passes when the official schema uses a keyword it does not implement"
+    },
+    {
+      "fichier": "tests/manifest-schema.test.mjs",
+      "nom": "P0-1 is answered: a top-level auth block in mcp.json is INVALID, so the task as written cannot come back"
+    },
+    {
+      "fichier": "tests/manifest-schema.test.mjs",
+      "nom": "P0-1 is answered: the placement the platform documents is ALSO invalid against the portable schema, and that conflict is recorded here"
+    },
+    {
+      "fichier": "tests/manifest-schema.test.mjs",
+      "nom": "P0-2 is answered: the OpenAI listing fields are NESTED under interface, which is the shape the repository already had"
+    },
+    {
+      "fichier": "tests/manifest-schema.test.mjs",
+      "nom": "no credential, and no place to put one, travels in either MCP manifest"
+    },
+    {
+      "fichier": "tests/plugin-package.test.mjs",
+      "nom": "plugin package includes its executable and schemas, excludes captures, and refuses overwriting"
+    },
+    {
+      "fichier": "tests/plugin-package.test.mjs",
+      "nom": "plugin and compatibility manifests point to the same credential-free MCP entry"
+    },
+    {
+      "fichier": "tests/plugin-package.test.mjs",
+      "nom": "listing metadata stays inside the platform limits, and claims no policy that does not exist"
+    },
+    {
+      "fichier": "tests/plugin-package.test.mjs",
+      "nom": "the submission review cases are exactly five positive and three negative, and the negatives are the ones that prove nothing is invented"
+    },
+    {
+      "fichier": "tests/plugin-package.test.mjs",
+      "nom": "the declared icons exist, are square, and are large enough to be listed"
+    }
+  ]
+}
