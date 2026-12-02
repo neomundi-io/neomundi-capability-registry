@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from neomundi_capacites.registre import MARQUEURS_REGLEMENTAIRES
+from neomundi_capacites.registre import MARQUEURS_REGLEMENTAIRES, racine_en_service
 from neomundi_capacites.registre import charger as charger_registre
 from neomundi_capacites.topologies import (
     CHAMPS_DU_REGISTRE,
@@ -33,9 +33,12 @@ from neomundi_capacites.topologies import (
     MatriceRefusee,
     charger,
 )
+from neomundi_capacites.topologies import (
+    racine_en_service as racine_matrice_en_service,
+)
 
 RACINE = Path(__file__).resolve().parents[1]
-MATRICE = RACINE / "topologies" / "neomundi" / "2026-12-01"
+MATRICE = racine_matrice_en_service()
 SOURCES = RACINE / "sources"
 TEMOINS = RACINE / "temoins"
 EXEMPLES = Path(__file__).resolve().parent / "exemples"
@@ -45,7 +48,7 @@ CONTRAT = RACINE / "contrats" / "neomundi.topologies-1.schema.json"
 
 @pytest.fixture(scope="module")
 def capacites_declarees() -> frozenset[str]:
-    registre = charger_registre(RACINE / "registre" / "neomundi" / "2026-12-01")
+    registre = charger_registre(racine_en_service())
     return frozenset(
         c.identifiant for c in (*registre.comptabilisees, *registre.sans_temoin)
     )

@@ -50,8 +50,8 @@ jobs:
         run: |
           python -c "
           from pathlib import Path
-          from neomundi_capacites.registre import charger, DOMAINES
-          r = charger(Path('registre/neomundi/2026-12-01'))
+          from neomundi_capacites.registre import charger, racine_en_service, DOMAINES
+          r = charger(racine_en_service())
           d = r.decomptes()
           for cle, valeur in d.items():
               print(f'{cle:22} {valeur}')
@@ -99,8 +99,8 @@ jobs:
         run: |
           python -c "
           from pathlib import Path
-          from neomundi_capacites.registre import MARQUEURS_REGLEMENTAIRES
-          brut = Path('registre/neomundi/2026-12-01/capacites.json').read_text(encoding='utf-8')
+          from neomundi_capacites.registre import MARQUEURS_REGLEMENTAIRES, racine_en_service
+          brut = (racine_en_service() / 'capacites.json').read_text(encoding='utf-8')
           for m in MARQUEURS_REGLEMENTAIRES:
               assert m not in brut, f'le registre cite {m}'
           print('aucun marqueur reglementaire :', ', '.join(MARQUEURS_REGLEMENTAIRES))
@@ -125,13 +125,14 @@ jobs:
         run: |
           python -c "
           from pathlib import Path
+          from neomundi_capacites.registre import VERSION_EN_SERVICE, racine_en_service
           from neomundi_capacites.registre import charger as charger_registre
           from neomundi_capacites.catalogue import charger, capacites_sans_actif
-          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          r = charger_registre(racine_en_service())
           declarees = frozenset(
               c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
           )
-          cat = charger(Path('catalogue/neomundi/2026-12-01'), declarees)
+          cat = charger(Path('catalogue/neomundi') / VERSION_EN_SERVICE, declarees)
           d = cat.decomptes()
           print('actifs            :', d['actifs'])
           print('capacites portees :', d['capacites_portees'])
@@ -162,13 +163,14 @@ jobs:
         run: |
           python -c "
           from pathlib import Path
+          from neomundi_capacites.registre import VERSION_EN_SERVICE, racine_en_service
           from neomundi_capacites.registre import charger as charger_registre
           from neomundi_capacites.catalogue import charger, CHAMPS_NON_TECHNIQUES
-          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          r = charger_registre(racine_en_service())
           declarees = frozenset(
               c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
           )
-          cat = charger(Path('catalogue/neomundi/2026-12-01'), declarees)
+          cat = charger(Path('catalogue/neomundi') / VERSION_EN_SERVICE, declarees)
           absences = cat.decomptes()['absences_declarees']
           print(absences)
           assert set(absences) == set(CHAMPS_NON_TECHNIQUES)
@@ -188,8 +190,9 @@ jobs:
           python -c "
           import json
           from pathlib import Path
+          from neomundi_capacites.registre import VERSION_EN_SERVICE
           brut = json.loads(
-              Path('catalogue/neomundi/2026-12-01/catalogue.json')
+              (Path('catalogue/neomundi') / VERSION_EN_SERVICE / 'catalogue.json')
               .read_text(encoding='utf-8')
           )
           champs_du_registre = {
@@ -232,13 +235,15 @@ jobs:
         run: |
           python -c "
           from pathlib import Path
+          from neomundi_capacites.registre import VERSION_EN_SERVICE, racine_en_service
           from neomundi_capacites.registre import charger as charger_registre
+          from neomundi_capacites.topologies import racine_en_service as racine_matrice_en_service
           from neomundi_capacites.topologies import charger
-          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          r = charger_registre(racine_en_service())
           declarees = frozenset(
               c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
           )
-          m = charger(Path('topologies/neomundi/2026-12-01'), declarees)
+          m = charger(racine_matrice_en_service(), declarees)
           d = m.decomptes()
           for cle, valeur in d.items():
               print(f'{cle:22} {valeur}')
@@ -263,13 +268,15 @@ jobs:
           python -c "
           import json
           from pathlib import Path
+          from neomundi_capacites.registre import VERSION_EN_SERVICE, racine_en_service
           from neomundi_capacites.registre import charger as charger_registre
+          from neomundi_capacites.topologies import racine_en_service as racine_matrice_en_service
           from neomundi_capacites.topologies import charger
-          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          r = charger_registre(racine_en_service())
           declarees = frozenset(
               c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
           )
-          m = charger(Path('topologies/neomundi/2026-12-01'), declarees)
+          m = charger(racine_matrice_en_service(), declarees)
           fiche = json.loads(Path('sources/PROVENANCE.json').read_text(encoding='utf-8'))
           collectees = {
               json.loads(Path('sources', a['fichier']).read_text(encoding='utf-8'))['slug']
@@ -297,13 +304,15 @@ jobs:
         run: |
           python -c "
           from pathlib import Path
+          from neomundi_capacites.registre import VERSION_EN_SERVICE, racine_en_service
           from neomundi_capacites.registre import charger as charger_registre
+          from neomundi_capacites.topologies import racine_en_service as racine_matrice_en_service
           from neomundi_capacites.topologies import charger
-          r = charger_registre(Path('registre/neomundi/2026-12-01'))
+          r = charger_registre(racine_en_service())
           declarees = frozenset(
               c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
           )
-          m = charger(Path('topologies/neomundi/2026-12-01'), declarees)
+          m = charger(racine_matrice_en_service(), declarees)
           pretendues = [
               t.identifiant for t in m.topologies
               if t.preuves['verification_autonome'] == 'demontre'
@@ -325,9 +334,10 @@ jobs:
           python -c "
           import json
           from pathlib import Path
-          from neomundi_capacites.registre import MARQUEURS_REGLEMENTAIRES
+          from neomundi_capacites.registre import MARQUEURS_REGLEMENTAIRES, racine_en_service
           from neomundi_capacites.topologies import CHAMPS_DU_REGISTRE
-          chemin = Path('topologies/neomundi/2026-12-01/topologies.json')
+          from neomundi_capacites.topologies import racine_en_service as racine_matrice_en_service
+          chemin = racine_matrice_en_service() / 'topologies.json'
           brut = chemin.read_text(encoding='utf-8')
           for marqueur in MARQUEURS_REGLEMENTAIRES:
               assert marqueur not in brut, f'la matrice cite {marqueur}'
@@ -343,6 +353,63 @@ jobs:
           for interdit in ('import yaml', 'neomundi_coverage', 'neomundi_dossiers'):
               assert interdit not in source, interdit
           print('deux autorites distinctes, aucune dependance d execution')
+          "
+
+      # 🔴 LA VOIE DE PRODUCTION, exhaustive et fermee. Elle existe parce que la
+      # jointure P7 devinait : son proxy degradait ONZE exigences contributives
+      # sur quinze alors qu AUCUNE ne depend de la voie `connecteur`.
+      #
+      # ⚠ Et elle n est pas deduite : `govern-v3` porte TROIS voies
+      # differentes, donc une derivation par sous-chaine aurait rendu une
+      # valeur fausse.
+      - name: chaque capacite declare sa voie de production, et le domaine est ferme
+        run: |
+          python -c "
+          from neomundi_capacites.registre import (
+              VERSION_EN_SERVICE, VOIES_DE_PRODUCTION, VOIE_DES_ABSENCES,
+              charger, racine_en_service,
+          )
+          r = charger(racine_en_service())
+          print('version en service :', VERSION_EN_SERVICE)
+          print('voies declarees    :', r.voies_declarees)
+          assert r.voies_declarees, 'la version en service ne declare pas les voies'
+          for voie in VOIES_DE_PRODUCTION:
+              effectif = len(r.par_voie(voie))
+              print(f'  {voie:28} {effectif}')
+              assert effectif, f'voie vide : {voie} -- du vocabulaire decoratif'
+          for c in r.comptabilisees:
+              assert c.voie_de_production in VOIES_DE_PRODUCTION, c.identifiant
+              assert c.voie_de_production != VOIE_DES_ABSENCES, c.identifiant
+          for c in r.sans_temoin:
+              assert c.voie_de_production == VOIE_DES_ABSENCES, c.identifiant
+          print('connecteurs :', sorted(x.identifiant for x in r.par_voie('connecteur')))
+          "
+
+      # 🔴 LA MIGRATION N AJOUTE QUE LA VOIE. Sans ce controle, une revision de
+      # preuve pourrait voyager cachee dans une migration de schema.
+      - name: la migration de schema n a rien change d autre que la voie
+        run: |
+          python -c "
+          from pathlib import Path
+          from neomundi_capacites.registre import charger, racine_en_service
+          avant = charger(Path('registre') / 'neomundi' / '2026-12-01')
+          apres = charger(racine_en_service())
+          assert avant.voies_declarees is False
+          assert apres.voies_declarees is True
+          a = {c.identifiant: c for c in (*avant.comptabilisees, *avant.sans_temoin)}
+          b = {c.identifiant: c for c in (*apres.comptabilisees, *apres.sans_temoin)}
+          assert set(a) == set(b), set(a) ^ set(b)
+          champs = ('libelle', 'domaine', 'composant', 'sait_faire', 'donnees_exploitees',
+                    'resultats', 'preuves_produites', 'qualification', 'automatisation',
+                    'dependances', 'limites', 'temoins')
+          for identifiant in a:
+              for champ in champs:
+                  assert getattr(a[identifiant], champ) == getattr(b[identifiant], champ), (identifiant, champ)
+          da, db = avant.decomptes(), apres.decomptes()
+          for cle in ('declarees', 'comptabilisees', 'sans_temoin', 'temoins_resolus',
+                      'par_domaine', 'par_qualification', 'par_automatisation'):
+              assert da[cle] == db[cle], cle
+          print('migration additive verifiee sur', len(a), 'capacites et 7 decomptes')
           "
 
       - name: ruff

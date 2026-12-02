@@ -1,0 +1,370 @@
+{
+  "document": "catalogue-des-actifs-technologiques",
+  "schema_version": 1,
+  "catalogue_version": "2026-12-02",
+  "ce_que_ce_catalogue_est": "Le catalogue canonique des actifs technologiques de NeoMundi : ce que NeoMundi POSSEDE. Chaque actif cite les capacites qu il porte, par leur identifiant stable `CAP-…` du registre.",
+  "ce_que_ce_catalogue_N_EST_PAS": [
+    "🔴 Ce n est PAS le registre des capacites. Celui-la recense ce que NeoMundi SAIT FAIRE, adosse a des temoins. Celui-ci recense ce qui est POSSEDE, et porte en plus proprietaire, droits et couts.",
+    "🔴 Ce n est PAS une valorisation. Aucun cout n est renseigne : ce sont des faits organisationnels, et les deviner serait pire qu un catalogue absent -- on s en servirait pour decider d une cession.",
+    "⚠ Ce n est PAS un etat de deploiement. `en_service` dit qu un consommateur s en sert ; la seule autorite sur ce qui TOURNE reste l etiquette de l image du conteneur."
+  ],
+  "le_lien_au_registre": {
+    "sens": "🔴 Le catalogue DEPEND du registre, jamais l inverse. Un actif cite des `CAP-…` ; une capacite ne connait aucun actif.",
+    "derivation": "Les liens sont DERIVES du champ `composant` de chaque capacite, jamais ecrits a la main : un lien ecrit a la main serait une seconde source de verite.",
+    "verification": "Tout `CAP-…` cite doit exister dans le registre charge, et une etape CI le controle. Un lien non verifie pourrit en silence.",
+    "registre_version": "2026-12-02"
+  },
+  "ce_qui_MANQUE_a_ce_catalogue": [
+    "🔴 `proprietaire` : absent sur les 17 actifs. C est une donnee organisationnelle, a declarer par le porteur du projet.",
+    "🔴 `droits` : absent sur les 17 actifs. C est une donnee juridique -- licences, cessions, clauses de propriete.",
+    "🔴 `cout_annuel_eur` : absent sur les 17 actifs. ⚠ `null` veut dire ABSENT, jamais zero : un cout nul serait une affirmation."
+  ],
+  "actifs": [
+    {
+      "id": "ASSET-API-MESURE",
+      "nom": "API de mesure NeoMundi",
+      "nature": "service",
+      "depot": "neomundi-io/Backend_plateforme_v2",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "L API qui mesure un comportement d IA en execution et publie ses signaux selon le contrat RGC, en REST et en SSE.",
+      "limites": [
+        "🔴 La seule autorite sur ce qui tourne est l etiquette `org.opencontainers.image.revision` du conteneur en service, jamais un document.",
+        "⚠ Gel operationnel en vigueur : aucune modification de cette API sans autorisation explicite."
+      ],
+      "capacites": [
+        "CAP-API-ETANCHEITE-DES-SORTIES",
+        "CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT",
+        "CAP-API-LISTE-BLANCHE-D-EXPORT",
+        "CAP-API-PALIER-D-ACCES",
+        "CAP-API-REJOUABILITE-SANS-INVENTION",
+        "CAP-CONS-EFFACEMENT-SANS-RESIDU",
+        "CAP-EVAL-JUGE-D-ANCRAGE",
+        "CAP-EVAL-SONDE-DE-SANTE",
+        "CAP-MES-ABSENCE-PAR-SIGNAL",
+        "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
+        "CAP-MES-COUVERTURE-RECALCULABLE",
+        "CAP-MES-DENSITE-INFORMATIONNELLE",
+        "CAP-MES-SIGNAL-COHERENCE",
+        "CAP-MES-SIGNAL-HALLUCINATION",
+        "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+        "CAP-MES-SIGNAL-RISQUE-SEMANTIQUE",
+        "CAP-MES-SIGNAL-STABILITE",
+        "CAP-PROV-BORNE-TEMPORELLE",
+        "CAP-PROV-VERSION-DE-MESURE",
+        "CAP-STATION-NON-COMPARABILITE-DECLAREE",
+        "CAP-TRAC-EMPREINTE-D-OBSERVATION"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-PORTAIL",
+      "nom": "Portail client",
+      "nature": "service",
+      "depot": "neomundi-io/Backend_plateforme_v2",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "La surface d inscription, de tarification, de credits et de suppression de compte.",
+      "limites": [
+        "⚠ Porte par le meme depot que l API de mesure : deux actifs, un depot. Le catalogue le dit plutot que de les fondre."
+      ],
+      "capacites": [
+        "CAP-API-PALIER-D-ACCES",
+        "CAP-CONS-EFFACEMENT-SANS-RESIDU"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-EVALUATEURS",
+      "nom": "Evaluateurs de mesure",
+      "nature": "moteur",
+      "depot": "neomundi-io/Backend_plateforme_v2",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "Les juges et detecteurs qui produisent les signaux : factualite, coherence par plongements, moderation.",
+      "limites": [
+        "🔴 Cinq signaux publies pour trois evaluateurs : deux signaux sortent du MEME appel, donc ne sont pas independants par construction.",
+        "🔴 L existence d un score n etablit pas sa validite : aucun des cinq n a ete valide contre une verite de terrain."
+      ],
+      "capacites": [
+        "CAP-EVAL-JUGE-D-ANCRAGE",
+        "CAP-EVAL-SONDE-DE-SANTE",
+        "CAP-MES-SIGNAL-COHERENCE",
+        "CAP-MES-SIGNAL-HALLUCINATION",
+        "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+        "CAP-MES-SIGNAL-STABILITE"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-CONTRAT-RGC",
+      "nom": "Contrat RGC de mesure",
+      "nature": "contrat",
+      "depot": "neomundi-io/neomundi-measurement-interoperability",
+      "visibilite": "public",
+      "etat": "en_service",
+      "ce_que_c_est": "Le contrat JSON versionne et signe de l interface de mesure : schemas, exemples et verification independante.",
+      "limites": [
+        "🟢 C est l actif qui rend une mesure CONTESTABLE par un tiers : sans contrat servi, un signal n est qu une affirmation."
+      ],
+      "capacites": [
+        "CAP-PROV-BORNE-TEMPORELLE"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-EVIDENCE-PROTOCOLE",
+      "nom": "Protocole Evidence",
+      "nature": "contrat",
+      "depot": "neomundi-io/neomundi-evidence",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "La specification de l archive de preuve : charge canonique, empreintes, chainage et signature detachee.",
+      "limites": [
+        "⚠ Le protocole etablit l integrite d un enregistrement, jamais la verite d une reponse d IA."
+      ],
+      "capacites": [
+        "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
+        "CAP-EVIDENCE-SIGNATURE-DETACHEE"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-EVIDENCE-VERIFICATEUR",
+      "nom": "Verificateur Evidence",
+      "nature": "outil",
+      "depot": "neomundi-io/neomundi-evidence-gateway",
+      "visibilite": "public",
+      "etat": "en_service",
+      "ce_que_c_est": "Le verificateur independant d archives de preuve, en Rust et en Python, avec son corpus de conformite.",
+      "limites": [
+        "🔴 `EVPACK-023` a montre qu une version PUBLIEE pouvait refuser des archives saines : un verificateur distribue est un actif a risque propre.",
+        "⚠ La roue publiee n est pas reproductible a l octet."
+      ],
+      "capacites": [
+        "CAP-VERIF-DETECTION-ALTERATION",
+        "CAP-VERIF-NON-ALTERATION-DU-SOUMIS",
+        "CAP-VERIF-REFUS-DES-FORMES-DANGEREUSES",
+        "CAP-VERIF-SANS-CLE-HORS-LIGNE"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-EVIDENCE-DOSSIERS",
+      "nom": "Moteur de dossiers de preuve",
+      "nature": "moteur",
+      "depot": "neomundi-io/neomundi-evidence-dossiers",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "L assemblage de dossiers de preuve, ses correspondances reglementaires versionnees et sa restitution. Couche 3.",
+      "limites": [
+        "🔴 Son domaine de contribution porte CINQ niveaux et aucun ne signifie « conforme »."
+      ],
+      "capacites": [
+        "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
+        "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
+        "CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-STATION",
+      "nom": "Station d observation",
+      "nature": "service",
+      "depot": "neomundi-io/neomundi-station",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "Les campagnes d observation reproductibles, leur registre en ajout seul chaine par empreintes, et leurs gels.",
+      "limites": [
+        "⚠ Un verdict de reconciliation ne peut pas servir de condition de publication tant que `STATION-M05-C5` n est pas deploye."
+      ],
+      "capacites": [
+        "CAP-STATION-CAMPAGNE-REPRENABLE",
+        "CAP-STATION-GEL-ET-REGISTRE",
+        "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE",
+        "CAP-STATION-NON-COMPARABILITE-DECLAREE"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-PROTOCOL-RUNNER",
+      "nom": "Protocol Runner",
+      "nature": "outil",
+      "depot": "neomundi-io/protocol-runner",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "L executeur de protocoles d observation.",
+      "limites": [],
+      "capacites": [
+        "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-CONTROL-TOWER",
+      "nom": "Control Tower",
+      "nature": "interface",
+      "depot": "neomundi-io/Frontend_plateforme_v2",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "L interface operateur : console de mesure, consommation, rapports, export de preuve.",
+      "limites": [
+        "🔴 Sa suite de tests est rouge, et `node_modules` est suivi par git : deux dettes mesurees."
+      ],
+      "capacites": [
+        "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-SDK-PYTHON",
+      "nom": "SDK Python",
+      "nature": "bibliotheque",
+      "depot": "neomundi-io/neomundi-python-sdk",
+      "visibilite": "public",
+      "etat": "en_service",
+      "ce_que_c_est": "Le SDK officiel d instrumentation, publie sur PyPI.",
+      "pourquoi_aucune_capacite": "🔴 CONSTAT, pas un oubli. La seule capacite du domaine `sdk` du registre -- `CAP-SDK-MESURER-SANS-JAMAIS-LEVER` -- a pour temoin le depot `langchain-neomundi`, qui est ARCHIVE en lecture seule. Le SDK Python publie sur PyPI ne porte donc AUCUNE capacite adossee a un temoin propre. ⚠ C est un trou a combler : un actif public, installe par `pip`, sans temoin a son nom.",
+      "limites": [
+        "🔴 Toute publication PyPI attend un relecteur humain -- aucune publication automatique.",
+        "🔴 Aucun temoin propre au registre : son temoin vit dans un depot archive. Le catalogue le dit plutot que de ranger la capacite sous l actif des integrations, ce qui l aurait masque."
+      ],
+      "capacites": [],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-MCP",
+      "nom": "Serveur MCP de mesure",
+      "nature": "interface",
+      "depot": "neomundi-io/neomundi-measurement-mcp",
+      "visibilite": "public",
+      "etat": "en_service",
+      "ce_que_c_est": "L acces a la mesure depuis un agent ou un assistant, avec validation du contrat de reponse.",
+      "limites": [],
+      "capacites": [
+        "CAP-MCP-SURFACE-SANS-ASSESSMENT"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-INTEGRATIONS",
+      "nom": "Bibliotheque d integrations",
+      "nature": "bibliotheque",
+      "depot": "neomundi-io/neomundi-integrations",
+      "visibilite": "public",
+      "etat": "en_service",
+      "ce_que_c_est": "Les connecteurs vers les piles existantes -- LangChain, LiteLLM, OpenTelemetry, ADK, CrewAI, Agent Framework -- chacun avec son niveau de preuve calcule.",
+      "limites": [
+        "🟢 Ce depot n a DELIBEREMENT aucun registre central a editer : un fichier partage que chaque PR touche est une machine a conflits."
+      ],
+      "capacites": [
+        "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+        "CAP-SDK-MESURER-SANS-JAMAIS-LEVER"
+      ],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-REGISTRE-CAPACITES",
+      "nom": "Registre canonique des capacites",
+      "nature": "registre",
+      "depot": "neomundi-io/neomundi-capability-registry",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "Le registre versionne des capacites techniques, transversal et sans dependance d execution. Aucune capacite comptabilisee sans temoin resolvable.",
+      "pourquoi_aucune_capacite": "🔴 Le registre ne se recense pas lui-meme. Une capacite `CAP-REGISTRE-…` serait circulaire : le temoin de l existence du registre serait le registre.",
+      "limites": [
+        "⚠ Il porte 41 capacites declarees dont 4 SANS temoin, donc non comptabilisees. L ecart est l information, pas un defaut."
+      ],
+      "capacites": [],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-MOTEUR-COUVERTURE",
+      "nom": "Moteur de couverture et d impact economique",
+      "nature": "moteur",
+      "depot": "neomundi-io/neomundi-evidence-coverage",
+      "visibilite": "prive",
+      "etat": "en_construction",
+      "ce_que_c_est": "Couche 4 : applicabilite reglementaire, agregation de couverture, taches documentaires et modele economique. Ne mesure rien, ne verifie rien, n assemble aucun dossier.",
+      "pourquoi_aucune_capacite": "Aucune capacite du registre ne lui est encore adossee : il CONSOMME le registre et n ajoute aucune capacite de mesure. ⚠ Le jour ou il en portera une, elle devra d abord entrer au registre avec son temoin.",
+      "limites": [
+        "🔴 Aucune de ses durees economiques n est mesuree : 21 durees a l etat `hypothese`.",
+        "🔴 Aucune correspondance reglementaire n y est juridiquement validee."
+      ],
+      "capacites": [],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-CORPUS-EU-AI-ACT",
+      "nom": "Corpus EU AI Act collationne sur le JO",
+      "nature": "corpus",
+      "depot": "neomundi-io/neomundi-evidence-coverage",
+      "visibilite": "prive",
+      "etat": "en_service",
+      "ce_que_c_est": "Les octets officiels du reglement et de son modificatif, collationnes par le canal Cellar de l Office des publications, empreintes verifiees avant toute interpretation. 119 articles, 14 annexes.",
+      "pourquoi_aucune_capacite": "Un corpus est un MATERIAU, pas un savoir-faire. Il ne porte aucune capacite -- ce sont les moteurs qui en portent.",
+      "limites": [
+        "🟢 Reproductible : un generateur le reconstruit a l identique et une etape CI le verifie.",
+        "⚠ Les textes d article employes pour l INTERPRETATION viennent d un miroir non officiel ; seul le corpus fait foi."
+      ],
+      "capacites": [],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    },
+    {
+      "id": "ASSET-CORPUS-MED",
+      "nom": "Corpus MED -- 16 reponses classees incorrectes",
+      "nature": "jeu_de_donnees",
+      "depot": null,
+      "visibilite": "sans_depot",
+      "etat": "gele",
+      "ce_que_c_est": "Seize reponses d IA classees incorrectes par l evaluation de reference MedMCQA, reconstituees et soumises aux verificateurs. 84 fichiers, 6 fournisseurs.",
+      "pourquoi_aucune_capacite": "Un jeu de donnees est un MATERIAU d epreuve. Il sert de terrain au protocole C06 et ne porte aucune capacite.",
+      "limites": [
+        "🔴 LICENCE RESTRICTIVE : le jeu de donnees amont interdit la publication du texte des questions, des choix et des etiquettes de reference. Ni publication, ni redistribution.",
+        "🔴 Son propre verificateur rend le code 1 : son manifeste couvre 73 fichiers et 9 fichiers du sous-dossier de diagnostic ne sont pas inventories. Aucun fichier manquant, aucune empreinte divergente -- un inventaire incomplet.",
+        "⚠ Il n etablit ni la justesse medicale des reponses, ni l origine ou l heure des observations."
+      ],
+      "capacites": [],
+      "proprietaire": null,
+      "droits": null,
+      "cout_annuel_eur": null
+    }
+  ],
+  "limites": [
+    "⚠ Un depot peut porter PLUSIEURS actifs -- l API de mesure, le portail et les evaluateurs vivent dans le meme. Le catalogue le dit plutot que de les fondre en un seul actif.",
+    "🔴 4 capacite(s) ne sont portees par AUCUN actif a dessein : elles sont DECLAREES au registre et SANS temoin resolvable, donc non comptabilisees. Un actif qui les porterait rendrait une absence presentable. ⚠ Le critere est le TEMOIN, pas le composant : une premiere version excluait sur le composant et laissait passer une capacite sans temoin dont le composant existait.",
+    "⚠ Ce catalogue recense les actifs TECHNOLOGIQUES. Il ne recense ni les actifs documentaires (audits, decisions), ni les actifs commerciaux (pilotes, contrats clients)."
+  ]
+}

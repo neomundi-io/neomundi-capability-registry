@@ -13,7 +13,7 @@ composant, avec pour chaque capacité un ou plusieurs **témoins résolvables**.
 
 | artefact | état |
 |---|---|
-| **registre** des capacités — `registre/` | 41 déclarées · 37 comptabilisées · 90 témoins résolus · 13 domaines · 4 absences inscrites pour se voir |
+| **registre** des capacités — `registre/` | **version en service `2026-12-02`** · 41 déclarées · 37 comptabilisées · 90 témoins résolus · 13 domaines · **8 voies de production** · 4 absences inscrites pour se voir |
 | **catalogue** des actifs — `catalogue/` | 17 actifs · 37 capacités portées · 51 absences déclarées |
 | **matrice** des topologies — `topologies/` | 10 intégrations · 34 topologies · 44 phases résolues · 12 démontrées en réel · 11 refus démontrés |
 
@@ -58,7 +58,76 @@ indépendance dans sa propre documentation sans l'avoir.
 ⚠ Chaque témoin porte `etablit` **et** `n_etablit_pas`, et le chargeur l'exige :
 un témoin établit toujours moins que ce qu'on aimerait lui faire dire.
 
-## 3. Les treize domaines
+## 3. La **voie de production**, et pourquoi elle n'est pas déduite
+
+Depuis la version **`2026-12-02`** (`schema_version` 2), chaque capacité déclare
+sa **voie de production** : **ce qui doit exister** pour que son témoin soit
+produisible chez un client donné.
+
+| voie | ce qui doit exister | effectif |
+|---|---|---|
+| `moteur_de_mesure` | une observation, **quelle que soit** son origine | **18** |
+| `campagne` | une campagne Station ou protocol-runner | 5 |
+| `assemblage_de_dossier` | un dossier Evidence assemblé | 4 |
+| `verification_de_dossier` | un dossier **déjà** assemblé | 4 |
+| `aucune` | 🔴 rien : la capacité est **sans témoin** | 4 |
+| `connecteur` | une intégration qui **soumet** | **2** |
+| `surface_de_lecture` | une observation, qu'elle **transporte** sans la produire | 2 |
+| `exploitation_de_plateforme` | rien de plus qu'un compte | 2 |
+
+### 🔴 Pourquoi ce champ existe
+
+La jointure P7 de `neomundi-evidence-coverage` avait besoin de cette donnée et
+ne l'avait pas. Elle employait un **proxy**. **Mesure du défaut** : **onze**
+exigences contributives sur quinze étaient dégradées alors qu'**aucune** ne
+dépend de la voie `connecteur`. Le proxy sous-estimait, **en silence**.
+
+🟢 **La donnée n'était pas absente : elle était NON STRUCTURÉE.** Le champ
+`composant` nomme déjà le composant producteur des 41 capacités, en texte libre.
+
+### ⚠ Et pourquoi elle est **déclarée** et non dérivée
+
+| dériver de | pourquoi c'est faux, **mesuré** |
+|---|---|
+| `domaine` | `CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET` est de domaine `station` et vient du **protocol-runner** ; `CAP-SDK-MESURER-SANS-JAMAIS-LEVER` est de domaine `sdk` et sa voie est celle d'un **connecteur**. Faux **deux** fois |
+| `composant`, par sous-chaîne | 🔴 **`govern-v3` porte TROIS voies** — `moteur_de_mesure`, `exploitation_de_plateforme`, `aucune`. Trois réponses pour un préfixe |
+| un `grep` | 🔴 la leçon payée sur l'instrumentation de CrewAI : trois conclusions tirées d'une recherche textuelle se sont révélées **fausses** |
+
+Elle est donc **lue** sur `sait_faire`, `donnees_exploitees` et
+`preuves_produites`, capacité par capacité.
+
+### Les garde-fous, et ils tiennent dans les deux sens
+
+- 🔴 **`aucune` est la voie des capacités SANS TÉMOIN, et d'elles seules.** Une
+  capacité comptabilisée qui la porterait se présenterait comme improduisible ;
+  une absence qui porterait une vraie voie se présenterait comme produisible ;
+- 🔴 **aucune des huit voies n'est vide.** Une valeur inatteignable est du
+  vocabulaire décoratif ;
+- ⚠ **`None` n'est pas `aucune`.** Le premier dit *« ce registre ne le déclare
+  pas »*, le second *« rien ne la produit »*. `Registre.voies_declarees` doit
+  être lu **avant** d'interpréter une voie.
+
+### La migration, et ce qu'elle **ne** change pas
+
+🔴 **La version `2026-12-01` reste en place et reste chargeable** — une preuve
+ne se modifie pas rétroactivement. Et un contrôle compare les deux versions
+**champ par champ** : aucune capacité ajoutée ni retirée, aucun témoin modifié,
+aucune qualification changée, sept décomptes identiques.
+
+⚠ Sans ce contrôle, une révision de preuve pourrait voyager **cachée** dans une
+migration de schéma.
+
+### La version en service est déclarée **une seule fois**
+
+`VERSION_EN_SERVICE` dans le paquet, et `racine_en_service()` pour le chemin.
+⚠ Avant, la date était recopiée dans **quatorze** endroits — huit étapes de CI,
+deux scripts, trois suites de tests. Une migration obligeait à les retrouver
+tous, et en oublier un aurait chargé l'**ancienne** version en silence.
+
+🔴 **Et un test l'interdit** : aucun script ne doit recopier un chemin de
+version.
+
+## 4. Les treize domaines
 
 | domaine | capacités |
 |---|---|
@@ -72,7 +141,7 @@ un témoin établit toujours moins que ce qu'on aimerait lui faire dire.
 composants, et un composant servir plusieurs domaines. Le découpage suit la
 **question** qu'on pose au registre.
 
-## 4. Les quatre absences, inscrites **pour** se voir
+## 5. Les quatre absences, inscrites **pour** se voir
 
 | capacité | pourquoi elle n'existe pas |
 |---|---|
@@ -91,7 +160,7 @@ décision de gouvernance. L'effort **documentaire humain** évité est un objet
 entièrement différent — c'est le lot `C05` du chantier Evidence Coverage. Les
 deux portent le mot « coût ». Un test tient l'avertissement dans le registre.
 
-## 5. Ce que ce registre n'est **pas**
+## 6. Ce que ce registre n'est **pas**
 
 🔴 **Ce n'est pas le catalogue de `neomundi-io/catalog-measurement-functions`.**
 Celui-là est une carte d'**hypothèses** : les fonctions, launchers et cas d'usage
@@ -104,7 +173,7 @@ l'autre derrière.
 Ce n'est pas non plus une **matrice de couverture réglementaire**, ni un
 **rapport d'exécution**, ni un inventaire du **code**.
 
-## 6. Collecter les témoins
+## 7. Collecter les témoins
 
 Opération **humaine** : les dépôts sources sont privés et l'organisation ne porte
 aucun secret inter-dépôts, donc la CI de ce dépôt ne peut pas les joindre.
@@ -154,7 +223,7 @@ de `neomundi-integrations`, donc les **41** cas TypeScript de `n8n` n'y sont
 pas. Ce n'est pas une convention manquante — le motif `.test.ts` existe — c'est
 une date.
 
-## 7. La matrice des topologies — `topologies/`
+## 8. La matrice des topologies — `topologies/`
 
 Le registre répond *« que sait faire NeoMundi ? »*. Il porte **une** capacité de
 domaine `integrations`, et elle est **générique**.
@@ -209,14 +278,14 @@ obligatoires**, lus du contrat par `tests/test_contrat_de_raccord.py`. 🔴 Il n
 **aucun implémenteur** à ce jour, et c'est la seule épreuve qui compte pour un
 contrat partagé.
 
-## 8. Aucune dépendance d'exécution
+## 9. Aucune dépendance d'exécution
 
 Pas une seule. **C'est ce qui fait du registre un actif et non une annexe.** La
 première version vivait dans le paquet du moteur de couverture réglementaire :
 un futur produit ISO aurait dû installer le moteur EU AI Act pour savoir ce que
 NeoMundi sait faire. **La dépendance allait à l'envers.** Un test le verrouille.
 
-## 9. Développement
+## 10. Développement
 
 ```sh
 python -m pytest -q
@@ -224,7 +293,7 @@ python -m ruff check .
 python -m mypy src
 ```
 
-## 10. Limites
+## 11. Limites
 
 - 🔴 Ce registre est **notre jugement** sur ce que nos témoins établissent. Il
   n'est relu par personne d'autre que son auteur ;

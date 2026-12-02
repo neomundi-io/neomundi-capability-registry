@@ -55,6 +55,24 @@ from typing import Any
 #: Racine des temoins copies et indexes.
 RACINE_TEMOINS: Path = Path(__file__).resolve().parents[2] / "temoins"
 
+#: 🔴 LA VERSION EN SERVICE, declaree UNE fois.
+#:
+#: ⚠ Avant, le chemin de version etait recopie dans huit etapes de CI et deux
+#: scripts. Une migration obligeait donc a retrouver dix endroits, et en oublier
+#: un aurait charge l ANCIENNE version en silence -- un registre qui parait
+#: simplement plus modeste. La version vit ici, et nulle part ailleurs.
+VERSION_EN_SERVICE: str = "2026-12-02"
+
+#: Les versions encore chargeables. 🔴 L ancienne RESTE : une preuve ne se
+#: modifie pas retroactivement, et un consommateur qui cite un commit ou la
+#: version 2026-12-01 etait servie doit pouvoir la relire.
+VERSIONS_CHARGEABLES: tuple[str, ...] = ("2026-12-01", "2026-12-02")
+
+
+def racine_en_service() -> Path:
+    """Le repertoire de la version en service."""
+    return Path(__file__).resolve().parents[2] / "registre" / "neomundi" / VERSION_EN_SERVICE
+
 #: 🔴 Domaine FERME des sortes de temoin. Pas de `document`.
 TYPES_DE_TEMOIN: tuple[str, ...] = ("contrat_servi", "cas_de_conformite", "test")
 
@@ -96,6 +114,43 @@ AUTOMATISATIONS: tuple[str, ...] = (
     "non_automatisable",
 )
 
+#: 🔴 Voie de production, domaine FERME -- ce qui doit EXISTER pour que le
+#: temoin d une capacite soit producible pour un client donne.
+#:
+#: ⚠ Ce n est PAS le `domaine`, et confondre les deux aurait ete faux deux fois :
+#: `CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET` est de domaine `station` mais vient
+#: du protocol-runner, et `CAP-SDK-MESURER-SANS-JAMAIS-LEVER` est de domaine
+#: `sdk` alors que sa voie est celle d un CONNECTEUR. Le domaine suit « la
+#: QUESTION qu on pose au registre » ; la voie suit la PRODUCTION.
+#:
+#: 🔴 Et elle n est pas deduite du champ `composant` : une recherche textuelle
+#: sur de l instrumentation ne conclut pas -- c est la lecon payee sur CrewAI,
+#: ou trois conclusions tirees d un `grep` se sont revelees fausses. La voie est
+#: DECLAREE, capacite par capacite, lue sur `sait_faire`, `donnees_exploitees`
+#: et `preuves_produites`.
+VOIES_DE_PRODUCTION: tuple[str, ...] = (
+    "moteur_de_mesure",
+    "connecteur",
+    "campagne",
+    "assemblage_de_dossier",
+    "verification_de_dossier",
+    "surface_de_lecture",
+    "exploitation_de_plateforme",
+    "aucune",
+)
+
+#: 🔴 La voie des capacites SANS TEMOIN, et d elles seules. Un controle l exige
+#: dans les DEUX sens : une capacite temoignee ne peut pas porter `aucune`, et
+#: une absence ne peut pas porter autre chose.
+VOIE_DES_ABSENCES: str = "aucune"
+
+#: 🔴 A partir de cette version du schema, la voie est EXIGEE.
+#:
+#: ⚠ En dessous, elle est absente et c est DIT : le chargeur rend `None`, et
+#: `Registre.voies_declarees` vaut `False`. Un consommateur qui lirait `None`
+#: comme « aucune voie » conclurait qu aucune capacite n est producible.
+SCHEMA_EXIGEANT_LA_VOIE: int = 2
+
 #: 🔴 Marqueurs d un rattachement reglementaire. Leur presence dans une
 #: capacite est REFUSEE : ce registre est transversal, et un identifiant
 #: d exigence y aurait tranche la couverture avant de l avoir instruite.
@@ -136,6 +191,10 @@ class Capacite:
     preuves_produites: str
     qualification: str
     automatisation: str
+    #: 🔴 `None` UNIQUEMENT pour un registre de schema anterieur a
+    #: `SCHEMA_EXIGEANT_LA_VOIE`. ⚠ `None` n est pas `aucune` : le premier dit
+    #: « ce registre ne le declare pas », le second « rien ne la produit ».
+    voie_de_production: str | None
     dependances: tuple[str, ...]
     temoins: tuple[Temoin, ...]
     limites: tuple[str, ...]
@@ -155,6 +214,31 @@ class Registre:
     comptabilisees: tuple[Capacite, ...]
     sans_temoin: tuple[Capacite, ...]
     provenance: dict[str, Any]
+    #: La version du schema du fichier charge.
+    schema_version: int = 1
+
+    @property
+    def voies_declarees(self) -> bool:
+        """🔴 Ce registre declare-t-il les voies de production ?
+
+        ⚠ A lire AVANT d interpreter une voie. Un consommateur qui prendrait
+        `None` pour `aucune` conclurait qu aucune capacite n est producible --
+        et un zero se lit comme un resultat.
+        """
+        return self.schema_version >= SCHEMA_EXIGEANT_LA_VOIE
+
+    def par_voie(self, voie: str) -> tuple[Capacite, ...]:
+        if voie not in VOIES_DE_PRODUCTION:
+            msg = (
+                f"voie {voie!r} hors du domaine ferme "
+                f"({', '.join(VOIES_DE_PRODUCTION)})"
+            )
+            raise RegistreRefuse(msg)
+        return tuple(
+            c
+            for c in (*self.comptabilisees, *self.sans_temoin)
+            if c.voie_de_production == voie
+        )
 
     @property
     def total_declare(self) -> int:
@@ -197,6 +281,12 @@ class Registre:
             "par_domaine": dict(sorted(par_domaine.items())),
             "par_qualification": dict(sorted(par_qualification.items())),
             "par_automatisation": dict(sorted(par_automatisation.items())),
+            "voies_declarees": self.voies_declarees,
+            "par_voie_de_production": {
+                v: len(self.par_voie(v))
+                for v in VOIES_DE_PRODUCTION
+                if self.voies_declarees and self.par_voie(v)
+            },
         }
 
 
@@ -384,6 +474,31 @@ def charger(racine: Path, temoins: Path | None = None) -> Registre:
                 "catalogue, pas une capacite documentee.",
             )
 
+        # 🔴 LA VOIE DE PRODUCTION, exigee a partir du schema 2.
+        #
+        # ⚠ L accord avec l absence de temoin est verifie dans les DEUX sens :
+        # une capacite temoignee qui porterait `aucune` se presenterait comme
+        # improductible alors qu elle est comptabilisee, et une absence qui
+        # porterait une vraie voie se presenterait comme productible.
+        voie = entree.get("voie_de_production")
+        if int(brut.get("schema_version") or 1) >= SCHEMA_EXIGEANT_LA_VOIE:
+            _exiger(
+                voie in VOIES_DE_PRODUCTION,
+                f"{identifiant} : voie_de_production {voie!r} hors du domaine "
+                f"ferme ({', '.join(VOIES_DE_PRODUCTION)}). 🔴 A partir du "
+                f"schema {SCHEMA_EXIGEANT_LA_VOIE} elle est EXIGEE : sans elle, "
+                "un consommateur ne peut pas savoir ce qui doit exister pour "
+                "que le temoin soit producible, et il devine.",
+            )
+        else:
+            _exiger(
+                voie is None,
+                f"{identifiant} : porte une voie_de_production alors que le "
+                f"schema est {brut.get('schema_version')}. Un champ servi par "
+                "un schema qui ne le declare pas ne sera lu par aucun "
+                "consommateur conforme.",
+            )
+
         # 🔴 Aucun rattachement reglementaire. Ce registre est transversal.
         texte = json.dumps(entree, ensure_ascii=False)
         for marqueur in MARQUEURS_REGLEMENTAIRES:
@@ -416,6 +531,17 @@ def charger(racine: Path, temoins: Path | None = None) -> Registre:
                 "temoigne.",
             )
 
+        if voie is not None:
+            _exiger(
+                (voie == VOIE_DES_ABSENCES) == (not resolus),
+                f"{identifiant} : voie {voie!r} et {len(resolus)} temoin(s). "
+                f"🔴 La voie {VOIE_DES_ABSENCES!r} est celle des capacites SANS "
+                "TEMOIN, et d elles seules : une capacite temoignee qui la "
+                "porterait se presenterait comme improductible alors qu elle est "
+                "comptabilisee, et une absence qui porterait une vraie voie se "
+                "presenterait comme productible.",
+            )
+
         # 🔴 Une capacite SANS LIMITE est suspecte. Toute capacite reelle a une
         # borne, et ne pas la nommer est la facon la plus courante de surlire.
         # ⚠ La liste peut etre vide pour une capacite etroite : le controle
@@ -437,6 +563,7 @@ def charger(racine: Path, temoins: Path | None = None) -> Registre:
             preuves_produites=str(entree["preuves_produites"]),
             qualification=qualification,
             automatisation=str(entree["automatisation"]),
+            voie_de_production=str(voie) if voie is not None else None,
             dependances=tuple(str(x) for x in (entree.get("dependances") or [])),
             temoins=resolus,
             limites=tuple(str(x) for x in (entree.get("limites") or [])),
@@ -456,4 +583,5 @@ def charger(racine: Path, temoins: Path | None = None) -> Registre:
         comptabilisees=tuple(comptabilisees),
         sans_temoin=tuple(sans_temoin),
         provenance=resolveur.provenance,
+        schema_version=int(brut.get("schema_version") or 1),
     )

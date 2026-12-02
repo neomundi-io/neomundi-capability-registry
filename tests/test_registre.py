@@ -32,10 +32,14 @@ from neomundi_capacites.registre import (
     TYPES_DE_TEMOIN,
     RegistreRefuse,
     charger,
+    racine_en_service,
 )
 
 RACINE = Path(__file__).resolve().parents[1]
-REGISTRE = RACINE / "registre" / "neomundi" / "2026-12-01"
+# 🔴 La version EN SERVICE, pas une date recopiee : sans cela, une
+# migration laisserait la version servie NON TESTEE, et la suite resterait
+# verte sur un artefact que plus personne ne charge.
+REGISTRE = racine_en_service()
 
 
 @pytest.fixture(scope="module")

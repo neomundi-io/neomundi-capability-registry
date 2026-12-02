@@ -26,8 +26,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
 
 RACINE = Path(__file__).resolve().parents[1]
-REGISTRE = RACINE / "registre" / "neomundi" / "2026-12-01" / "capacites.json"
-SORTIE = RACINE / "catalogue" / "neomundi" / "2026-12-01" / "catalogue.json"
+
+# 🔴 La version en service est declaree UNE fois, dans le paquet. La recopier
+# ici obligerait a retrouver deux endroits a chaque migration, et en oublier un
+# aurait construit le catalogue depuis l ANCIEN registre -- en silence.
+from neomundi_capacites.registre import VERSION_EN_SERVICE  # noqa: E402
+
+REGISTRE = RACINE / "registre" / "neomundi" / VERSION_EN_SERVICE / "capacites.json"
+SORTIE = RACINE / "catalogue" / "neomundi" / VERSION_EN_SERVICE / "catalogue.json"
 
 #: 🔴 LE seul jugement de ce script : quel composant appartient a quel actif.
 #:
@@ -494,7 +500,7 @@ def main() -> int:
     document = {
         "document": "catalogue-des-actifs-technologiques",
         "schema_version": 1,
-        "catalogue_version": "2026-12-01",
+        "catalogue_version": VERSION_EN_SERVICE,
         "ce_que_ce_catalogue_est": (
             "Le catalogue canonique des actifs technologiques de NeoMundi : ce "
             "que NeoMundi POSSEDE. Chaque actif cite les capacites qu il "

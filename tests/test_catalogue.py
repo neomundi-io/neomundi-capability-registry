@@ -21,11 +21,13 @@ from neomundi_capacites.catalogue import (
     capacites_sans_actif,
     charger,
 )
+from neomundi_capacites.registre import VERSION_EN_SERVICE, racine_en_service
 from neomundi_capacites.registre import charger as charger_registre
 
 RACINE = Path(__file__).resolve().parents[1]
-CATALOGUE = RACINE / "catalogue" / "neomundi" / "2026-12-01"
-REGISTRE = RACINE / "registre" / "neomundi" / "2026-12-01"
+# 🔴 La version EN SERVICE, declaree une seule fois dans le paquet.
+CATALOGUE = RACINE / "catalogue" / "neomundi" / VERSION_EN_SERVICE
+REGISTRE = racine_en_service()
 
 
 @pytest.fixture(scope="module")
@@ -66,7 +68,7 @@ def _altere(tmp_path: Path, brut: dict, indice: int = 0, **patch: object) -> Pat
 
 
 def test_le_catalogue_reel_se_charge_et_porte_dix_sept_actifs(catalogue) -> None:
-    assert catalogue.version == "2026-12-01"
+    assert catalogue.version == VERSION_EN_SERVICE
     assert len(catalogue.actifs) == 17
     assert all(a.identifiant.startswith("ASSET-") for a in catalogue.actifs)
 
