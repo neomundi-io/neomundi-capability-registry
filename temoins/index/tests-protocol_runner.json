@@ -5,7 +5,7 @@
   "raison_de_l_absence": null,
   "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
   "nombre_de_fichiers": 34,
-  "nombre_de_cas": 351,
+  "nombre_de_cas": 352,
   "cas": [
     {
       "fichier": "tests/test_bibliotheque_preservee.py",
@@ -1122,6 +1122,10 @@
     {
       "fichier": "tests/test_station_pack_sorties.py",
       "nom": "test_etapes_tsv_ne_contient_aucune_etape_payante_hors_generation"
+    },
+    {
+      "fichier": "tests/test_station_pack_sorties.py",
+      "nom": "test_un_panel_ne_doit_jamais_substituer_l_echantillon"
     },
     {
       "fichier": "tests/test_station_probe_robuste.py",

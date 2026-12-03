@@ -21,12 +21,23 @@ from typing import Any
 
 import pytest
 
+from neomundi_capacites.registre import VERSION_EN_SERVICE as VERSION_DU_REGISTRE
 from neomundi_capacites.registre import charger as charger_registre
 from neomundi_capacites.topologies import ROLES_DE_RATTACHEMENT, charger
+from neomundi_capacites.topologies import VERSION_EN_SERVICE as VERSION_DE_LA_MATRICE
 
 RACINE = Path(__file__).resolve().parents[1]
 CONTRAT = RACINE / "contrats" / "neomundi.topologies-raccord-1.contrat.json"
-MATRICE = RACINE / "topologies" / "neomundi" / "2026-12-01"
+# 🔴 DERIVEE de `VERSION_EN_SERVICE`, et non figee. La docstring de ce
+# fichier dit qu il eprouve « les refus CONTRE LA MATRICE EN SERVICE » -- et
+# le chemin figait `2026-12-01`, qui ne l est plus depuis le 2026-12-03. Le
+# code contredisait sa propre docstring, et une recollecte des temoins l a
+# revele : les derogations d index de la version figee etaient devenues
+# obsoletes, et le chargeur refusait -- a juste titre.
+#
+# ⚠ Un chemin de version fige dans un controle est un FAIT dans le controle,
+# et il perime a chaque version.
+MATRICE = RACINE / "topologies" / "neomundi" / VERSION_DE_LA_MATRICE
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +47,9 @@ def contrat() -> dict[str, Any]:
 
 @pytest.fixture(scope="module")
 def matrice():
-    registre = charger_registre(RACINE / "registre" / "neomundi" / "2026-12-01")
+    registre = charger_registre(
+        RACINE / "registre" / "neomundi" / VERSION_DU_REGISTRE
+    )
     declarees = frozenset(
         c.identifiant for c in (*registre.comptabilisees, *registre.sans_temoin)
     )
@@ -160,10 +173,38 @@ def test_REFUS_EXTRAPOLATION_DE_TOPOLOGIE(matrice) -> None:
 
 
 def test_REFUS_E2_COMME_VERIFIABILITE_AUTONOME(matrice) -> None:
-    """🔴 `EVPACK-040`. Aucune topologie ne declare une verification autonome,
-    et deux l ont MESUREE absente -- ce qui est plus fort que de l ignorer."""
-    etats = {t.preuves["verification_autonome"] for t in matrice.topologies}
-    assert "demontre" not in etats
+    """🔴 Le refus du contrat, et ce qu il interdit VRAIMENT.
+
+    ⚠ SIXIEME APPELANT de l affirmation « aucune topologie ne declare une
+    verification autonome ». Les cinq premiers ont ete mis a jour le
+    2026-12-03 ; celui-ci passait encore, parce que son chemin de matrice
+    etait FIGE sur une version ou rien n est qualifie. Deriver le chemin l a
+    revele -- un chemin fige ne garde pas, il CACHE.
+
+    🔴 Ce que le refus `REFUS-E2-COMME-VERIFIABILITE-AUTONOME` interdit est
+    qu un niveau `e2` SUFFISE a etablir qu un tiers puisse verifier sans cle.
+    Il n interdit PAS qu une topologie l etablisse autrement -- par une
+    epreuve, adossee a un relevé. Ce test affirme donc la RELATION : toute
+    topologie qui declare `demontre` doit etre adossee a son relevé, et son
+    niveau `e2` seul n y suffit jamais.
+    """
+    qualifiees = [
+        t for t in matrice.topologies
+        if t.preuves["verification_autonome"] == "demontre"
+    ]
+    for topologie in qualifiees:
+        # 🔴 `e2` SEUL ne suffit pas : il faut le relevé, et le chargeur
+        # l exige deja. Ce test le redit au niveau du CONTRAT, parce que c est
+        # le contrat qui porte le refus.
+        releve = topologie.brut["references"].get("verification_rgc")
+        assert releve, (
+            f"{topologie.identifiant} : `demontre` sans relevé -- un niveau "
+            "`e2` ne suffit pas, et c est exactement ce que le refus interdit"
+        )
+        assert releve.get("criteres"), topologie.identifiant
+
+    # ⚠ Et le refus garde son sens dans l autre sens : une topologie qui a
+    # MESURE l absence de contrat est plus forte qu une qui l ignore.
     mesurees_absentes = [
         t.identifiant
         for t in matrice.topologies

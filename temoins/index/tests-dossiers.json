@@ -4,8 +4,8 @@
   "composant": "dossiers",
   "raison_de_l_absence": null,
   "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
-  "nombre_de_fichiers": 17,
-  "nombre_de_cas": 241,
+  "nombre_de_fichiers": 19,
+  "nombre_de_cas": 273,
   "cas": [
     {
       "fichier": "tests/test_arbre_publie.py",
@@ -69,6 +69,10 @@
     },
     {
       "fichier": "tests/test_assemblage.py",
+      "nom": "test_un_dossier_signe_a_TRUE_changerait_les_octets_de_l_archive"
+    },
+    {
+      "fichier": "tests/test_assemblage.py",
       "nom": "test_un_referentiel_sans_source_est_REFUSE"
     },
     {
@@ -118,6 +122,78 @@
     {
       "fichier": "tests/test_aucun_calcul_de_mesure.py",
       "nom": "test_aucune_empreinte_d_archive_recalculee"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_la_file_se_charge_et_couvre_TOUT_le_texte"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_les_SIX_articles_a_forme_IMPERSONNELLE_sont_couverts"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_les_SIX_articles_INSERES_par_2026_1744_sont_couverts"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_l_ANNEXE_IV_porte_ses_elements_ENUMERES"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_les_ABSENCES_sont_NOMMEES"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_les_articles_PROPRES_a_l_acte_modificatif_sont_EXCLUS"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_les_candidats_DOCUMENTAIRES_sont_la_file_de_la_couche_3"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_un_lot_a_instruire_se_NOMME_et_ne_se_SCORE_pas"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_TOUS_les_candidats_sont_NON_RELUS"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_un_candidat_portant_CHECKED_ON_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_un_fichier_de_candidats_portant_REQUIREMENTS_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_un_candidat_portant_un_champ_d_INTERPRETATION_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_un_statut_de_relecture_INCONNU_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_une_PRISE_inconnue_et_un_GENRE_inconnu_sont_REFUSES"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_un_EXTRAIT_trop_long_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_un_fichier_MUET_sur_ses_absences_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_le_module_n_expose_AUCUNE_promotion_candidat_vers_exigence"
+    },
+    {
+      "fichier": "tests/test_candidats.py",
+      "nom": "test_chaque_candidat_porte_l_empreinte_de_sa_PHRASE"
     },
     {
       "fichier": "tests/test_code_en_ligne.py",
@@ -473,7 +549,7 @@
     },
     {
       "fichier": "tests/test_l2_referentiels.py",
-      "nom": "test_le_referentiel_porte_les_TRENTE_exigences_examinees"
+      "nom": "test_le_referentiel_porte_les_QUARANTE_ET_UNE_exigences_examinees"
     },
     {
       "fichier": "tests/test_l2_referentiels.py",
@@ -497,7 +573,7 @@
     },
     {
       "fichier": "tests/test_l2_referentiels.py",
-      "nom": "test_les_trente_correspondances_sont_NON_RELUES_a_ce_jour"
+      "nom": "test_les_QUARANTE_ET_UNE_correspondances_sont_NON_RELUES_a_ce_jour"
     },
     {
       "fichier": "tests/test_l2_referentiels.py",
@@ -970,6 +1046,58 @@
     {
       "fichier": "tests/test_responsabilite.py",
       "nom": "test_aucune_imputation_ne_promet_une_CONFORMITE"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_chaque_referentiel_livre_DECLARE_sa_revision_de_contenu"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_un_referentiel_SANS_revision_de_contenu_est_REFUSE"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_une_revision_de_contenu_VIDE_est_REFUSEE"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_des_correspondances_qui_visent_une_AUTRE_revision_sont_REFUSEES"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_des_correspondances_SANS_revision_visee_sont_REFUSEES"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_des_correspondances_qui_visent_la_BONNE_revision_sont_acceptees"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_le_dossier_PUBLIE_la_revision_A_COTE_de_la_version"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_la_revision_DIFFERE_de_la_version_sur_les_referentiels_reglementaires"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_la_date_du_TEXTE_reste_celle_du_texte"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_le_schema_n_EXIGE_pas_la_revision_de_contenu"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_l_empreinte_DECLAREE_concorde_avec_le_contenu_reel"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_la_revision_NE_RECULE_jamais_face_a_origin_main"
+    },
+    {
+      "fichier": "tests/test_revision_de_contenu.py",
+      "nom": "test_la_revision_est_une_date_ISO_ordonnable"
     }
   ]
 }

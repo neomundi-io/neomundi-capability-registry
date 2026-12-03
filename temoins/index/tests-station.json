@@ -5,7 +5,7 @@
   "raison_de_l_absence": null,
   "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
   "nombre_de_fichiers": 235,
-  "nombre_de_cas": 6255,
+  "nombre_de_cas": 6272,
   "cas": [
     {
       "fichier": "tests/contract/test_api_contract.py",
@@ -4238,6 +4238,46 @@
     {
       "fichier": "tests/unit/chat/test_events.py",
       "nom": "test_a_fragment_carries_its_identifier"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_the_signals_served_are_those_the_instrument_returned"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_the_measurement_points_at_the_observation_the_timeline_describes"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_the_instrument_receives_the_text_the_page_displays"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_the_measurement_is_invariant_to_how_the_stream_was_cut"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_without_an_instrument_the_behaviour_is_the_one_from_before"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_a_failing_instrument_never_says_pending"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_the_failure_reason_names_the_type_and_never_the_body"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_a_contract_refusal_becomes_an_absence_and_not_a_zero"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_a_measurement_that_measured_nothing_still_carries_its_motive"
+    },
+    {
+      "fichier": "tests/unit/chat/test_instrumented_turn.py",
+      "nom": "test_an_interrupted_stream_is_not_measured_at_all"
     },
     {
       "fichier": "tests/unit/chat/test_instrumented_turn.py",
@@ -18400,6 +18440,14 @@
       "nom": "test_l_archive_de_campagne_porte_l_absence_en_octets_d_origine"
     },
     {
+      "fichier": "tests/unit/runner/test_absence_de_mesure.py",
+      "nom": "test_le_rapport_nomme_la_cause_d_une_absence_inscrite"
+    },
+    {
+      "fichier": "tests/unit/runner/test_absence_de_mesure.py",
+      "nom": "test_sans_absence_inscrite_le_rapport_ne_nomme_aucune_cause"
+    },
+    {
       "fichier": "tests/unit/runner/test_append_retry.py",
       "nom": "test_une_ecriture_tranquille_ne_change_pas_de_comportement"
     },
@@ -23334,6 +23382,26 @@
     {
       "fichier": "tests/unit/test_budget.py",
       "nom": "test_the_ledger_exposes_no_refund"
+    },
+    {
+      "fichier": "tests/unit/test_budget.py",
+      "nom": "test_a_failing_request_still_costs_its_unit"
+    },
+    {
+      "fichier": "tests/unit/test_budget.py",
+      "nom": "test_a_transport_error_still_costs_its_unit"
+    },
+    {
+      "fichier": "tests/unit/test_budget.py",
+      "nom": "test_a_refused_request_never_reaches_the_inner_transport"
+    },
+    {
+      "fichier": "tests/unit/test_budget.py",
+      "nom": "test_three_retries_cost_three_units"
+    },
+    {
+      "fichier": "tests/unit/test_budget.py",
+      "nom": "test_the_ceiling_cuts_the_retries_short"
     },
     {
       "fichier": "tests/unit/test_budget.py",

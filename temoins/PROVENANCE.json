@@ -40,7 +40,7 @@
       "role": "contrats_servis",
       "ref": "origin/main",
       "commits": {
-        "dossiers": "af5a6330aed129510fbd67a56d3c6ab7cd15b406"
+        "dossiers": "946250e7cba813111af4c8cef34ec8e56a8ff454"
       },
       "artefacts": [
         {
@@ -61,8 +61,8 @@
           "fichier": "contrats/dossier-1.schema.json",
           "composant": "dossiers",
           "chemin_source": "schemas/neomundi.evidence.dossier-1.schema.json",
-          "octets": 20170,
-          "sha256": "ce16cb68de7e0b27581f62ac4cb8285cee9e39a5429de016dfd2aacb173a7c41"
+          "octets": 21427,
+          "sha256": "312c6ccc7f8ce3d4731c5b3c1be0f3a9dd9d94412e87a7f6f3965f14b98bdff4"
         }
       ]
     },
@@ -70,7 +70,7 @@
       "role": "index_de_conformite",
       "composant": "evidence_public",
       "ref": "origin/main",
-      "commit": "d82f2064e6c28eaa000c9ea7b3b71aa6ac5e2616",
+      "commit": "028413edca4d38edf81a15b869a59993436d352d",
       "artefacts": [
         {
           "fichier": "index/conformite-evidence_public.json",
@@ -85,26 +85,26 @@
       "role": "index_des_tests",
       "ref": "origin/main",
       "commits": {
-        "api": "6ef98492cb9c87fa660a612cc6de0f6ab88cdf47",
+        "api": "9cd73a9eae022a2e3ccc13552fd2e2944bd1a96c",
         "control_tower": "099eaa97b9bcd8b982d06028e27ef631b4737117",
-        "station": "fcff27660f98fe0aea3d3392e1c4bd7df795971a",
-        "dossiers": "af5a6330aed129510fbd67a56d3c6ab7cd15b406",
-        "evidence_public": "d82f2064e6c28eaa000c9ea7b3b71aa6ac5e2616",
-        "gateway": "1f9c2c676cedebe2dbd69a70ce52145c84c2f047",
-        "integrations": "b282ea2f0d2f1036722649e1b62243c405074a29",
+        "station": "6214436ba3c92fda86aba84370913765343ef232",
+        "dossiers": "946250e7cba813111af4c8cef34ec8e56a8ff454",
+        "evidence_public": "028413edca4d38edf81a15b869a59993436d352d",
+        "gateway": "14c1f23416b67f04cc0376a68b626dc4fbff4567",
+        "integrations": "6e2ab02da659ff9ba6d0e97220ce0f8c5430c0ba",
         "mcp": "f1a304d81c036c97386f64103f2012816ddb6c62",
-        "protocol_runner": "be9cd73eae2b1d6919eab6b47f47865fca23c694",
+        "protocol_runner": "8fa8833108dea4cd9a290a78f68e132f415b880e",
         "langchain": "4e9004a19d1c2b251c7b86ecfa0f5c913c73d065"
       },
       "artefacts": [
         {
           "fichier": "index/tests-api.json",
           "composant": "api",
-          "commit": "6ef98492cb9c87fa660a612cc6de0f6ab88cdf47",
-          "octets": 298720,
-          "sha256": "e22e50efee851514bb9be270e77690fdd0f64c510c2c677686fd83dd5ba3c01c",
-          "nombre_de_fichiers": 150,
-          "nombre_de_cas": 1886
+          "commit": "9cd73a9eae022a2e3ccc13552fd2e2944bd1a96c",
+          "octets": 365601,
+          "sha256": "9ef54fe88e0aecc10e8fbfe5e83fa92ea68b529ca4c05b977d26db4228b34cd5",
+          "nombre_de_fichiers": 172,
+          "nombre_de_cas": 2309
         },
         {
           "fichier": "index/tests-control_tower.json",
@@ -118,25 +118,25 @@
         {
           "fichier": "index/tests-station.json",
           "composant": "station",
-          "commit": "fcff27660f98fe0aea3d3392e1c4bd7df795971a",
-          "octets": 853505,
-          "sha256": "b0458210083dedb4f5a54b598070d2cea69c87bf3263be76e305cd6bfd8440d0",
+          "commit": "6214436ba3c92fda86aba84370913765343ef232",
+          "octets": 855879,
+          "sha256": "53f697b1128ee9c879cab29b946bb29377eafd2295fd493abc2a8bcab3bae571",
           "nombre_de_fichiers": 235,
-          "nombre_de_cas": 6255
+          "nombre_de_cas": 6272
         },
         {
           "fichier": "index/tests-dossiers.json",
           "composant": "dossiers",
-          "commit": "af5a6330aed129510fbd67a56d3c6ab7cd15b406",
-          "octets": 32221,
-          "sha256": "9ba0790198039dc642ad59f0ff93c3ae8356fb252d42446d598efc58b4b72910",
-          "nombre_de_fichiers": 17,
-          "nombre_de_cas": 241
+          "commit": "946250e7cba813111af4c8cef34ec8e56a8ff454",
+          "octets": 36402,
+          "sha256": "ebe5b447e9ec252da07352db16d644ab56aa2b9968eae695a725562f1c8c17d9",
+          "nombre_de_fichiers": 19,
+          "nombre_de_cas": 273
         },
         {
           "fichier": "index/tests-evidence_public.json",
           "composant": "evidence_public",
-          "commit": "d82f2064e6c28eaa000c9ea7b3b71aa6ac5e2616",
+          "commit": "028413edca4d38edf81a15b869a59993436d352d",
           "octets": 9227,
           "sha256": "925e1928c26d0000e9f7379dfc3cb952a5f486319d9328175a06c37073ace6b4",
           "nombre_de_fichiers": 4,
@@ -145,7 +145,7 @@
         {
           "fichier": "index/tests-gateway.json",
           "composant": "gateway",
-          "commit": "1f9c2c676cedebe2dbd69a70ce52145c84c2f047",
+          "commit": "14c1f23416b67f04cc0376a68b626dc4fbff4567",
           "octets": 10499,
           "sha256": "9b2577cb927bd9f4f2c823e3a7d58992e66fb7eb96c1724709f79ae586f865e6",
           "nombre_de_fichiers": 6,
@@ -154,11 +154,11 @@
         {
           "fichier": "index/tests-integrations.json",
           "composant": "integrations",
-          "commit": "b282ea2f0d2f1036722649e1b62243c405074a29",
-          "octets": 51025,
-          "sha256": "85fb5eb7e4c2c10e498b2affbbcf97c8cd8366c25b1ebcc140c7529de14dd182",
-          "nombre_de_fichiers": 38,
-          "nombre_de_cas": 363
+          "commit": "6e2ab02da659ff9ba6d0e97220ce0f8c5430c0ba",
+          "octets": 72618,
+          "sha256": "1e6b1569d7531ef53816572b756dce91b3f54253009a743441e1faea8c4a760a",
+          "nombre_de_fichiers": 48,
+          "nombre_de_cas": 517
         },
         {
           "fichier": "index/tests-mcp.json",
@@ -172,11 +172,11 @@
         {
           "fichier": "index/tests-protocol_runner.json",
           "composant": "protocol_runner",
-          "commit": "be9cd73eae2b1d6919eab6b47f47865fca23c694",
-          "octets": 45167,
-          "sha256": "8c6d38180a4f8e3fe6332cc2abf999d9ef7e9a9a300cdc2ab6932f4e5f628e98",
+          "commit": "8fa8833108dea4cd9a290a78f68e132f415b880e",
+          "octets": 45304,
+          "sha256": "7fc56a82ab291e3aa49cdd80fc644f01ca73f959a343774298d8fd0f449b4a0b",
           "nombre_de_fichiers": 34,
-          "nombre_de_cas": 351
+          "nombre_de_cas": 352
         },
         {
           "fichier": "index/tests-langchain.json",

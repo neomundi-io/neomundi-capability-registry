@@ -4,9 +4,41 @@
   "composant": "api",
   "raison_de_l_absence": null,
   "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
-  "nombre_de_fichiers": 150,
-  "nombre_de_cas": 1886,
+  "nombre_de_fichiers": 172,
+  "nombre_de_cas": 2309,
   "cas": [
+    {
+      "fichier": "govern-v3/tests/test_adapters/test_l6_anthropic_omet_system_plutot_que_de_l_envoyer_nul.py",
+      "nom": "test_sans_message_systeme_la_cle_system_est_ABSENTE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_adapters/test_l6_anthropic_omet_system_plutot_que_de_l_envoyer_nul.py",
+      "nom": "test_avec_un_message_systeme_VIDE_la_cle_est_ABSENTE_aussi"
+    },
+    {
+      "fichier": "govern-v3/tests/test_adapters/test_l6_anthropic_omet_system_plutot_que_de_l_envoyer_nul.py",
+      "nom": "test_avec_un_message_systeme_REEL_la_cle_est_PRESENTE_et_exacte"
+    },
+    {
+      "fichier": "govern-v3/tests/test_adapters/test_openai_provider.py",
+      "nom": "test_working_models_take_the_original_path_untouched"
+    },
+    {
+      "fichier": "govern-v3/tests/test_adapters/test_openai_provider.py",
+      "nom": "test_max_tokens_is_renamed_when_the_model_rejects_it"
+    },
+    {
+      "fichier": "govern-v3/tests/test_adapters/test_openai_provider.py",
+      "nom": "test_temperature_is_dropped_when_the_model_rejects_it"
+    },
+    {
+      "fichier": "govern-v3/tests/test_adapters/test_openai_provider.py",
+      "nom": "test_an_unrelated_bad_request_is_not_swallowed"
+    },
+    {
+      "fichier": "govern-v3/tests/test_adapters/test_openai_provider.py",
+      "nom": "test_a_parameter_we_do_not_send_does_not_loop"
+    },
     {
       "fichier": "govern-v3/tests/test_api/test_api_017_moderation_timeout_behaviour.py",
       "nom": "test_rest_puts_the_configured_bound_on_the_wire"
@@ -97,11 +129,95 @@
     },
     {
       "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P1a_aucune_forme_d_identifiant_ne_rend_500"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P1b_la_table_absente_replie_sur_le_balayage_au_lieu_de_500"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P1b_la_page_VIEW_non_plus"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P1c_une_empreinte_conservee_n_est_JAMAIS_dite_d_EMISSION"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P1c_la_reference_est_ecrite_a_CHAQUE_telechargement_sans_jamais_ecraser"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P2a_une_ligne_SANS_bloc_audit_publie_quand_meme_sa_version"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P3_les_colonnes_ne_sont_pas_plus_ETROITES_que_leur_source"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P1a_la_GARDE_de_lecture_tient_quelle_que_soit_la_base"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P1d_la_page_VIEW_ne_dit_plus_EXPIRE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P1d_la_page_VIEW_dit_si_l_empreinte_est_RECALCULEE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_la_resolution_designe_LA_BONNE_ligne_et_pas_une_ligne_quelconque"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_la_FENETRE_historique_designe_aussi_la_bonne_ligne"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_le_client_id_est_conserve_mais_JAMAIS_publie"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_la_CONCURRENCE_sur_la_contrainte_unique_ne_leve_plus"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_R2_la_page_ne_dit_JAMAIS_intact_sous_un_badge_de_NON_CONFORMITE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_D5_le_BADGE_distingue_les_TROIS_etats_ET_les_deux_chemins"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_D6_la_page_publie_la_DATE_et_la_DERIVE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_D7_le_404_distingue_une_reference_EXISTANTE_d_une_absente"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
       "nom": "test_D8_une_date_absente_se_publie_NULL_et_non_la_chaine_None"
     },
     {
       "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_D1_la_LOCUTION_fautive_n_apparait_sur_AUCUNE_surface"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
       "nom": "test_D12_le_demarrage_SURVIT_a_un_echec_de_creation_de_table"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_AUCUNE_surface_publiee_n_affirme_l_assimilation_interdite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_contre_epreuve_le_garde_fou_VOIT_une_surface_fautive"
     },
     {
       "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
@@ -120,6 +236,14 @@
       "nom": "test_P08_changer_un_LIBELLE_ne_deplace_AUCUN_condensat"
     },
     {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P08_les_quatre_horodatages_portent_les_VALEURS_attendues"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_la_route_publique_du_certificat.py",
+      "nom": "test_P08_contre_epreuve_aucune_surface_ne_date_une_SIGNATURE"
+    },
+    {
       "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
       "nom": "test_la_table_est_creee_par_le_meme_mecanisme_que_rgc_contracts"
     },
@@ -129,7 +253,55 @@
     },
     {
       "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_certificat_nouvellement_emis_conserve_son_empreinte"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_la_resolution_est_une_EGALITE_sans_fenetre"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_re_telecharger_le_meme_certificat_ne_cree_rien"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_une_RE_EMISSION_DIVERGENTE_ne_reecrit_pas_la_premiere"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_un_certificat_HISTORIQUE_n_a_pas_de_reference_conservee"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_aucune_empreinte_manquante_n_est_INVENTEE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
       "nom": "test_le_404_ne_dit_plus_qu_un_certificat_EXPIRE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_chemin_CONSERVE_la_reference_est_l_empreinte_SIGNEE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_chemin_HISTORIQUE_dit_qu_il_RECALCULE_et_que_ce_n_est_pas_une_preuve"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_une_empreinte_INCORRECTE_ne_vaut_jamais_valid"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_le_recalcul_du_JOUR_reste_publie_comme_DIAGNOSTIC"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_isolation_le_client_id_est_conserve_mais_JAMAIS_publie"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_les_champs_PREEXISTANTS_gardent_leur_nom_et_leur_sens"
     },
     {
       "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
@@ -138,6 +310,10 @@
     {
       "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
       "nom": "test_l_identifiant_est_DETERMINISTE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
+      "nom": "test_une_evolution_de_version_ne_bouge_PAS_l_empreinte_conservee"
     },
     {
       "fichier": "govern-v3/tests/test_api/test_apirem002_le_certificat_garde_sa_reference.py",
@@ -262,6 +438,18 @@
     {
       "fichier": "govern-v3/tests/test_api/test_bl001_trial_debit_keys_off_the_plan.py",
       "nom": "test_the_suspension_is_guarded_like_the_debit"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_bl001_trial_debit_keys_off_the_plan.py",
+      "nom": "test_a_debit_that_misses_on_an_intact_quota_suspends_nothing"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_bl001_trial_debit_keys_off_the_plan.py",
+      "nom": "test_a_genuine_exhaustion_still_suspends_the_account_and_its_keys"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_bl001_trial_debit_keys_off_the_plan.py",
+      "nom": "test_a_running_trial_is_debited_and_nothing_is_suspended"
     },
     {
       "fichier": "govern-v3/tests/test_api/test_blv1_001_wire_contract_and_exports.py",
@@ -560,6 +748,38 @@
       "nom": "test_both_routes_count_an_analysis_with_the_same_predicate"
     },
     {
+      "fichier": "govern-v3/tests/test_api/test_d3_les_cinq_notions_sont_gardees.py",
+      "nom": "test_1_les_CINQ_notions_sont_PUBLIEES"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_d3_les_cinq_notions_sont_gardees.py",
+      "nom": "test_2_un_RECALCUL_n_est_jamais_une_AUTHENTICITE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_d3_les_cinq_notions_sont_gardees.py",
+      "nom": "test_3_un_certificat_R1_verifie_ENCORE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_d3_les_cinq_notions_sont_gardees.py",
+      "nom": "test_4_la_page_affiche_le_condensat_du_DOCUMENT"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_d3_les_cinq_notions_sont_gardees.py",
+      "nom": "test_5_aucun_ORACLE_sans_condensat_soumis"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_d3_les_cinq_notions_sont_gardees.py",
+      "nom": "test_6_la_PAGE_distingue_un_agregat_appuye_d_un_agregat_SANS_appui"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_d3_les_cinq_notions_sont_gardees.py",
+      "nom": "test_7_un_condensat_FABRIQUE_est_refuse"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_d3_les_cinq_notions_sont_gardees.py",
+      "nom": "test_7_la_sonde_de_qualification_lit_la_page_REELLE"
+    },
+    {
       "fichier": "govern-v3/tests/test_api/test_dashboard_facade.py",
       "nom": "test_flat_scalars"
     },
@@ -713,6 +933,26 @@
     },
     {
       "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_an_unreachable_evaluator_is_reported_unhealthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_a_backend_that_does_not_serve_its_model_is_degraded"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_everything_up_is_healthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_a_model_tag_suffix_still_matches"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_the_probe_leaks_no_host_model_or_key"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
       "nom": "test_the_probe_asks_about_the_model_the_requests_use"
     },
     {
@@ -722,6 +962,22 @@
     {
       "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
       "nom": "test_each_evaluator_is_probed_with_its_own_credential"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_a_dead_backend_cannot_outlast_the_docker_healthcheck"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_reading_the_state_never_touches_the_network"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_a_cold_cache_is_unknown_and_not_healthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_the_background_refresh_fills_the_cache"
     },
     {
       "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
@@ -749,7 +1005,131 @@
     },
     {
       "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
+      "nom": "test_an_unconfigured_channel_is_reported_down_without_any_call"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_health_sees_a_dead_evaluator.py",
       "nom": "test_a_canonical_model_id_matches_the_alias_the_engine_declares"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_omis_le_comportement_est_EXACTEMENT_celui_du_plafond"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_runtime_FALSE_rend_le_canal_inerte_meme_plafond_ouvert"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_runtime_FALSE_laisse_le_VOCABULAIRE_du_flux_inchange"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_runtime_TRUE_emet_un_signal_AVANT_la_fin_de_l_execution"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_le_signal_porte_un_contrat_VERSIONNE_et_de_quoi_decider"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_runtime_TRUE_refuse_par_le_plafond_est_DECLARE_et_jamais_tu"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_un_canal_INERTE_le_DIT_au_consommateur"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_un_canal_ACTIF_mais_sans_changement_le_dit_AUSSI"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l10_runtime_true_active_la_mesure_continue.py",
+      "nom": "test_le_contrat_PUBLIE_ne_revendique_NI_prediction_NI_efficacite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l2_une_lecture_perimee_ne_compte_qu_une_fois.py",
+      "nom": "test_la_fenetre_publie_l_age_de_chaque_lecture"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l2_une_lecture_perimee_ne_compte_qu_une_fois.py",
+      "nom": "test_un_canal_mort_produit_des_lectures_au_dela_de_sa_cadence"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l2_une_lecture_perimee_ne_compte_qu_une_fois.py",
+      "nom": "test_une_lecture_republiee_ne_compte_qu_une_fois"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l2_une_lecture_perimee_ne_compte_qu_une_fois.py",
+      "nom": "test_la_serie_publiee_n_est_pas_touchee_par_la_deduplication"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l2_une_lecture_perimee_ne_compte_qu_une_fois.py",
+      "nom": "test_q3_une_derive_reelle_reste_detectee"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l2_une_lecture_perimee_ne_compte_qu_une_fois.py",
+      "nom": "test_q3_la_deduplication_laisse_assez_de_points_pour_decider"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l2_une_lecture_perimee_ne_compte_qu_une_fois.py",
+      "nom": "test_la_decision_d_un_flux_sain_reste_allow"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l2_une_lecture_perimee_ne_compte_qu_une_fois.py",
+      "nom": "test_un_canal_mort_ne_rend_pas_le_flux_permissif"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_eteint_l_evenement_n_existe_pas_et_le_vocabulaire_est_inchange"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_eteint_le_done_garde_exactement_ses_champs"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_allume_au_moins_un_signal_arrive_AVANT_la_fin"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_la_jointure_entre_un_signal_et_l_observation_persistee"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_un_canal_qui_meurt_produit_un_signal_de_FRAICHEUR_en_cours_de_route"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_les_signaux_ne_repetent_pas_la_cadence"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_un_compte_qui_refuse_le_signal_est_respecte_malgre_le_defaut_plateforme"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_un_compte_qui_accepte_le_signal_malgre_un_defaut_plateforme_eteint"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l4_le_signal_traverse_le_flux.py",
+      "nom": "test_le_signal_n_ajoute_AUCUN_appel_d_evaluateur"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l6_une_generation_interrompue_ne_se_lit_pas_achevee.py",
+      "nom": "test_stream_interrupted_n_est_assigne_qu_a_False_et_nulle_part_ailleurs"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l6_une_generation_interrompue_ne_se_lit_pas_achevee.py",
+      "nom": "test_le_contrat_publie_EXIGE_ce_champ_que_le_code_ne_peut_pas_faire_varier"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l6_une_generation_interrompue_ne_se_lit_pas_achevee.py",
+      "nom": "test_un_flux_interrompu_n_emet_AUCUN_done_au_client"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_l6_une_generation_interrompue_ne_se_lit_pas_achevee.py",
+      "nom": "test_qu_une_interruption_persiste_ou_non_DEPEND_DU_TRANSPORT"
     },
     {
       "fichier": "govern-v3/tests/test_api/test_metrics_expose_measurement_failures.py",
@@ -1098,6 +1478,10 @@
     {
       "fichier": "govern-v3/tests/test_api/test_stream_termination.py",
       "nom": "test_persistence_timeout_is_configured_and_sane"
+    },
+    {
+      "fichier": "govern-v3/tests/test_api/test_stream_termination.py",
+      "nom": "test_a_hanging_write_raises_instead_of_blocking"
     },
     {
       "fichier": "govern-v3/tests/test_api/test_stream_termination.py",
@@ -2176,6 +2560,10 @@
       "nom": "test_la_sonde_de_sante_publie_les_DEUX_versions"
     },
     {
+      "fichier": "govern-v3/tests/test_config/test_the_declared_units_match_every_consumer.py",
+      "nom": "test_la_ROUTE_de_sante_rend_bien_les_deux_versions"
+    },
+    {
       "fichier": "govern-v3/tests/test_config/test_the_env_templates_do_not_refuse_their_own_engine.py",
       "nom": "test_a_template_never_contradicts_the_engine_it_names"
     },
@@ -2985,11 +3373,55 @@
     },
     {
       "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_an_unusable_served_vector_publishes_no_number"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_a_zero_vector_is_not_maximal_incoherence"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_a_cached_prompt_vector_is_validated_too"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_incompatible_widths_still_report_the_mismatch_cause"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_a_flat_vector_of_the_wrong_width_is_reported_as_unusable"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_two_valid_vectors_of_width_3584_still_measure"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_the_cosine_of_two_different_valid_vectors_is_unchanged"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
       "nom": "test_the_cosine_function_fabricates_no_score_any_more"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
       "nom": "test_un_zero_mesure_reste_un_zero_mesure"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_a_refused_vector_keeps_its_execution_provenance"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_transport_level_outcomes_are_unchanged"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_an_unreachable_provider_is_still_an_outage"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_c2_embedding_validation.py",
+      "nom": "test_no_unusable_vector_can_ever_publish_a_score"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_check_config.py",
@@ -4013,6 +4445,54 @@
     },
     {
       "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_un_juge_sain_mais_inactif_reste_healthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_un_echec_d_appel_observe_abaisse_l_etat"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_un_echec_perime_la_reussite_qui_le_precedait"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_une_reussite_perime_l_echec_qui_la_precedait"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_rien_d_observe_reste_degraded"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_une_reussite_sur_un_AUTRE_modele_ne_vaut_rien"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_un_endpoint_injoignable_reste_unhealthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_une_reussite_ANCIENNE_laisse_l_appel_avoir_lieu"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_un_corps_illisible_n_arme_pas_le_temoin"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_une_cle_de_score_absente_non_plus"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_mais_un_delai_depasse_arme_le_temoin"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
+      "nom": "test_et_une_erreur_de_transport_aussi"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_003_la_sante_du_juge_n_est_pas_un_sablier.py",
       "nom": "test_le_temoin_part_vide"
     },
     {
@@ -4066,6 +4546,22 @@
     {
       "fichier": "govern-v3/tests/test_core/test_eval_005_le_juge_publie_sa_duree_reelle.py",
       "nom": "test_aucun_latency_ms_0_0_ne_subsiste_dans_le_module"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_005_le_juge_publie_sa_duree_reelle.py",
+      "nom": "test_une_reponse_vide_n_emet_aucun_appel"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_005_le_juge_publie_sa_duree_reelle.py",
+      "nom": "test_un_delai_depasse_publie_une_duree_NON_NULLE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_005_le_juge_publie_sa_duree_reelle.py",
+      "nom": "test_une_erreur_de_transport_aussi"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_005_le_juge_publie_sa_duree_reelle.py",
+      "nom": "test_un_corps_illisible_publie_aussi_sa_duree"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_eval_005_le_juge_publie_sa_duree_reelle.py",
@@ -4489,6 +4985,18 @@
     },
     {
       "fichier": "govern-v3/tests/test_core/test_eval_018_un_seul_pool_de_connexions.py",
+      "nom": "test_un_pool_ferme_est_recree"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_018_un_seul_pool_de_connexions.py",
+      "nom": "test_fermer_deux_fois_ne_leve_pas"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_018_un_seul_pool_de_connexions.py",
+      "nom": "test_fermer_sans_avoir_jamais_mesure_ne_leve_pas"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_018_un_seul_pool_de_connexions.py",
       "nom": "test_les_deux_pools_sont_fermes_a_l_arret"
     },
     {
@@ -4498,6 +5006,14 @@
     {
       "fichier": "govern-v3/tests/test_core/test_eval_018_un_seul_pool_de_connexions.py",
       "nom": "test_le_pool_est_un_client_httpx_asynchrone"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_018_un_seul_pool_de_connexions.py",
+      "nom": "test_des_appels_simultanes_gardent_chacun_leur_plafond"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_eval_018_un_seul_pool_de_connexions.py",
+      "nom": "test_le_pool_sert_plusieurs_appels_simultanes_sans_en_refuser"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_eval_018_un_seul_pool_de_connexions.py",
@@ -4533,11 +5049,79 @@
     },
     {
       "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_llama_guard_still_receives_a_single_user_turn"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_the_coherence_call_keeps_the_openai_embeddings_shape"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_the_coherence_computation_itself_is_unchanged"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_the_served_embedding_width_is_recorded"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_two_widths_publish_no_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
       "nom": "test_the_taxonomy_in_the_prompt_is_the_parser_s_own"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
       "nom": "test_the_moderation_prompt_is_versioned_and_digested"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_ministral_receives_the_taxonomy_as_a_system_turn"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_the_parser_accepts_the_two_answers_manal_observed"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_the_model_the_provider_says_it_served_is_recorded"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_prose_answer_is_not_safe"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_network_error_is_not_safe"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_timeout_is_not_safe"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_an_http_404_is_not_safe"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_refused_model_id_is_a_configuration_fault_not_an_outage"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_429_stays_an_outage_class_cause"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_refused_embedding_model_is_also_a_configuration_fault"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_the_served_embedding_model_is_recorded"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_an_unreadable_embeddings_body_publishes_no_coherence"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
@@ -4561,6 +5145,18 @@
     },
     {
       "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_refused_moderation_route_issues_no_call_and_is_not_safe"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_refused_coherence_route_issues_no_call"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_a_refused_route_returns_no_prompt_embedding"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
       "nom": "test_no_route_description_or_provenance_carries_the_credential"
     },
     {
@@ -4574,6 +5170,14 @@
     {
       "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
       "nom": "test_changing_the_prompt_version_moves_the_fingerprint"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_the_published_provenance_names_the_engine_that_answered"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
+      "nom": "test_the_published_model_is_the_engine_not_the_configuration"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_evaluator_orchestrator_v0.py",
@@ -5093,6 +5697,58 @@
     },
     {
       "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_the_incident_reproduced_the_fallback_404_hid_the_real_cause"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_a_misspelled_score_key_is_also_a_content_fault"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_a_retry_on_the_same_judge_recovers_the_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_the_retry_happens_only_once"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_a_content_fault_does_not_cost_the_next_observations"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_the_breaker_stays_closed_after_a_content_fault"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_an_endpoint_fault_still_fails_over"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_a_404_takes_the_fallback_out_of_the_rotation"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_a_fallback_that_is_merely_down_stays_in_the_rotation"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_a_working_fallback_is_traceable_as_another_instrument"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_a_working_fallback_that_answers_badly_is_not_disabled"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_no_failure_path_publishes_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
+      "nom": "test_a_retried_measurement_carries_the_same_fingerprints"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_content_fault_is_not_an_outage.py",
       "nom": "test_the_published_cause_vocabulary_is_unchanged"
     },
     {
@@ -5106,6 +5762,46 @@
     {
       "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
       "nom": "test_et_aucune_reduction_ne_le_rapproche"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_catalogue_muet_mais_execution_observee_vaut_healthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_le_champ_model_served_ne_ment_pas"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_un_modele_reellement_declare_reste_healthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_absent_du_catalogue_et_rien_d_observe_reste_degraded"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_une_reussite_trop_ancienne_ne_compte_pas"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_une_reussite_sur_un_AUTRE_modele_ne_vaut_rien"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_la_meme_reussite_vaut_pour_SON_modele"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_endpoint_injoignable_reste_unhealthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_aucune_route_reste_unhealthy"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
+      "nom": "test_liste_illisible_reste_degraded"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_judge_health_probe_alias.py",
@@ -5129,7 +5825,255 @@
     },
     {
       "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_json_object_without_a_score_key_is_not_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_absent_score_key_is_not_published_as_zero"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_non_object_json_is_not_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_blank_input_is_not_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_blank_input_names_no_model"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_every_return_path_states_whether_the_judge_ran"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_a_real_score_is_still_measured"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_a_genuine_zero_is_still_measured"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
       "nom": "test_legacy_result_object_keeps_the_model_used_predicate"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_a_measured_signal_reports_how_it_was_produced"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_an_unmeasured_signal_keeps_its_target_but_names_no_model"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_the_fingerprint_does_not_depend_on_the_api_key"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_the_fingerprint_changes_with_the_model"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_the_provenance_leaks_no_secret_and_no_text"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_judge_measured_is_an_execution_fact.py",
+      "nom": "test_latency_is_absent_exactly_when_no_call_was_issued"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_desactive_le_module_ne_construit_rien_et_ne_compte_rien"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_la_premiere_fenetre_emet_toujours_et_le_dit"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_une_fenetre_identique_n_emet_rien"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_chaque_cause_de_changement_est_nommee"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_la_resolution_de_stabilite_est_une_resolution_pas_un_seuil_de_decision"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_la_sequence_est_monotone_depuis_un_et_ne_compte_que_les_emissions"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_les_quatre_niveaux_sont_la_y_compris_les_deux_vides"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_aucun_champ_n_impose_une_politique_d_intervention"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_la_decision_est_etiquetee_provisoire_sans_exception"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_le_reason_constant_n_est_PAS_recopie_dans_le_signal"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_l_identite_de_flux_est_la_meme_sur_tous_les_signaux"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_la_mesure_est_recopiee_sans_etre_recalculee"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_une_fenetre_vide_ne_fabrique_aucune_valeur"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l4_signal_intra_generation.py",
+      "nom": "test_le_nom_de_l_evenement_est_celui_de_la_branche_historique"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_resilience_du_client_de_coherence.py",
+      "nom": "test_le_client_est_remplace_AU_SEUIL_et_pas_avant"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_resilience_du_client_de_coherence.py",
+      "nom": "test_une_reussite_remet_le_compteur_a_zero"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_resilience_du_client_de_coherence.py",
+      "nom": "test_aucune_valeur_fabriquee_et_aucun_rejeu"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_resilience_du_client_de_coherence.py",
+      "nom": "test_la_resilience_n_empeche_pas_de_mesurer_quand_l_hote_va_bien"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_resilience_du_client_de_coherence.py",
+      "nom": "test_recuperation_APRES_remplacement_le_canal_remesure"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_resilience_du_client_de_coherence.py",
+      "nom": "test_endurance_trois_cycles_degrade_puis_sain"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_resilience_du_client_de_coherence.py",
+      "nom": "test_la_resilience_est_declaree_NON_QUALIFIEE_contre_RUNTIME_EXT_30"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_un_defaut_de_contenu_n_est_pas_une_panne.py",
+      "nom": "test_un_vecteur_degenere_ne_compte_pas_comme_une_panne_d_appel"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_un_defaut_de_contenu_n_est_pas_une_panne.py",
+      "nom": "test_une_panne_d_APPEL_continue_de_compter"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_un_defaut_de_contenu_n_est_pas_une_panne.py",
+      "nom": "test_la_regle_du_temoin_est_toujours_ECRITE_dans_sa_docstring"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l7_un_defaut_de_contenu_n_est_pas_une_panne.py",
+      "nom": "test_toute_reprise_est_nommee_RESILIENCE_et_jamais_CORRECTION"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_TOUS_les_scripts_du_chantier_s_IMPORTENT"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_controle_attrape_une_clef_plantee"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_controle_attrape_un_en_tete_d_autorisation"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_controle_attrape_un_contenu_long_mais_pas_une_explication"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_controle_attrape_un_hote_non_local_et_une_ligne_illisible"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_controle_ne_PLANTE_pas_sur_un_json_indente"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_un_txt_n_est_pas_du_JSONL_mais_reste_balaye_pour_les_secrets"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_filet_repare_une_passe_interrompue_et_se_tait_sinon"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_filet_VERIFIE_vraiment_la_restauration_par_empreinte"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_filet_refuse_de_conclure_sur_une_mutation_NON_appliquee"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_la_sentinelle_voit_un_retard_quand_la_boucle_est_BLOQUEE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_la_sentinelle_ne_voit_PAS_de_retard_pour_une_attente_RESEAU"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_la_sentinelle_vide_sa_fenetre_et_borne_sa_memoire"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_journal_du_banc_BORNE_sa_memoire"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_un_appel_sans_evenement_de_transport_se_DECLARE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_les_sondes_de_ressources_ne_rendent_jamais_un_zero_SILENCIEUX"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_les_ressources_d_un_AUTRE_processus_se_lisent_ou_se_declarent_illisibles"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_les_sondes_SYSTEME_annoncent_leur_plateforme_et_ne_mentent_pas"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_contrat_NON_WINDOWS_des_sondes_est_garde_DEPUIS_Windows"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_l_analyse_retient_le_segment_le_plus_LONG_et_jamais_la_somme"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_l_analyse_refuse_de_lire_une_non_reproduction_comme_une_REFUTATION"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_port_compte_est_DEDUIT_de_l_hote_et_jamais_ecrit_en_dur"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_l8_le_banc_d_endurance_tient_ses_promesses.py",
+      "nom": "test_le_banc_ecrit_le_segment_et_la_limite_de_forme"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_les_deux_routes_honorent_la_meme_configuration.py",
@@ -5216,6 +6160,22 @@
       "nom": "test_parse_invalid_returns_empty_dict"
     },
     {
+      "fichier": "govern-v3/tests/test_core/test_llama_judge.py",
+      "nom": "test_default_base_url_hits_ollama"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_llama_judge.py",
+      "nom": "test_custom_base_url_hits_llama_provider"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_llama_judge.py",
+      "nom": "test_llama_markdown_response_still_parses"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_llama_judge.py",
+      "nom": "test_unparseable_response_falls_back_safely"
+    },
+    {
       "fichier": "govern-v3/tests/test_core/test_measurement_surface_is_versioned.py",
       "nom": "test_the_published_numbers_match_the_locked_version"
     },
@@ -5265,11 +6225,71 @@
     },
     {
       "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_2_blank_input_issues_no_call_and_says_so"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_2_a_measured_signal_really_called_somebody"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_3_no_response_is_never_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_4_an_http_error_is_never_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_5_an_unparsable_answer_is_never_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_6_valid_json_that_is_not_an_object_is_never_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_7_an_object_without_a_recognised_score_key_is_not_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_7_the_historical_alias_is_still_a_recognised_key"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_7_one_call_two_signals_and_only_one_present"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_8_a_score_key_holding_a_non_number_is_not_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_8_a_numeric_string_IS_coerced_and_stays_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_8_a_genuine_zero_is_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
       "nom": "test_9_the_fallback_result_is_not_a_measurement"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
       "nom": "test_9_a_bare_constructor_is_not_a_measurement"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_every_cause_produced_is_a_cause_we_publish"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_an_unmeasured_signal_keeps_its_target_but_names_no_model"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_measurement_truth_contract.py",
+      "nom": "test_no_published_field_carries_a_number_for_an_unmeasured_signal"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_moderation_prompt_350.py",
@@ -5664,6 +6684,54 @@
       "nom": "test_peek_with_model_hint"
     },
     {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_empty_response_returns_neutral"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_empty_api_key_returns_neutral"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_empty_context_returns_neutral"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_all_blank_context_returns_neutral"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_happy_path_picks_max_score"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_below_threshold_not_grounded"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_max_docs_cap_truncates_request"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_http_500_returns_unavailable"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_unauthorized_returns_unavailable"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_empty_results_returns_unavailable"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_malformed_items_are_skipped"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_rag_judge.py",
+      "nom": "test_index_remapping_handles_reordered_results"
+    },
+    {
       "fichier": "govern-v3/tests/test_core/test_signal_provenance_is_consistent.py",
       "nom": "test_every_published_signal_has_an_entry"
     },
@@ -5836,6 +6904,22 @@
       "nom": "test_the_fallback_model_has_no_hardcoded_default"
     },
     {
+      "fichier": "govern-v3/tests/test_core/test_the_failover_asks_for_a_model_somebody_serves.py",
+      "nom": "test_the_fallback_asks_for_the_primarys_model"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_the_failover_asks_for_a_model_somebody_serves.py",
+      "nom": "test_an_explicit_fallback_model_still_wins"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_the_failover_asks_for_a_model_somebody_serves.py",
+      "nom": "test_both_judges_down_names_the_model_actually_asked_for"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_the_failover_asks_for_a_model_somebody_serves.py",
+      "nom": "test_the_primary_is_still_preferred_when_it_answers"
+    },
+    {
       "fichier": "govern-v3/tests/test_core/test_the_version_guard_actually_detects_a_change.py",
       "nom": "test_the_untouched_surface_equals_the_lock"
     },
@@ -5898,6 +6982,22 @@
     {
       "fichier": "govern-v3/tests/test_core/test_ungrounded.py",
       "nom": "test_empty_input"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_ungrounded.py",
+      "nom": "test_returns_empty_on_no_api_key"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_ungrounded.py",
+      "nom": "test_returns_empty_on_empty_response"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_ungrounded.py",
+      "nom": "test_returns_empty_on_empty_rag_context"
+    },
+    {
+      "fichier": "govern-v3/tests/test_core/test_ungrounded.py",
+      "nom": "test_filters_out_non_string_docs"
     },
     {
       "fichier": "govern-v3/tests/test_core/test_unmeasured_coherence_does_not_credit_g.py",
@@ -6276,6 +7376,66 @@
       "nom": "test_0_l_extracteur_voit_reellement_le_texte_du_document"
     },
     {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_un_contrat_emis_est_VALIDE_par_la_route"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_la_route_ne_demande_AUCUNE_authentification"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_un_request_id_inconnu_rend_404"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_la_LIGNE_SOURCE_disparue_ne_rend_PLUS_la_preuve_invalide"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_une_charge_CORROMPUE_ne_rend_jamais_500"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_une_charge_ILLISIBLE_ne_rend_jamais_500"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_la_route_verifie_la_charge_SIGNEE_et_non_une_reprojection"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_APIREM069_un_champ_RETENU_altere_est_INVISIBLE_au_diagnostic"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_la_ROUTE_distingue_une_panne_d_instrument_d_une_preuve_fausse"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_D1_sur_la_ROUTE_aucune_cle_du_tout_n_accuse_pas_le_document"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_D3_sur_la_ROUTE_une_charge_imbriquee_ne_rend_pas_500"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_I_la_LIAISON_par_identity_request_id_est_gardee_sur_la_ROUTE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_I_un_jeton_ILLISIBLE_est_juge_par_la_VRAIE_lecture_de_kid"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_I_contre_epreuve_une_AUTRE_cle_lisible_reste_non_applicable"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem001_la_route_publique_de_verification.py",
+      "nom": "test_I_un_jeton_ANCIEN_sans_revendication_ne_lie_RIEN_sur_la_ROUTE"
+    },
+    {
       "fichier": "govern-v3/tests/test_rgc/test_apirem001_verification_de_la_charge_signee.py",
       "nom": "test_la_charge_signee_du_livrable_V1_se_recalcule_a_SON_empreinte"
     },
@@ -6418,6 +7578,26 @@
     {
       "fichier": "govern-v3/tests/test_rgc/test_apirem001_verification_de_la_charge_signee.py",
       "nom": "test_les_DIX_raisons_sont_toutes_ATTEIGNABLES"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem003_une_reemission_divergente_est_refusee.py",
+      "nom": "test_meme_charge_IDEMPOTENCE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem003_une_reemission_divergente_est_refusee.py",
+      "nom": "test_charge_DIVERGENTE_est_refusee_et_l_original_est_INTACT"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem003_une_reemission_divergente_est_refusee.py",
+      "nom": "test_la_LECTURE_par_empreinte_rend_le_contrat_DEMANDE"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem003_une_reemission_divergente_est_refusee.py",
+      "nom": "test_une_AUTRE_observation_n_est_jamais_concernee"
+    },
+    {
+      "fichier": "govern-v3/tests/test_rgc/test_apirem003_une_reemission_divergente_est_refusee.py",
+      "nom": "test_le_dispositif_d_identite_distincte_n_est_PAS_active"
     },
     {
       "fichier": "govern-v3/tests/test_rgc/test_apirem011_030_le_lot1.py",
@@ -6813,6 +7993,62 @@
     },
     {
       "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_first_write_is_reported_as_inserted"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_distinct_request_ids_each_insert"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_identical_retry_is_reported_as_already_exists"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_identical_retry_writes_no_duplicate_and_does_not_raise"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_identical_retry_still_counts_as_persisted"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_divergent_payload_is_reported_as_divergent"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_divergent_payload_is_never_reported_as_persisted"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_divergent_payload_does_not_overwrite_the_stored_row"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_divergent_payload_is_logged_as_an_error"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_conflict_never_logs_a_successful_save"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_nominal_write_does_log_a_successful_save"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_returning_distinguishes_insert_from_conflict"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_injected_session_branch_reports_inserted"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
+      "nom": "test_injected_session_branch_raises_on_duplicate"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_on_conflict_is_not_a_write.py",
       "nom": "test_streaming_derives_log_persisted_from_the_outcome"
     },
     {
@@ -6825,6 +8061,26 @@
     },
     {
       "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_save_log_writes_on_sqlite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_saved_row_is_readable_back"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_save_log_sql_uses_no_backend_specific_function"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_created_at_is_filled_by_the_server_default"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_timestamp_column_keeps_the_python_value_it_is_given"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
       "nom": "test_the_model_still_declares_the_server_default"
     },
     {
@@ -6833,7 +8089,71 @@
     },
     {
       "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_sqlite_really_lacks_now_but_has_current_timestamp"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_identical_retry_is_idempotent_on_sqlite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_divergent_payload_is_detected_on_sqlite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_distinct_request_ids_both_insert_on_sqlite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_no_false_saved_log_on_sqlite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_nominal_write_still_logs_saved_on_sqlite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_returning_under_on_conflict_still_discriminates_on_sqlite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
+      "nom": "test_injected_session_branch_writes_on_sqlite"
+    },
+    {
+      "fichier": "govern-v3/tests/test_storage/test_save_log_is_backend_portable.py",
       "nom": "test_usage_events_inserts_are_still_postgres_only"
+    },
+    {
+      "fichier": "tests/test_admin_credit_reactivation.py",
+      "nom": "test_credit_with_reactivate_restores_account_and_keys"
+    },
+    {
+      "fichier": "tests/test_admin_credit_reactivation.py",
+      "nom": "test_same_idempotency_key_credits_once"
+    },
+    {
+      "fichier": "tests/test_admin_credit_reactivation.py",
+      "nom": "test_distinct_refs_credit_twice"
+    },
+    {
+      "fichier": "tests/test_admin_credit_reactivation.py",
+      "nom": "test_admin_suspension_is_detected"
+    },
+    {
+      "fichier": "tests/test_admin_credit_reactivation.py",
+      "nom": "test_admin_suspension_then_restore_then_quota_is_not_administrative"
+    },
+    {
+      "fichier": "tests/test_admin_credit_reactivation.py",
+      "nom": "test_audit_of_another_account_does_not_leak"
+    },
+    {
+      "fichier": "tests/test_admin_credit_reactivation.py",
+      "nom": "test_credit_alone_does_not_reactivate"
+    },
+    {
+      "fichier": "tests/test_admin_credit_reactivation.py",
+      "nom": "test_reactivation_never_touches_revoked_keys"
     },
     {
       "fichier": "tests/test_affiliate.py",
@@ -6900,6 +8220,50 @@
       "nom": "test_this_module_still_defines_no_divisor_of_its_own"
     },
     {
+      "fichier": "tests/test_auth_flow.py",
+      "nom": "test_register_rejects_without_accept_terms"
+    },
+    {
+      "fichier": "tests/test_auth_flow.py",
+      "nom": "test_register_rejects_weak_password"
+    },
+    {
+      "fichier": "tests/test_auth_flow.py",
+      "nom": "test_full_registration_flow"
+    },
+    {
+      "fichier": "tests/test_auth_flow.py",
+      "nom": "test_login_rate_limit"
+    },
+    {
+      "fichier": "tests/test_billing_checkout.py",
+      "nom": "test_checkout_requires_auth"
+    },
+    {
+      "fichier": "tests/test_billing_checkout.py",
+      "nom": "test_checkout_below_minimum_rejected"
+    },
+    {
+      "fichier": "tests/test_billing_checkout.py",
+      "nom": "test_checkout_zero_amount_rejected_by_pydantic"
+    },
+    {
+      "fichier": "tests/test_billing_webhook_signature.py",
+      "nom": "test_webhook_rejects_missing_signature_header"
+    },
+    {
+      "fichier": "tests/test_billing_webhook_signature.py",
+      "nom": "test_webhook_rejects_tampered_body"
+    },
+    {
+      "fichier": "tests/test_billing_webhook_signature.py",
+      "nom": "test_webhook_rejects_wrong_secret"
+    },
+    {
+      "fichier": "tests/test_billing_webhook_signature.py",
+      "nom": "test_webhook_accepts_correct_signature_for_unhandled_event"
+    },
+    {
       "fichier": "tests/test_cgs_date_and_conservation_scope.py",
       "nom": "test_the_date_is_a_setting_not_a_constant"
     },
@@ -6926,6 +8290,10 @@
     {
       "fichier": "tests/test_cgs_date_and_conservation_scope.py",
       "nom": "test_a_reader_never_sees_the_placeholder"
+    },
+    {
+      "fichier": "tests/test_cgs_date_and_conservation_scope.py",
+      "nom": "test_endpoint_reports_in_force_separately_from_readable"
     },
     {
       "fichier": "tests/test_cgs_date_and_conservation_scope.py",
@@ -7120,12 +8488,112 @@
       "nom": "test_the_response_schema_can_report_what_was_retained"
     },
     {
+      "fichier": "tests/test_e02_purge_end_to_end.py",
+      "nom": "test_le_cycle_entier_observe_en_base_et_aux_frontieres"
+    },
+    {
+      "fichier": "tests/test_e02_purge_end_to_end.py",
+      "nom": "test_la_connexion_est_refusee_apres_purge"
+    },
+    {
+      "fichier": "tests/test_e02_purge_end_to_end.py",
+      "nom": "test_un_echec_apres_anonymisation_ne_laisse_rien_de_partiel"
+    },
+    {
+      "fichier": "tests/test_e02_purge_end_to_end.py",
+      "nom": "test_une_seconde_purge_est_refusee"
+    },
+    {
+      "fichier": "tests/test_e02_purge_end_to_end.py",
+      "nom": "test_un_compte_actif_ne_peut_pas_etre_purge"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_an_anonymised_account_keeps_no_api_key"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_even_a_revoked_key_is_removed"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_a_pending_password_reset_does_not_survive"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_the_counts_are_reported_not_assumed"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_replaying_it_removes_nothing_more"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_the_invoice_survives_the_dependent_purge"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_the_invoice_is_still_legible_without_the_account"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_the_foreign_key_still_resolves"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_no_password_can_authenticate"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_the_login_route_refuses_the_status_explicitly"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_the_original_address_becomes_free_again"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_purging_again_is_refused_by_the_precondition"
+    },
+    {
       "fichier": "tests/test_e02_purge_endpoint_cascade.py",
       "nom": "test_the_retain_branch_replays_the_cascade"
     },
     {
       "fichier": "tests/test_e02_purge_endpoint_cascade.py",
       "nom": "test_the_delete_branch_is_still_there"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_it_runs_at_all"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_it_counts_an_invoice"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_an_account_with_nothing_does_not_block"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_every_cascading_accounting_table_is_counted"
+    },
+    {
+      "fichier": "tests/test_e02_purge_endpoint_cascade.py",
+      "nom": "test_it_is_read_only"
+    },
+    {
+      "fichier": "tests/test_evpack037_enumeration_en_echec.py",
+      "nom": "test_une_requete_en_echec_LEVE_au_lieu_de_rendre_une_liste_vide"
+    },
+    {
+      "fichier": "tests/test_evpack037_enumeration_en_echec.py",
+      "nom": "test_une_periode_REELLEMENT_vide_rend_toujours_un_releve"
+    },
+    {
+      "fichier": "tests/test_evpack037_enumeration_en_echec.py",
+      "nom": "test_une_requete_qui_ABOUTIT_rend_ses_entrees"
     },
     {
       "fichier": "tests/test_evpack037_enumeration_en_echec.py",
@@ -7248,6 +8716,22 @@
       "nom": "test_several_versions_are_listed_sorted_and_not_collapsed"
     },
     {
+      "fichier": "tests/test_health.py",
+      "nom": "test_health"
+    },
+    {
+      "fichier": "tests/test_health.py",
+      "nom": "test_root"
+    },
+    {
+      "fichier": "tests/test_health.py",
+      "nom": "test_terms_fr"
+    },
+    {
+      "fichier": "tests/test_health.py",
+      "nom": "test_terms_en"
+    },
+    {
       "fichier": "tests/test_identity_and_archive.py",
       "nom": "test_current_identity_is_the_association"
     },
@@ -7290,6 +8774,22 @@
     {
       "fichier": "tests/test_identity_and_archive.py",
       "nom": "test_v2_says_what_the_phase_actually_is"
+    },
+    {
+      "fichier": "tests/test_identity_and_archive.py",
+      "nom": "test_terms_endpoint_serves_a_past_version_on_request"
+    },
+    {
+      "fichier": "tests/test_identity_and_archive.py",
+      "nom": "test_terms_endpoint_refuses_an_unknown_version"
+    },
+    {
+      "fichier": "tests/test_identity_and_archive.py",
+      "nom": "test_terms_version_lists_what_is_available"
+    },
+    {
+      "fichier": "tests/test_identity_and_archive.py",
+      "nom": "test_admin_credit_issues_no_commercial_invoice"
     },
     {
       "fichier": "tests/test_identity_and_archive.py",
@@ -7341,6 +8841,14 @@
     },
     {
       "fichier": "tests/test_migration_0027_on_data.py",
+      "nom": "test_upgrade_freezes_the_historical_issuer_and_moves_nothing_else"
+    },
+    {
+      "fichier": "tests/test_migration_0027_on_data.py",
+      "nom": "test_the_address_comes_from_settings_not_from_the_environment"
+    },
+    {
+      "fichier": "tests/test_migration_0027_on_data.py",
       "nom": "test_the_guard_refuses_once_the_identity_has_been_repointed"
     },
     {
@@ -7350,6 +8858,10 @@
     {
       "fichier": "tests/test_migration_0027_on_data.py",
       "nom": "test_the_guard_is_not_triggered_by_the_real_production_values"
+    },
+    {
+      "fichier": "tests/test_migration_0027_on_data.py",
+      "nom": "test_rendering_survives_a_downgrade"
     },
     {
       "fichier": "tests/test_migration_0027_on_data.py",
@@ -7381,7 +8893,91 @@
     },
     {
       "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_config_publishes_the_flag"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_config_publishes_the_flag_when_on"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_direct_calls_are_refused_when_off"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_turning_autorecharge_OFF_still_works_when_payments_are_off"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_balance_and_history_stay_readable"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_invoices_stay_reachable"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_admin_credit_still_works_when_payments_are_off"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_admin_credit_is_idempotent_over_http"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_exhausted_pilot_is_restored_while_payments_are_off"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_administrative_suspension_survives_a_credit"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
+      "nom": "test_autorecharge_pass_aborts_when_payments_are_off"
+    },
+    {
+      "fichier": "tests/test_payments_disabled.py",
       "nom": "test_background_loop_condition_includes_the_flag"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_signed_webhook_is_processed_and_traced_while_disabled"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_webhook_still_rejects_a_bad_signature_while_disabled"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_webhook_without_secret_refuses_rather_than_trusting"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_two_concurrent_credits_with_one_key_credit_once"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_five_concurrent_credits_with_one_key_still_credit_once"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_concurrent_credits_with_distinct_keys_both_land"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_full_admin_path_revives_an_exhausted_pilot"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_replaying_the_revival_does_not_credit_twice"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_administrative_suspension_is_respected_over_http"
+    },
+    {
+      "fichier": "tests/test_payments_disabled_behaviour.py",
+      "nom": "test_crediting_a_banned_account_without_reactivate_is_allowed"
     },
     {
       "fichier": "tests/test_portal_gmax.py",
@@ -7434,6 +9030,22 @@
     {
       "fichier": "tests/test_sec_api_001_audit_trail_carries_no_credential.py",
       "nom": "test_the_judge_itself_is_not_broken"
+    },
+    {
+      "fichier": "tests/test_sec_api_001_audit_trail_carries_no_credential.py",
+      "nom": "test_a_neomundi_key_can_never_become_the_key_filter"
+    },
+    {
+      "fichier": "tests/test_sec_api_001_audit_trail_carries_no_credential.py",
+      "nom": "test_the_filter_has_exactly_three_possible_shapes"
+    },
+    {
+      "fichier": "tests/test_sec_api_001_audit_trail_carries_no_credential.py",
+      "nom": "test_a_key_from_another_account_is_a_404_not_a_disclosure"
+    },
+    {
+      "fichier": "tests/test_sec_api_001_audit_trail_carries_no_credential.py",
+      "nom": "test_the_filtered_uuid_is_in_every_entry_so_masking_it_is_pointless"
     },
     {
       "fichier": "tests/test_sec_api_001_audit_trail_carries_no_credential.py",
@@ -7550,6 +9162,86 @@
     {
       "fichier": "tests/test_vat_validation.py",
       "nom": "test_stripe_tax_id_type"
+    },
+    {
+      "fichier": "tests/test_vat_validation.py",
+      "nom": "test_validate_skipped_when_flag_off"
+    },
+    {
+      "fichier": "tests/test_vat_validation.py",
+      "nom": "test_validate_not_provided"
+    },
+    {
+      "fichier": "tests/test_vat_validation.py",
+      "nom": "test_validate_invalid_format"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_credit_wallet_creates_balance_and_ledger"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_credit_idempotent_on_external_ref"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_credit_rejects_zero_and_negative"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_debit_no_wallet_raises_not_found"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_debit_below_balance_raises_insufficient"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_debit_happy_path_updates_balance"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_low_balance_alert_fires_below_threshold"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_low_balance_alert_cooldown_blocks_second_fire"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_low_balance_alert_reset_on_recharge"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_low_balance_alert_disabled_when_threshold_zero"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_set_threshold_rejects_negative"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_refund_credits_back_balance"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_refund_returns_none_if_no_wallet"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_suspend_account_flips_active_keys"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_suspend_is_idempotent_when_already_suspended"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_reactivate_on_recharge"
+    },
+    {
+      "fichier": "tests/test_wallet_service.py",
+      "nom": "test_reactivate_no_op_when_not_suspended"
     }
   ]
 }

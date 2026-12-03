@@ -4,8 +4,8 @@
   "composant": "integrations",
   "raison_de_l_absence": null,
   "ce_que_ce_fichier_est": "Les NOMS des cas de test du composant, par fichier. Un nom etablit qu une propriete est nommee et surveillee ; qu elle PASSE est un fait d execution, qui vit dans un run de CI du depot concerne.",
-  "nombre_de_fichiers": 38,
-  "nombre_de_cas": 363,
+  "nombre_de_fichiers": 48,
+  "nombre_de_cas": 517,
   "cas": [
     {
       "fichier": "integrations/adk/tests/test_callbacks.py",
@@ -90,6 +90,62 @@
     {
       "fichier": "integrations/adk/tests/test_callbacks.py",
       "nom": "test_le_paquet_declare_sa_dependance_a_otel_neomundi"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_a_published_count_is_measured_and_submitted"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_the_count_submitted_is_the_providers_number"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_latency_brackets_the_call"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_a_silent_provider_yields_no_measurement"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_a_zero_count_is_refused_not_submitted"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_a_dry_run_opens_no_socket_and_says_so"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_submit_false_computes_without_sending"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_streaming_is_refused_by_name_not_half_measured"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_a_transport_failure_of_ours_does_not_reach_the_host"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_an_unexpected_error_in_our_code_does_not_reach_the_host"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_a_host_failure_is_recorded_and_re_raised_untouched"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_a_malformed_usage_block_is_refused_not_guessed"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_source_type_and_mode_are_not_forwarded_when_unset"
+    },
+    {
+      "fichier": "integrations/agent-framework/tests/test_measurement.py",
+      "nom": "test_source_type_and_mode_are_forwarded_when_given"
     },
     {
       "fichier": "integrations/agent-framework/tests/test_measurement.py",
@@ -700,6 +756,62 @@
       "nom": "test_reassigning_litellm_callbacks_does_not_detach_the_logger"
     },
     {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_a_plain_call_submits_the_model_that_served_it"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_a_streamed_call_submits_the_model_that_served_it"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_an_async_call_submits_the_model_that_served_it"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_an_async_stream_names_the_served_model_even_though_it_is_refused"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_on_a_stream_response_obj_model_is_the_asked_one_and_the_served_name_wins"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_on_a_plain_call_the_two_fields_agree"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_a_provider_that_names_no_model_keeps_the_asked_name"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_a_streamed_call_from_a_provider_that_names_no_model_keeps_the_asked_name"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_served_model_reads_the_path_measured_on_the_bench"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_empty_or_non_string_served_values_are_ignored"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_a_missing_or_broken_path_is_not_an_error"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_a_broken_path_still_measures_under_the_asked_name"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_no_name_at_all_leaves_both_fields_empty"
+    },
+    {
+      "fichier": "integrations/litellm/tests/test_served_model.py",
+      "nom": "test_a_failed_call_reports_the_asked_name_as_asked"
+    },
+    {
       "fichier": "integrations/mlflow/tests/test_examples.py",
       "nom": "test_offline_example_measures_the_call_then_dry_runs"
     },
@@ -902,6 +1014,410 @@
     {
       "fichier": "integrations/mlflow/tests/test_refusals.py",
       "nom": "test_nothing_secret_in_outcomes_tags_or_logs"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "a provider-published count and a latency make a measurable interaction"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "🔴 a missing latency is refused BEFORE the tokens are judged"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "a numeric string latency is accepted; a negative one is not"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "a refused estimate names n8n as the source and carries NO token count"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "🔴 a refusal omits tokenCount entirely rather than reporting zero"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "🔴 nothing found tells the developer about n8n#26302 instead of blaming their wiring"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "when a usage block WAS found, the 26302 hint is not bolted on"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "Declared mode records caller_declared, never provider_published"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "Declared mode substitutes nothing for a bad declaration"
+    },
+    {
+      "fichier": "integrations/n8n/test/decide.test.ts",
+      "nom": "deciding opens no socket and bills nothing -- it is a pure function"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "the provider"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "an absent key stays absent through normalisation"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "a usage block of no known keys is not a usage block"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "the provider"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "the Chat Model sub-node shape response.tokenUsage is found"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "a chain"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "an estimate is reported as an estimate, never as a usage block"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "a real tokenUsage beats an estimate sitting beside it"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "🔴 the search is SHALLOW: a totalTokens buried elsewhere is NOT harvested"
+    },
+    {
+      "fichier": "integrations/n8n/test/locate.test.ts",
+      "nom": "a non-object item yields nothing rather than throwing"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 l"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "l'essai a blanc rend ce qu"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 un champ laisse a zero est OMIS, et ne devient pas une valeur inventee"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 une condition hors domaine est REFUSEE, jamais rabattue sur "
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "un prompt vide est refuse avant tout appel"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 une cle de fournisseur absente est refusee, et le refus la NOMME"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 aucun refus ne recopie la cle du fournisseur"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 `measure"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "les champs du comptage de jetons ne s"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 toute condition offerte par l"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 la cle du fournisseur est sur la CREDENTIAL, pas sur un parametre"
+    },
+    {
+      "fichier": "integrations/n8n/test/node_stream.test.ts",
+      "nom": "🔴 la PREMIERE entree de credential est applicable a CHAQUE operation"
+    },
+    {
+      "fichier": "integrations/n8n/test/runtime.test.ts",
+      "nom": "omis : le champ runtime n est PAS envoye"
+    },
+    {
+      "fichier": "integrations/n8n/test/runtime.test.ts",
+      "nom": "on : runtime vaut true sur le fil"
+    },
+    {
+      "fichier": "integrations/n8n/test/runtime.test.ts",
+      "nom": "off : runtime vaut false sur le fil, et n est PAS avale"
+    },
+    {
+      "fichier": "integrations/n8n/test/runtime.test.ts",
+      "nom": "runtime n ajoute aucun autre champ au corps"
+    },
+    {
+      "fichier": "integrations/n8n/test/runtime.test.ts",
+      "nom": "les gardes existants du corps tiennent avec runtime"
+    },
+    {
+      "fichier": "integrations/n8n/test/runtime.test.ts",
+      "nom": "le tri-etat du nœud se traduit en trois corps distincts"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "le transport rend les quatre niveaux, chacun sous son propre nom"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "🔴 un agregat retenu reste null, il ne devient pas zero"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "un nombre reellement servi est rendu tel quel"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "les deux champs historiques gardent leur nom et leur valeur"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "🔴 le contexte vient de l EN-TETE, pas de ce que l appelant a declare"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "🔴 sans en-tete disponible, l absence est DECLAREE et jamais substituee"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "un en-tete vide est une absence, pas une voie nommee par la chaine vide"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "un corps sans bloc de gouvernance rend des absences, pas des valeurs"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "une liste partiellement typee est refusee EN ENTIER, pas nettoyee"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "un unmeasured_signals en tableau n est pas lu comme une table de causes"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "🔴 aucun champ du signal n impose une politique d intervention"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "un workflow peut brancher sur la decision, sans rien deduire"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "un refus ne porte AUCUNE cle de signal"
+    },
+    {
+      "fichier": "integrations/n8n/test/signal.test.ts",
+      "nom": "submitted() sans signal reste exactement ce qu il etait"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "le corps omet ce qui est inconnu, et ne defaute rien"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "le corps porte le contexte de mesure, donc le bras experimental"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "un prompt vide ou une cle trop courte sont refuses AVANT tout appel"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "une trame coupee par une frontiere de lecture n est pas analysee a moitie"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "les fins de ligne CRLF sont acceptees"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "une trame sans nom d evenement est un "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "🔴 une trame illisible est SIGNALEE, pas avalee"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "les signaux sont recus dans l ordre, et le "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "🔴 le signal est recu AVANT la fin : la preuve est le compte de fragments"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "le tampon survit a un decoupage arbitraire des lectures"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "un flux qui s arrete sans "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "un hote incapable de servir un flux est refuse en le DISANT"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "une erreur HTTP n echoue JAMAIS la cle du fournisseur"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "la route employee est celle du flux gouverne, et la cle voyage en en-tete"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "`never"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "🔴 la condition DECLAREE par l auteur fait cesser la lecture"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "une condition qui ne se produit pas laisse le flux aller au bout"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "🔴 la condition se lit sur "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "un signal sans "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "🔴 le signal du serveur garde "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "la latence de RECEPTION est mesuree, et distincte de l horodatage d emission"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "🔴 un agregat retenu reste "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "🔴 un "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "une charge entierement vide produit des "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "une liste partiellement convertible est refusee EN ENTIER"
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "un "
+    },
+    {
+      "fichier": "integrations/n8n/test/stream.test.ts",
+      "nom": "🔴 `changed"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "the body mirrors the server contract field for field"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "🔴 an absent optional field is OMITTED, not defaulted to zero"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "a non-integer or negative token count is rejected before any call"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "a negative or non-finite latency is rejected before any call"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "a zero token count is allowed by the wire contract but never produced by decide()"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "a successful submission reports the request_id and the measurement version"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "🔴 the key travels in the X-API-Key header, never in the URL"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "🔴 an HTTP error never echoes the key back"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "a 2xx body that is not JSON is a transport error, not a silent success"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "a base URL without a scheme is refused before the call"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "a network failure becomes a TransportError carrying no key"
+    },
+    {
+      "fichier": "integrations/n8n/test/submit.test.ts",
+      "nom": "🔴 the request carries an AbortSignal, and no timer global is used"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "the provider total is used literally"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "with no total, the two published halves are summed -- and nothing else is"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "n8n"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "a refused estimate does not leak its number into the result"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "no usage of any kind is a different refusal from a refused estimate"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "🔴 n8n#43273: completionTokens 0 is refused EVEN WITH a positive total"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "a prompt-only usage block reconstitutes nothing"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "an empty usage object is not a measurement of zero"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "positiveInt refuses booleans, floats, negatives, zero and strings"
+    },
+    {
+      "fichier": "integrations/n8n/test/tokens.test.ts",
+      "nom": "a total that is not a positive integer falls through to the halves"
     },
     {
       "fichier": "integrations/openai-agents/tests/test_examples.py",
@@ -1350,6 +1866,106 @@
     {
       "fichier": "integrations/otel/tests/test_refusals.py",
       "nom": "test_construction_refuses_a_missing_client"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_every_published_denial_is_refused"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_a_quotation_or_a_neighbour_is_not_a_denial"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_paragraphs_join_across_the_line_break_the_defect_always_had"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_published_and_coherent_passes"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_published_but_the_page_denies_it_is_refused"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_prose_is_not_a_copyable_install"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_an_unpublished_package_is_left_to_check_install_honesty"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_a_missing_project_url_is_refused"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_a_wrong_project_url_is_refused"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_the_long_description_is_read_from_the_body"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_the_long_description_is_also_read_from_the_header"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_dist_reads_both_distributions"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_the_package_name_comes_from_pyproject_not_the_manifest"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_a_missing_or_broken_pyproject_is_not_an_exception"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_check_dist_holds_when_the_registry_cannot_be_imported"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_dist_refuses_a_distribution_that_denies_the_index"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_only_installable_versions_count"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_a_version_ahead_of_the_index_is_a_release_window_not_a_defect"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_a_manifest_that_went_backwards_is_refused"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_release_keys_order_this_librarys_versions"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_a_served_page_that_denies_publication_is_refused"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_a_missing_project_is_refused"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_no_answer_is_not_a_verdict"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_drift_alone_is_not_refused"
+    },
+    {
+      "fichier": "tools/test_check_pypi_consistency.py",
+      "nom": "test_every_lookup_goes_through_urlopen_and_a_failure_is_none"
     },
     {
       "fichier": "tools/test_check_release.py",
