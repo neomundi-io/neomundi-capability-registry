@@ -78,7 +78,7 @@ RACINE_TEMOINS: Path = Path(__file__).resolve().parents[2] / "temoins"
 #: ⚠ Elle etait recopiee dans quatre etapes de CI. Une migration obligeait a
 #: retrouver quatre endroits, et en oublier un aurait charge l ANCIENNE matrice
 #: en silence -- une matrice qui parait simplement plus modeste.
-VERSION_EN_SERVICE: str = "2026-12-01"
+VERSION_EN_SERVICE: str = "2026-12-03"
 
 
 def racine_en_service() -> Path:
@@ -769,12 +769,45 @@ def charger(
         # armee, pas exercee, et une etape de CI verifie qu aucune topologie ne
         # la declare.
         if preuves["verification_autonome"] == "demontre":
+            releve_rgc = references.get("verification_rgc")
             _exiger(
-                bool(references.get("verification_rgc")),
+                bool(releve_rgc),
                 f"{identifiant} : declare une verification autonome DEMONTREE "
                 "sans relever de contrat RGC. 🔴 `EVPACK-040` gele l emission "
                 "du contrat : une observation relue avec une cle n est pas "
                 "verifiable par un tiers sans cle.",
+            )
+            # 🔴 ET le relevé doit TENIR. Jusqu ici la porte ne verifiait que la
+            # PRESENCE du champ : un chemin fantaisiste, ou un relevé dont les
+            # criteres echouent, l aurait franchie. Un champ present ne tient
+            # rien -- c est la meme faute qu une facette sans temoin, un cran
+            # plus bas.
+            #
+            # ⚠ `depot.phase` confronte chaque critere aux `records` de la copie
+            # a l octet, exactement comme pour une phase d execution. Aucun
+            # second mecanisme : le meme.
+            assert releve_rgc is not None  # noqa: S101 -- `_exiger` a deja refuse
+            fichier_rgc = str(releve_rgc.get("fichier") or "")
+            criteres = [str(p) for p in (releve_rgc.get("criteres") or [])]
+            _exiger(
+                bool(criteres),
+                f"{identifiant} : `verification_rgc` cite {fichier_rgc!r} sans "
+                "nommer de critere. 🔴 Citer un relevé sans nommer ce qu on y "
+                "lit, c est s adosser a son titre.",
+            )
+            echoues = [
+                p.phase
+                for p in (
+                    depot.phase(identifiant, fichier_rgc, nom) for nom in criteres
+                )
+                if not p.soumise
+            ]
+            _exiger(
+                not echoues,
+                f"{identifiant} : {len(echoues)} critere(s) de verification "
+                f"autonome ne sont PAS satisfaits dans {fichier_rgc} -- "
+                f"{echoues}. Un verdict porte malgre un critere en echec serait "
+                "une qualification de complaisance.",
             )
         # Une persistance demontree demande une relecture, et pas l inverse :
         # une relecture EST la facon dont on etablit la persistance.

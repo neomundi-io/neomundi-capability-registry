@@ -1,0 +1,19 @@
+{
+ "proof": "verification_autonome",
+ "dry_run": false,
+ "topologie": "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR",
+ "verdict": "non_qualifie",
+ "records": [
+  {
+   "phase": "verificateur independant sans FAIL",
+   "submitted": true,
+   "status": "critere_satisfait"
+  },
+  {
+   "phase": "falsifications refusees",
+   "submitted": false,
+   "status": "critere_non_satisfait"
+  }
+ ],
+ "⚠": "RELEVE FABRIQUE pour une contre-epreuve. Un critere y ECHOUE a dessein : la porte doit refuser une facette `demontre` adossee a lui."
+}

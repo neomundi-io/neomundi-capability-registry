@@ -307,6 +307,24 @@
    "octets": 5021,
    "etablit": "les octets sont ceux du commit cite",
    "n_etablit_pas": "que la campagne soit reproductible, ni que le releve soit un echantillon"
+  },
+  {
+   "fichier": "preuves/otel.verification_autonome_20261203.json",
+   "sorte": "copie_a_l_octet",
+   "depot_source": "neomundi-io/neomundi-evidence-gateway",
+   "chemin_source": "verifier/qualification/releves/otel.verification_autonome_20261203.json",
+   "sha256": "612774b32635664c2628e527d4d09f96fada2a56b08175a3cf9d0ff143396f27",
+   "octets": 4136,
+   "etablit": "les octets sont ceux du commit cite, et les six criteres de verification autonome y sont `submitted`",
+   "n_etablit_pas": "🔴 ni l exactitude METROLOGIQUE des mesures -- une signature valide sur un decompte faux reste valide -- ni la validite JURIDIQUE des correspondances, ni l ancrage de la COMPOSITION du dossier : sans attestation detachee, une observation RETIREE laisse les autres signatures valides."
   }
- ]
+ ],
+ "source_des_verifications": {
+  "depot": "neomundi-io/neomundi-evidence-gateway",
+  "visibilite": "prive",
+  "ref": "main",
+  "commit": "e7565a41fa5edb8b6e4c91c180fb08a82aab3e6d",
+  "pourquoi": "🔴 Les releves de VERIFICATION AUTONOME ne viennent pas du meme depot que les releves d EXECUTION. Une execution est produite par une integration ; une verification est produite par le verificateur PUBLIC, sur un dossier assemble par un troisieme depot. Trois roles, et la provenance doit le dire -- sinon on citerait un commit d integration pour un relevé qu il ne contient pas.",
+  "⚠": "🔴 Le commit epingle a ete corrige DEUX fois, et les deux motifs comptent. (1) dad5593 portait un releve que le chargeur de cette matrice REFUSE : ses records n avaient pas de `status`. (2) afbf09f le corrigeait mais n a pas ete emporte par la fusion -- la vue PR de GitHub affichait encore la premiere tete, et le squash a fusionne celle-la. Le commit epingle est desormais sur `main`, et c est la seule reference qui ne peut pas rester orpheline."
+ }
 }

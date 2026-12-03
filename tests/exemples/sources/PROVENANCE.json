@@ -42,6 +42,15 @@
    "octets": 5875,
    "etablit": "les octets sont ceux de sources/",
    "n_etablit_pas": "🔴 RIEN : c est un essai a blanc, present ICI pour que le contre-exemple `temoin-sur-un-dry-run` ait quelque chose a citer"
+  },
+  {
+   "fichier": "preuves/contre-epreuve.verification_aux_criteres_en_echec.json",
+   "sorte": "fabrique_pour_contre_epreuve",
+   "chemin_source": "(aucun -- fabrique dans ce depot)",
+   "sha256": "19a0434b592ea2ed50413989efe363f8914502ea4112f1d84367ba1c844be49e",
+   "octets": 525,
+   "etablit": "qu une facette `demontre` adossee a un critere EN ECHEC est refusee",
+   "n_etablit_pas": "aucune execution reelle -- ce relevé est fabrique"
   }
  ]
 }
