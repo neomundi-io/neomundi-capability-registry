@@ -322,9 +322,9 @@
  "source_des_verifications": {
   "depot": "neomundi-io/neomundi-evidence-gateway",
   "visibilite": "prive",
-  "ref": "qualification/verification-autonome-otel-20261203",
-  "commit": "afbf09f89dde402fcaa672bb59d25980ceeeef70",
+  "ref": "main",
+  "commit": "e7565a41fa5edb8b6e4c91c180fb08a82aab3e6d",
   "pourquoi": "🔴 Les releves de VERIFICATION AUTONOME ne viennent pas du meme depot que les releves d EXECUTION. Une execution est produite par une integration ; une verification est produite par le verificateur PUBLIC, sur un dossier assemble par un troisieme depot. Trois roles, et la provenance doit le dire -- sinon on citerait un commit d integration pour un relevé qu il ne contient pas.",
-  "⚠": "🔴 Le commit epingle a ete AVANCE une fois, et c est voulu : le chargeur de cette matrice a refuse la premiere version du releve, qui ne portait pas de `status` sur ses records. Le releve a ete REGENERE par son programme -- jamais retouche a la main -- donc son empreinte a change. Le commit dad5593 ne doit PAS etre cite : son releve est celui que le chargeur refuse."
+  "⚠": "🔴 Le commit epingle a ete corrige DEUX fois, et les deux motifs comptent. (1) dad5593 portait un releve que le chargeur de cette matrice REFUSE : ses records n avaient pas de `status`. (2) afbf09f le corrigeait mais n a pas ete emporte par la fusion -- la vue PR de GitHub affichait encore la premiere tete, et le squash a fusionne celle-la. Le commit epingle est desormais sur `main`, et c est la seule reference qui ne peut pas rester orpheline."
  }
 }
