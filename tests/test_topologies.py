@@ -112,19 +112,68 @@ def test_un_refus_est_un_fait_et_non_une_absence(matrice) -> None:
         assert all(p.statut for p in topologie.phases), topologie.identifiant
 
 
-def test_AUCUNE_topologie_ne_declare_une_verification_autonome(matrice) -> None:
-    """🔴 `EVPACK-040` gele l emission du contrat RGC.
+def test_une_verification_autonome_DEMONTREE_est_adossee_a_son_releve(matrice) -> None:
+    """🔴 MIS A JOUR le 2026-12-03, avec la preuve -- et non supprime.
 
-    Le jour ou l emission reprend et qu une topologie l etablit, CE test doit
-    etre MIS A JOUR avec la preuve -- pas supprime. Une observation relue avec
-    une cle n est pas verifiable par un tiers sans cle.
+    La version precedente de ce test exigeait qu AUCUNE topologie ne declare
+    une verification autonome, parce que `EVPACK-040` gelait l emission du
+    contrat RGC. Sa docstring prescrivait : « le jour ou l emission reprend et
+    qu une topologie l etablit, CE test doit etre MIS A JOUR avec la preuve --
+    pas supprime. » C est ce jour.
+
+    🔴 CE QUI A ETE MESURE. Le gel portait sur l EMISSION : les observations
+    emises AVANT le gel portent toujours leur contrat. Quatre `request_id` de
+    `TOPO-OTEL-INTERACTION-DECLAREE`, du 2026-11-26, rendent HTTP 200 sur la
+    route PUBLIQUE `GET /v1/rgc/verify/{id}` avec `valid`, `signature_valid` et
+    `payload_hash_match` vrais -- la ou les observations du 2026-12-01 rendent
+    404. La difference n est pas l integration : c est la DATE.
+
+    ⚠ Ce test n affirme plus un etat du monde -- « aucune » -- mais une
+    RELATION : toute topologie qui declare `demontre` doit etre adossee a un
+    relevé dont les criteres sont nommes. Un etat du monde perime ; une
+    relation tient.
     """
-    pretendues = [
-        t.identifiant
-        for t in matrice.topologies
+    demontrees = [
+        t for t in matrice.topologies
         if t.preuves["verification_autonome"] == "demontre"
     ]
-    assert not pretendues, pretendues
+    # 🔴 Au moins une, sinon le garde du chargeur est ARME et jamais EXERCE --
+    # et un controle qui n eprouve rien ressemble a un controle qui tient.
+    assert demontrees, (
+        "aucune topologie ne declare une verification autonome : le garde du "
+        "chargeur n est plus exerce par le corpus en service"
+    )
+    for topologie in demontrees:
+        references = topologie.brut["references"]
+        releve = references.get("verification_rgc")
+        assert releve, f"{topologie.identifiant} : `demontre` sans relevé"
+        assert releve.get("criteres"), (
+            f"{topologie.identifiant} : relevé cite sans critere nomme -- "
+            "s adosser au titre d un relevé n est pas s adosser a son contenu"
+        )
+        # 🔴 L INVARIANT QUE RIEN NE GARDAIT. Une verification autonome
+        # DEMONTREE alors que l integrite ou l authenticite resteraient
+        # `non_teste` serait incoherente : c est la MEME epreuve qui etablit que
+        # les octets sont ceux qui ont ete empreints et que leur origine tient
+        # contre une cle externe. Les declarer separement laisserait croire
+        # qu une verification par un tiers peut exister sans integrite.
+        for facette in ("integrite", "authenticite"):
+            assert topologie.preuves[facette] == "demontre", (
+                f"{topologie.identifiant} : `verification_autonome` vaut "
+                f"`demontre` et `{facette}` vaut "
+                f"{topologie.preuves[facette]!r} -- la meme epreuve etablit les "
+                "trois, et les dissocier serait annoncer une verification sans "
+                "integrite"
+            )
+        # ⚠ Et la reserve doit etre ECRITE : une facette `demontre` qu on cite
+        # sans ses limites se lit comme une garantie de conformite.
+        # ⚠ Dans le BRUT : `topologie.preuves` est filtre sur les facettes
+        # declarees, et `note` n en est pas une. Le chercher la rendait ce
+        # controle faussement rouge sur une note pourtant presente.
+        note = (topologie.brut.get("preuves") or {}).get("note") or ""
+        assert "N ETABLIT PAS" in note.upper(), (
+            f"{topologie.identifiant} : facette `demontre` sans reserve ecrite"
+        )
 
 
 def test_une_persistance_demontree_est_toujours_adossee_a_une_relecture(matrice) -> None:
@@ -259,6 +308,10 @@ CONTRE_EXEMPLES: tuple[tuple[str, str], ...] = (
     ("absence-qui-parait-disponible", "parait disponible devient un zero"),
     ("persistance-sans-relecture", "seule la relecture l etablit"),
     ("verification-autonome-pretendue", "sans relever de contrat RGC"),
+    # 🔴 Ajoute le 2026-12-03 : jusque-la la porte ne verifiait que la
+    # PRESENCE du champ `verification_rgc`. Un relevé cite dont un critere
+    # ECHOUE la franchissait -- un champ present ne tient rien.
+    ("verification-rgc-aux-criteres-en-echec", "qualification de complaisance"),
     ("perimetre-vide", "se lit comme un etat general"),
     ("identifiants-en-double", "identifiants en double"),
     ("facette-de-preuve-manquante", "hors du domaine ferme"),

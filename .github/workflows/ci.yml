@@ -295,12 +295,22 @@ jobs:
                   assert reelles >= 1, i.slug
           "
 
-      # 🔴 `EVPACK-040`. Aucune topologie ne declare une verification autonome.
-      # Le jour ou l emission du contrat RGC reprend et qu une topologie
-      # l etablit, cette etape doit etre MISE A JOUR avec la preuve -- pas
-      # supprimee. Une observation relue AVEC une cle n est pas verifiable par
-      # un tiers SANS cle.
-      - name: aucune topologie ne pretend a une verification autonome
+      # 🔴 MISE A JOUR le 2026-12-03, AVEC la preuve -- et non supprimee, comme
+      # la version precedente de ce commentaire le prescrivait. Elle exigeait
+      # qu AUCUNE topologie ne declare une verification autonome, parce que
+      # EVPACK-040 gelait l EMISSION du contrat RGC.
+      #
+      # Ce qui a ete mesure : le gel portait sur l emission, pas sur les
+      # contrats deja emis. Les quatre observations du 2026-11-26 de
+      # TOPO-OTEL-INTERACTION-DECLAREE rendent HTTP 200 sur la route PUBLIQUE
+      # de verification, la ou celles du 2026-12-01 rendent 404. La difference
+      # n est pas l integration : c est la DATE.
+      #
+      # ⚠ Cette etape n affirme plus un etat du monde -- « aucune » -- mais une
+      # RELATION : toute topologie qui declare demontre doit etre adossee a un
+      # releve dont les criteres sont nommes et satisfaits. Un etat du monde
+      # perime ; une relation tient.
+      - name: une verification autonome DEMONTREE est adossee a son releve
         run: |
           python -c "
           from pathlib import Path
@@ -313,18 +323,41 @@ jobs:
               c.identifiant for c in (*r.comptabilisees, *r.sans_temoin)
           )
           m = charger(racine_matrice_en_service(), declarees)
-          pretendues = [
-              t.identifiant for t in m.topologies
+          demontrees = [
+              t for t in m.topologies
               if t.preuves['verification_autonome'] == 'demontre'
           ]
-          assert not pretendues, pretendues
+          assert demontrees, (
+              'aucune topologie ne declare une verification autonome : le garde '
+              'du chargeur est ARME et jamais EXERCE, et un controle qui '
+              'n eprouve rien ressemble a un controle qui tient'
+          )
+          for topologie in demontrees:
+              releve = topologie.brut['references'].get('verification_rgc')
+              assert releve, topologie.identifiant
+              assert releve.get('criteres'), topologie.identifiant
+              for facette in ('integrite', 'authenticite'):
+                  assert topologie.preuves[facette] == 'demontre', (
+                      topologie.identifiant, facette
+                  )
+              note = (topologie.brut.get('preuves') or {}).get('note') or ''
+              assert 'N ETABLIT PAS' in note.upper(), topologie.identifiant
+          print(f'{len(demontrees)} topologie(s) QUALIFIEE(S), chacune adossee a son releve :')
+          for t in demontrees:
+              print(f'  {t.identifiant}')
           mesurees = [
               t.identifiant for t in m.topologies
               if t.preuves['verification_autonome'] == 'non_demontre'
           ]
-          print('verification autonome MESUREE absente sur :', mesurees)
-          print('verification autonome jamais declaree demontree -- EVPACK-040')
+          print('verification autonome MESUREE et NON demontree sur :', mesurees)
           "
+
+      # 🔴 Et le diagnostic d eligibilite, qui dit ce qu on NE cherche PAS.
+      # Quinze topologies demontrent un REFUS : il n y a rien a verifier chez
+      # elles. Compter 1/34 comme un retard serait un taux faux et un objectif
+      # absurde.
+      - name: l eligibilite des topologies est classee, et le total retombe
+        run: python scripts/diagnostiquer_l_eligibilite.py
 
       # 🔴 La matrice et le registre ne se melangent pas, et la matrice ne porte
       # aucun rattachement reglementaire. Deux autorites distinctes : la matrice
