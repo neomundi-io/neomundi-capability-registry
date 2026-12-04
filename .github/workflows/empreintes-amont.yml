@@ -1,0 +1,284 @@
+# Confronter les temoins de contrat de ce registre a la declaration de leur AUTORITE.
+#
+# 🔴 LE DEFAUT QUE CE TRAVAIL FERME
+#
+# `temoins/contrats/dossier-1.schema.json` est une copie a l octet d un artefact
+# de `neomundi-io/neomundi-evidence-dossiers`. La CI de ce depot verifie -- et
+# c est correct -- que le temoin est INTACT vis-a-vis de l empreinte declaree
+# dans `temoins/PROVENANCE.json`. Mais cette empreinte vit dans CE depot : un
+# seul commit change le temoin ET son empreinte.
+#
+# Mesure : le 2026-12-03 a 20:29:37Z, le lot `B3` a change le schema en amont.
+# Les copies sont restees perimees 26 min 36 s, et aucun controle ne l a dit.
+#
+# ⚠ Et `temoins/PROVENANCE.json` le declarait deja : la collecte est une
+# operation HUMAINE, conduite depuis un poste qui voit les dix depots. Ce
+# travail ne la remplace pas -- il DETECTE, pour qu on sache quand la conduire.
+#
+# 🔴 LE DECLENCHEUR NE PEUT PAS DEPENDRE D UN CHEMIN DE CE DEPOT. Une autorite
+# peut bouger sans qu un seul fichier d ici ne change. D ou `schedule`.
+#
+# 🔴 AUCUN SECOND VERIFICATEUR N EST ECRIT ICI. Le verificateur est celui de
+# l autorite, DISTRIBUE dans le meme artefact OCI que la declaration : un seul
+# jeu de refus, une seule implementation. Ecrire la comparaison ici
+# dupliquerait la politique de refus, et elle divergerait au premier correctif.
+#
+# ⚠ Ce travail execute donc un script tire du registre. Le paquet est PRIVE,
+# publie par la CI de l autorite, et adressable par empreinte de manifeste --
+# que l etape releve et affiche. C est le meme regime que `pip install
+# neomundi-evidence-verify`, que la maison pratique deja.
+#
+# 🔴 CE TRAVAIL N EST PAS UN CONTROLE REQUIS, et il ne doit pas le devenir : sa
+# rougeur signale une CHAINE, pas un defaut de la branche courante.
+#
+# ⚠ Il ne touche ni `registre/`, ni `catalogue/`, ni `topologies/`. Le chantier
+# CAPABILITY-MATRIX est en QUALIFICATION et sa phase de construction intensive
+# est close : ce travail est strictement ADDITIF et ne modifie aucun artefact.
+
+name: empreintes amont
+
+on:
+  schedule:
+    # 06:47 UTC. Decale de l heure ronde, et decale du controle jumeau de
+    # `neomundi-evidence-coverage` qui tourne a 06:41 : deux travaux qui tirent
+    # le meme paquet a la meme seconde ne s aident pas a diagnostiquer.
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+    inputs:
+      etiquette:
+        description: >-
+          Etiquette du paquet a confronter. `latest` est la declaration en
+          service. Toute autre valeur sert une CONTRE-EPREUVE : un controle
+          qu on ne voit jamais refuser ne garde rien.
+        required: false
+        default: latest
+  # 🔴 POURQUOI UN DECLENCHEUR `pull_request`, ET POURQUOI IL EST BORNE A CES
+  # CHEMINS.
+  #
+  # Un controle qui ne s eprouve qu APRES sa fusion s eprouve trop tard : il
+  # faut alors un correctif pour decouvrir qu il ne marchait pas. Les deux
+  # defauts payes les 2026-12-03 et 04 -- un garde testant le repertoire, une
+  # porte exigeant pytest sans l installer -- ont tous deux ete trouves par une
+  # execution POSTERIEURE a la fusion.
+  #
+  # ⚠ Et il est borne A DESSEIN. Sans `paths`, ce travail rougirait sur des pull
+  # requests sans rapport, pour une cause situee dans un autre depot -- ce que
+  # l en-tete interdit explicitement. Avec `paths`, il ne se declenche que quand
+  # le controle LUI-MEME ou ses entrees changent : c est exactement le moment ou
+  # il faut le requalifier.
+  #
+  # 🔴 Et cela ne contredit PAS la lecon du SDK. Un declencheur par chemin ne
+  # peut pas voir bouger un depot voisin -- c est pourquoi il s AJOUTE au
+  # `schedule`, et ne le remplace pas.
+  pull_request:
+    paths:
+      - ".github/workflows/empreintes-amont.yml"
+      - "scripts/attendus_contrats.py"
+      - "temoins/PROVENANCE.json"
+
+# 🔴 Moindre privilege : lire ce depot, lire UN paquet. Rien d autre.
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: empreintes-amont
+  cancel-in-progress: false
+
+jobs:
+  confronter:
+    name: les temoins de contrat concordent avec leur autorite
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PAQUET: ghcr.io/neomundi-io/neomundi-evidence-contrats
+      ETIQUETTE: ${{ inputs.etiquette || 'latest' }}
+      AMONT: ${{ github.workspace }}/amont
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: installer ORAS
+        uses: oras-project/setup-oras@v1
+
+      # 🔴 L ACCES EST MESURE, PAS SUPPOSE. Un refus d acces et une absence de
+      # publication sont deux etats differents, et les confondre a deja coute
+      # cher ailleurs : un garde-fou a pris un refus de pare-feu pour un refus
+      # de l API.
+      - name: recuperer la declaration ET son verificateur
+        id: recuperer
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          mkdir -p amont
+          if ! echo "${{ secrets.GITHUB_TOKEN }}" | oras login ghcr.io --username "${{ github.actor }}" --password-stdin 2>login.txt; then
+            echo "etat=CONNEXION_REFUSEE" >> "$GITHUB_OUTPUT"
+            sed -n '1,5p' login.txt
+            exit 0
+          fi
+          if ! oras pull "${PAQUET}:${ETIQUETTE}" --output amont 2>pull.txt; then
+            echo "etat=REFERENCE_INACCESSIBLE" >> "$GITHUB_OUTPUT"
+            sed -n '1,5p' pull.txt
+            exit 0
+          fi
+          for attendu in EMPREINTES.intoto.json verifier_empreinte_amont.py; do
+            if [ ! -f "amont/${attendu}" ]; then
+              echo "etat=PAQUET_INCOMPLET_${attendu}" >> "$GITHUB_OUTPUT"
+              ls -R amont || true
+              exit 0
+            fi
+          done
+          empreinte=$(oras manifest fetch --descriptor "${PAQUET}:${ETIQUETTE}" | python -c "import json,sys; print(json.load(sys.stdin)['digest'])")
+          echo "etat=RECUPEREE" >> "$GITHUB_OUTPUT"
+          echo "manifeste=${empreinte}" >> "$GITHUB_OUTPUT"
+          echo "manifeste recupere : ${empreinte}"
+
+      # 🔴 LA LISIBILITE DU DIAGNOSTIC EST UNE EXIGENCE. Chaque code porte un
+      # nom, et le code 3 -- NON TESTE -- n est ni un accord ni une divergence.
+      - name: confronter les temoins a la declaration
+        run: |
+          set -uo pipefail
+          etat="${{ steps.recuperer.outputs.etat }}"
+          if [ "${etat}" != "RECUPEREE" ]; then
+            {
+              echo "## 🔴 NON TESTE -- la declaration n a pas pu etre obtenue"
+              echo ""
+              echo "| | |"
+              echo "|---|---|"
+              echo "| etat | <code>${etat}</code> |"
+              echo "| paquet attendu | <code>${PAQUET}:${ETIQUETTE}</code> |"
+              echo ""
+              echo "<b>Ce n est pas un accord.</b> Les temoins n ont ete confrontes a rien."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=NON TESTE::${etat} -- les temoins n ont ete confrontes a rien"
+            exit 1
+          fi
+
+          # L empreinte attendue est LUE dans notre provenance, pas devinee.
+          # 🔴 Et si la lecture rend un perimetre vide, elle REFUSE : un appel
+          # sans --attendu donnerait un diagnostic juste mais illisible.
+          set +e
+          attendus=$(python scripts/attendus_contrats.py)
+          lecture=$?
+          set -e
+          if [ "${lecture}" -ne 0 ]; then
+            echo "::error title=NON TESTE::la lecture de temoins/PROVENANCE.json a refuse (code ${lecture})"
+            exit 1
+          fi
+          echo "attendus lus dans temoins/PROVENANCE.json :"
+          echo "${attendus}"
+
+          arguments=()
+          while IFS= read -r ligne; do
+            [ -n "${ligne}" ] && arguments+=(--attendu "${ligne}")
+          done <<< "${attendus}"
+
+          set +e
+          python "${AMONT}/verifier_empreinte_amont.py" \
+            --declaration "${AMONT}/EMPREINTES.intoto.json" \
+            --refuser-si-suivi-par . \
+            "${arguments[@]}" | tee verdict.txt
+          code=${PIPESTATUS[0]}
+          set -e
+
+          case "${code}" in
+            0) titre="🟢 A JOUR" ; sens="les temoins de contrat concordent avec leur autorite" ;;
+            1) titre="🔴 EN RETARD" ; sens="l autorite a bouge -- recollecter les temoins, et verifier ce qui a change" ;;
+            2) titre="🔴 USAGE INCORRECT" ; sens="l appel du verificateur est fautif, pas les temoins" ;;
+            3) titre="🔴 NON TESTE" ; sens="aucune comparaison n a eu lieu -- ce n est pas un accord" ;;
+            *) titre="🔴 CODE INATTENDU" ; sens="code ${code} -- a instruire, ne pas interpreter" ;;
+          esac
+
+          {
+            echo "## ${titre}"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| code de sortie | <code>${code}</code> |"
+            echo "| sens | ${sens} |"
+            echo "| paquet | <code>${PAQUET}:${ETIQUETTE}</code> |"
+            echo "| manifeste | <code>${{ steps.recuperer.outputs.manifeste }}</code> |"
+            echo ""
+            echo "<pre>"
+            cat verdict.txt
+            echo "</pre>"
+            echo ""
+            echo "⚠ Ce travail ne recollecte rien. La collecte des temoins est une"
+            echo "operation humaine, outillee par scripts/collecter_temoins.py, et elle"
+            echo "se conduit depuis un poste qui voit les depots sources."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "${code}" -ne 0 ]; then
+            echo "::error title=${titre}::${sens}"
+            exit 1
+          fi
+          echo "${titre} -- ${sens}"
+
+      # 🔴 LA CONTRE-EPREUVE EN LIGNE. Un controle qu on ne voit jamais refuser
+      # ne garde rien : un vert prouve seulement qu il ne crie pas a tort.
+      #
+      # Elle confronte la MEME copie a une declaration portant l empreinte
+      # d AVANT le lot `B3`, publiee sous une etiquette dediee, et exige le
+      # code 1. C est le motif que la porte de l emetteur applique deja : alterer,
+      # exiger le refus, restaurer, exiger l accord.
+      #
+      # ⚠ Elle ne tourne PAS sur `schedule`, et c est deliberé. Le travail
+      # quotidien repond « ma copie est-elle a jour ? » ; la contre-epreuve
+      # repond « ce controle mord-il encore ? ». Deux questions, deux moments --
+      # et le signal quotidien ne doit pas dependre d un artefact d epreuve.
+      - name: contre-epreuve -- le controle doit REFUSER une declaration perimee
+        if: github.event_name != 'schedule'
+        env:
+          ETIQUETTE_EPREUVE: epreuve-raccord-divergence
+        run: |
+          set -uo pipefail
+          mkdir -p epreuve
+          if ! oras pull "${PAQUET}:${ETIQUETTE_EPREUVE}" --output epreuve 2>pull-epreuve.txt; then
+            {
+              echo "## 🔴 CONTRE-EPREUVE NON TESTEE"
+              echo ""
+              echo "L etiquette <code>${ETIQUETTE_EPREUVE}</code> n a pas pu etre tiree."
+              echo "<b>Le controle n a donc pas ete vu refuser</b>, et un controle qu on ne"
+              echo "voit jamais refuser ne garde rien."
+            } >> "$GITHUB_STEP_SUMMARY"
+            sed -n '1,5p' pull-epreuve.txt
+            echo "::error title=CONTRE-EPREUVE NON TESTEE::l etiquette d epreuve n a pas pu etre tiree"
+            exit 1
+          fi
+
+          attendus=$(python scripts/attendus_contrats.py)
+          args=()
+          while IFS= read -r ligne; do
+            [ -n "${ligne}" ] && args+=(--attendu "${ligne}")
+          done <<< "${attendus}"
+
+          set +e
+          python "${AMONT}/verifier_empreinte_amont.py" \
+            --declaration "${{ github.workspace }}/epreuve/EMPREINTES.intoto.json" \
+            --refuser-si-suivi-par . \
+            "${args[@]}" | tee verdict-epreuve.txt
+          code=${PIPESTATUS[0]}
+          set -e
+
+          {
+            echo "## Contre-epreuve"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| etiquette | <code>${ETIQUETTE_EPREUVE}</code> |"
+            echo "| code exige | <code>1</code> |"
+            echo "| code mesure | <code>${code}</code> |"
+            echo ""
+            echo "<pre>"
+            cat verdict-epreuve.txt
+            echo "</pre>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "${code}" -ne 1 ]; then
+            echo "::error title=CONTRE-EPREUVE RATEE::code ${code} au lieu de 1 -- le controle ne MORD pas"
+            exit 1
+          fi
+          echo "contre-epreuve tenue : le controle refuse une declaration perimee (code 1)"
