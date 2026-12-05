@@ -1,6 +1,6 @@
 # Registre canonique des capacités NeoMundi
 
-**PRIVÉ.** Ce que NeoMundi sait **effectivement** faire, composant par
+Ce que NeoMundi sait **effectivement** faire, composant par
 composant, avec pour chaque capacité un ou plusieurs **témoins résolvables**.
 
 > 🔴 **Actif transversal.** Ce registre est **indépendant de tout référentiel
@@ -32,7 +32,7 @@ les deux sens.
 3. une capacité **sans aucun témoin** est chargée, **listée**, et **non
    comptabilisée**.
 
-### 🔴 Elle a servi quatre fois, sur les témoins de son propre auteur
+### 🔴 Quatre défauts de nommage détectés avant la mise en place de la porte
 
 | faute | ce qui s'est passé |
 |---|---|
