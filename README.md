@@ -259,6 +259,16 @@ l'AI Agent avec son sous-nœud Chat Model — **n'est pas mesurable du tout**
 (n8n#26302, close en *not planned*). Lire le manifeste et conclure « n8n est
 mesuré » est exactement l'extrapolation que la porte refuse.
 
+### Attribution des appels agentiques — campagne LangGraph du 2026-12-31
+
+Complément expérimental à la capacité générique d’intégration, distinct de la qualification E2 du connecteur et du décompte canonique. Trois scénarios (séquentiel, branches parallèles, rejeu après échec contrôlé du nœud) : **6 appels, 6 reçus uniques, 6 relectures HTTP 200 persistées, 0 doublon, 0 absence, 0 attribution indéterminée**. Chevauchement réel : 217,4 ms. L’attribution repose sur une instance du gestionnaire, un journal de graphe indépendant et la jointure sur `client_trace_id`.
+
+- [Protocole figé avant exécution](https://github.com/neomundi-io/protocol-runner/tree/6dd3f5f/campaigns/langgraph-attribution-001).
+- [Résultats et périmètre](https://github.com/neomundi-io/protocol-runner/tree/14c7b7ffc8bffa6f448875bd074e45a3f4351761/campaigns/langgraph-attribution-001).
+- [Qualification E2 publique distincte](https://github.com/neomundi-io/neomundi-integrations/blob/main/integrations/langchain/evidence/langgraph_ovh_e2_qualification_20261231T141735Z.json).
+
+Limites : une répétition, deux branches, un modèle distant ; pas de démonstration de passage à l’échelle, de reproductibilité ni de vérification autonome. Le SDK 2.3.1 signale que la version de mesure 3.8.0 n’appartient pas à son périmètre vérifié. Ce relevé d’exécution n’est pas une quatrième sorte de témoin du registre : il est référencé ici sans ajouter de capacité comptabilisée ni promouvoir une topologie.
+
 ### Collecter les sources de la matrice
 
 ```sh
